@@ -1,0 +1,605 @@
+<meta charset="utf-8">
+<title>Opciones de rodilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Visor partido en tres (A | C | D) con una sola cámara compartida; tarjetas de cifras debajo.
+   Paleta y tipos del despiece del cuadrúpedo, para que las páginas del proyecto se lean como una sola. */
+:root{
+  --bg:#eef1f5; --panel:#ffffff; --ink:#15202c; --muted:#586575; --faint:#8f9aa8; --line:#d4dae2; --grid:#e8ecf1;
+  --chip:#e3e8ee; --chip-on:#15202c; --chip-on-ink:#ffffff; --focus:#2f5f9e; --accent:#c2327a;
+  --scene:#e4e9ef; --scene-grid:#c3ccd7; --scene-grid2:#d6dde5; --et-bg:rgba(255,255,255,.9);
+  --opt-a:#b8433f; --opt-c:#2f8550; --opt-d:#6450c0; --warn:#d6336c; --warn-bg:#fde7ef;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+    --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+    --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --et-bg:rgba(21,28,36,.9);
+    --opt-a:#e0756f; --opt-c:#5cbf80; --opt-d:#a597f2; --warn:#f0709d; --warn-bg:#3a1826;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+  --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+  --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --et-bg:rgba(21,28,36,.9);
+  --opt-a:#e0756f; --opt-c:#5cbf80; --opt-d:#a597f2; --warn:#f0709d; --warn-bg:#3a1826;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:24px 56px;display:grid;gap:16px}
+header h1{font-size:clamp(23px,2.7vw,31px);font-weight:700;letter-spacing:-.012em;line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:82ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.grupo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grupo>span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 13px/1 var(--sans);padding:7px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.boton{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:8px;cursor:pointer;min-width:104px}
+.boton[aria-pressed="false"]{color:var(--muted);border-style:dashed}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.visor{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vista{position:relative;width:100%;height:520px;background:var(--scene);touch-action:none}
+.vista canvas{display:block;width:100%;height:100%}
+#capa{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.titulo{position:absolute;display:grid;gap:3px;padding:10px 12px;max-width:calc(100% - 8px)}
+.titulo b{font:700 14px/1.2 var(--sans);display:flex;align-items:center;gap:8px}
+.titulo b i{font:600 12px/1 var(--mono);font-style:normal;color:var(--panel);border-radius:5px;padding:4px 6px}
+.titulo span{font:400 12px/1.35 var(--sans);color:var(--muted)}
+.titulo .aviso{color:var(--warn);font-weight:600}
+.sep{position:absolute;background:var(--line)}
+.et{position:absolute;left:0;top:0;font:500 11.5px/1.2 var(--sans);color:var(--ink);background:var(--et-bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;white-space:nowrap}
+.et::before{content:"";position:absolute;left:-4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ink)}
+.et.cota{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.et.choque{color:var(--warn);border-color:var(--warn);background:var(--warn-bg);font-weight:600}
+.et.choque::before{background:var(--warn)}
+#sin-webgl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--muted)}
+.visor figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:9px 14px 12px;font-size:12.5px;color:var(--muted)}
+#lectura{font:500 12.5px/1.4 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font:400 12px/1.4 var(--mono)}
+.leyenda span{display:inline-flex;align-items:center;gap:5px}
+.leyenda b{display:inline-block;width:12px;height:12px;border-radius:3px}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h2{font-size:16.5px;margin:0;font-weight:700;display:flex;gap:8px;align-items:center;text-wrap:balance}
+.card h2 i{font:600 12px/1 var(--mono);font-style:normal;color:var(--panel);border-radius:5px;padding:4px 6px;flex:none}
+.card p{margin:0;font-size:14px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;border-top:1px solid var(--grid);padding-top:10px}
+dt{color:var(--muted)}
+dd{margin:0;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.veredicto{font-size:13.5px;border-radius:7px;padding:8px 10px;background:var(--grid)}
+.veredicto b{font-weight:700}
+.bloque{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.bloque h2{font-size:16.5px;margin:0;font-weight:700}
+.bloque p{margin:0;font-size:14px;max-width:100ch}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;min-width:520px}
+th{font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 14px 7px 0;border-bottom:1px solid var(--line)}
+td{padding:7px 14px 7px 0;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+td.n{font-family:var(--mono);font-size:13px}
+.nota{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.nota p{margin:0;max-width:110ch}
+.nota b{color:var(--ink)}
+.alerta{border:1px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.alerta b{color:var(--warn)}
+.alerta p{margin:0;max-width:110ch}
+@media (max-width:980px){.tarjetas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Opciones de rodilla</h1>
+    <p>La pata delantera izquierda del cuadrúpedo (muslo de 90 mm y tibia de 95 mm) con el servo de rodilla en tres sitios: hoy (A), en la cadera por fuera (C) y echado encima del servo de cadera (D). Las tres patas hacen exactamente el mismo movimiento. La cámara es la misma en las tres: gira una y giran todas.</p>
+  </header>
+
+  <section class="ctrl" aria-label="Controles de la animación">
+    <div class="grupo"><span>Movimiento</span>
+      <div class="seg" role="group" aria-label="Movimiento">
+        <button id="m-trote" type="button" data-modo="trote">Trote</button>
+        <button id="m-levantarse" type="button" data-modo="levantarse">Echarse y levantarse</button>
+        <button id="m-pie" type="button" data-modo="pie">De pie</button>
+      </div>
+    </div>
+    <div class="grupo"><span>Vista</span>
+      <div class="seg" role="group" aria-label="Vista">
+        <button id="v-iso" type="button" data-vista="iso">3/4</button>
+        <button id="v-lado" type="button" data-vista="lado">Lado</button>
+        <button id="v-frente" type="button" data-vista="frente">Frente</button>
+        <button id="v-arriba" type="button" data-vista="arriba">Arriba</button>
+      </div>
+    </div>
+    <div class="grupo"><span>Velocidad</span>
+      <div class="seg" role="group" aria-label="Velocidad">
+        <button id="s-025" type="button" data-vel="0.25">×0,25</button>
+        <button id="s-05" type="button" data-vel="0.5">×0,5</button>
+        <button id="s-1" type="button" data-vel="1">×1</button>
+      </div>
+    </div>
+    <div class="grupo">
+      <button id="b-play" class="boton" type="button" aria-pressed="true">Pausa</button>
+      <button id="b-etiq" class="boton" type="button" aria-pressed="true">Etiquetas</button>
+    </div>
+  </section>
+
+  <figure class="visor">
+    <div id="vista" class="vista">
+      <div id="capa"></div>
+      <p id="sin-webgl" hidden></p>
+    </div>
+    <figcaption>
+      <span id="lectura">Cadera −40° · rodilla 77°</span>
+      <span class="leyenda" aria-label="Colores">
+        <span><b style="background:#c2327a"></b>servo de rodilla</span>
+        <span><b style="background:#2e333b"></b>otros servos</span>
+        <span><b style="background:#d79a2b"></b>bielas</span>
+        <span><b style="background:#3a3f45"></b>manivelas y balancín doble</span>
+        <span><b style="background:#3f9e8a"></b>soporte nuevo</span>
+        <span><b style="background:#8f73b3"></b>horquilla de abducción</span>
+      </span>
+      <span>Arrastra para girar; rueda o pellizca para acercar.</span>
+    </figcaption>
+  </figure>
+
+  <div class="tarjetas">
+    <section class="card">
+      <h2><i style="background:var(--opt-a)">A</i>Hoy: servo en la rodilla</h2>
+      <p>Sobre el muslo, con el eje en la rodilla y el cuerpo hacia la cadera, como SmallDog. La tibia es una horquilla que agarra sus dos discos.</p>
+      <ul>
+        <li>Sin piezas extra ni holgura de transmisión.</li>
+        <li>El servo (55 g) se balancea con la pata a 77,5 mm de la cadera.</li>
+      </ul>
+      <dl>
+        <dt>Inercia (cadera)</dt><dd>9,0 × 10⁻⁴ kg·m²</dd>
+        <dt>Inercia (abducción)</dt><dd>1,56 × 10⁻³ kg·m²</dd>
+        <dt>Cabeceo al trotar</dt><dd>0,081 N·m ≈ 3,3 mm de CM</dd>
+        <dt>Ancho por lado</dt><dd>109 mm</dd>
+        <dt>Abducción hacia fuera</dt><dd>hasta 50°</dd>
+        <dt>Rodilla dobla hasta</dt><dd><span id="lim-a2">115,5</span>°</dd>
+      </dl>
+      <div class="veredicto"><b>Seguimos con esta.</b> Su única pega es que no se echa del todo.</div>
+    </section>
+    <section class="card">
+      <h2><i style="background:var(--opt-c)">C</i>Servo coaxial en la cadera</h2>
+      <p>En el eje de cadera, por fuera del muslo. Manivela de 18 mm, biela de 90 mm paralela al muslo y balancín de 18 mm en la tibia.</p>
+      <ul>
+        <li>Soporte nuevo que une los dos servos por arriba.</li>
+        <li>Rodilla: eje pasivo con dos rodamientos. Servo de rodilla = cadera + rodilla.</li>
+      </ul>
+      <dl>
+        <dt>Inercia (cadera)</dt><dd>6,4 × 10⁻⁴ kg·m² (−29 %)</dd>
+        <dt>Inercia (abducción)</dt><dd>1,77 × 10⁻³ kg·m² (+14 %)</dd>
+        <dt>Cabeceo al trotar</dt><dd>0,052 N·m ≈ 2,1 mm de CM</dd>
+        <dt>Ancho por lado</dt><dd>155 mm (+46)</dd>
+        <dt>Abducción hacia fuera</dt><dd>hasta 44°</dd>
+        <dt>Biela</dt><dd>73 N trotando</dd>
+      </dl>
+      <div class="veredicto"><b>Superada por D.</b> Gana en el cabeceo, pero el servo tan afuera pesa más al balancearse de lado.</div>
+    </section>
+    <section class="card">
+      <h2><i style="background:var(--opt-d)">D</i>Servo echado sobre el de cadera</h2>
+      <p>Tumbado encima del servo de cadera, mirando hacia el centro del robot. Una biela corta vertical lleva su giro a un balancín doble en el eje de cadera; de ahí sale la biela larga a la rodilla, como en C.</p>
+      <ul>
+        <li>Dos paralelogramos seguidos: el servo y la rodilla giran lo mismo (1:1), sin perder par.</li>
+        <li>El balancín doble va en un eje fijo a una placa del soporte, por fuera de la biela.</li>
+      </ul>
+      <dl>
+        <dt>Inercia (cadera)</dt><dd>6,5 × 10⁻⁴ kg·m² (−28 %)</dd>
+        <dt>Inercia (abducción)</dt><dd>1,46 × 10⁻³ kg·m² (−6 %)</dd>
+        <dt>Cabeceo al trotar</dt><dd>0,052 N·m ≈ 2,1 mm de CM</dd>
+        <dt>Ancho por lado</dt><dd>132 mm (+23), con tornillería</dd>
+        <dt>Abducción hacia fuera</dt><dd>hasta 26°; 38° recortando la tapa</dd>
+        <dt>Bielas</dt><dd>73 N la larga, 65 N la corta</dd>
+        <dt>Centro de masa</dt><dd>sube 10 mm</dd>
+      </dl>
+      <div class="veredicto"><b>El plan B.</b> Casi todo lo de C, sobresaliendo 23 mm en vez de 46. Diseño detallado: página «Mecanismo de rodilla D».</div>
+    </section>
+  </div>
+
+  <section class="bloque">
+    <h2>Par y fricción</h2>
+    <p>Una biela en paralelogramo transmite 1:1 en todo el recorrido: el par del servo llega entero a la rodilla. Lo único que puede robar par es la fricción de cada articulación nueva. Fracción del par de rodilla que se pierde con las cargas del trote (frente a 1 N·m en C; en D, frente al par de rodilla máximo del diseño detallado, 1,13 N·m):</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Opción</th><th>Articulaciones nuevas</th><th>Rodamientos de bolas</th><th>Rótulas de plástico</th><th>Tornillo en agujero impreso</th></tr></thead>
+        <tbody>
+          <tr><td>C</td><td class="n">3</td><td class="n">0,05 %</td><td class="n">8 %</td><td class="n">10 %</td></tr>
+          <tr><td>D (diseño detallado)</td><td class="n">9 rodamientos</td><td class="n">0,1 %</td><td class="n">16 %</td><td class="n">20 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Con rodamientos (en el diseño detallado, 684ZZ de 4 × 9 × 4 mm sobre tornillos de hombro de ⌀4) la fricción no se nota. Con rótulas de plástico o tornillos en agujeros impresos, D perdería entre un 16 % y un 20 % del par. Engranajes y correas quedan fuera: impresos en FDM suman holgura y fricción, como ya decía el documento de transmisión.</p>
+  </section>
+
+  <div id="alerta" class="alerta">
+    <p><b>Echarse no cabe con el servo en la pata.</b> La animación de marchas se echaba con la rodilla a 145°. Con el servo sobre el muslo (A), el tubo de la tibia toca el servo de rodilla a partir de <span id="lim-a">115,5</span>°: el robot solo puede bajar hasta que el pie quede a unos <span id="lim-a-d">99</span> mm de la cadera (<span id="lim-a-f">53</span> % de la pata, no 30 %). En C y D no hay servo en la pata y la rodilla dobla los 145°. Elige «Echarse y levantarse» para verlo.</p>
+  </div>
+
+  <div class="nota">
+    <p><b>Límite de D.</b> Al abrir la pata hacia fuera, la parte de arriba gira hacia el cuerpo. Con el diseño detallado, a los 26° la esquina interior de arriba del servo de rodilla echado toca la falda lateral de la tapa (la que cubre los hubs). Para caminar sobra, porque la marcha usa unos ±8°. Sin la falda junto a las patas y con la tapa 10 mm más angosta ahí, llega a 38°. El hub queda tapado igual, porque está en la franja central. En esta comparación D está dibujado en esquema; las piezas reales están en la página «Mecanismo de rodilla D».</p>
+    <p><b>B se descartó.</b> Con el servo en la raíz del muslo, la inercia de la pata solo baja un 14 % y la rodilla tampoco se echa del todo.</p>
+    <p><b>De dónde salen los números.</b> <code>mecanica/rodilla_biela.py</code>, con la pata de 90/95 y el trote de lazo propio, el paso estático y el echado de <code>marchas/ajuste_marchas.py</code>, escalados por (L1 + L2) / 165 = 1,12 (el trote pasa de 16 a 17,9 cm/s). El cabeceo se expresa como el desplazamiento del centro de masa que haría el mismo momento en un robot de 2,5 kg. Masas supuestas: muslo 34 g, tibia 28 g y biela larga 5,6 g (30, 25 y 5 g con 80/85, escaladas por largo), pie 5 g, otras bielas 5 g, soportes 15 g; servo 55 g (hoja de datos). Fricción: μ = 0,0015 en rodamientos, 0,15 en rótulas de plástico y 0,3 en tornillo sobre PETG.</p>
+    <p><b>Geometría.</b> Cotas del esqueleto y del ST3215 (45,22 × 24,72 × 35 mm, eje a 10,11 mm del extremo). Horquillas, placas del muslo y soportes son esquemas. Tibia como en el esquema de la tibia curva: horquilla de 22 mm y tubo de 20 mm. Tapa como en el despiece del cuerpo. Los choques se comprueban en el plano de la pata, y el de la abducción de frente, con 0,5 mm de margen.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const vista = $('#vista'), capa = $('#capa');
+const aviso = msg => { const a = $('#sin-webgl'); a.textContent = msg; a.hidden = false; };
+if (!window.THREE || !THREE.OrbitControls) { aviso('No se pudo cargar three.js: revisa la conexión y recarga la página.'); return; }
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (e) { aviso('Este navegador no tiene WebGL activo, así que no puede mostrar las patas en 3D.'); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setScissorTest(true);
+vista.prepend(renderer.domElement);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ------------------------------------------------------------ cotas (mm) y cinemática */
+const L1 = 90, L2 = 95, H = 0.78 * (L1 + L2), RC = 18, PHI = -11.5 * Math.PI / 180;
+const BETA = 65 * Math.PI / 180;           // D: brazo del primer paralelogramo respecto al del segundo
+const ZK = 20.47;                          // D: eje del servo echado, sobre el eje de abducción (cadera en z = −30)
+const K = (L1 + L2) / 165;                 // escala de las marchas de ajuste_marchas.py (pensadas para 80/85)
+const T_TROTE = 0.95, PASO = 160 * K * T_TROTE / 2, ALZA = 25 * K, Z_ECHADO = -0.30 * (L1 + L2);   // trote de 16 cm/s × K
+const Z_SUELO = -30 - H - 13;              // suelo de pie: cadera en z = −30, pie de r = 13
+const deg = r => r * 180 / Math.PI;
+const fmt = (x, d = 0) => x.toFixed(d).replace('.', ',').replace('-', '−');
+
+function ik2(x, z) {                       // pie en (x, z) respecto a la cadera, rodilla hacia atrás
+  const c2 = Math.max(-1, Math.min(1, (x * x + z * z - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+  const q2 = Math.acos(c2);
+  return [Math.atan2(x, -z) - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2)), q2];
+}
+const cubica = s => s * s * (3 - 2 * s);
+const minjerk = s => s * s * s * (10 - 15 * s + 6 * s * s);
+function pose(modo, t) {
+  if (modo === 'trote') {
+    const u = (t % T_TROTE) / T_TROTE;
+    let x, z = -H;
+    if (u < 0.5) x = PASO / 2 - PASO * (u / 0.5);
+    else { const s = (u - 0.5) / 0.5; x = -PASO / 2 + PASO * cubica(s); z = -H + ALZA * Math.sin(Math.PI * s) ** 2; }
+    const [q1, q2] = ik2(x, z);
+    return { q1, q2, suelo: -H };
+  }
+  if (modo === 'levantarse') {            // echado 1 s, sube 1,6 s, de pie 1,2 s, baja 1,6 s
+    const u = t % 5.4;
+    const f = u < 1 ? 0 : u < 2.6 ? minjerk((u - 1) / 1.6) : u < 3.8 ? 1 : 1 - minjerk((u - 3.8) / 1.6);
+    const z = Z_ECHADO + (-H - Z_ECHADO) * f;
+    const [q1, q2] = ik2(0, z);
+    return { q1, q2, suelo: z };
+  }
+  const [q1, q2] = ik2(0, -H);
+  return { q1, q2, suelo: -H };
+}
+
+/* ------------------------------------------------------------ choque tibia–servo de A (plano de la pata, marco del muslo) */
+function rect(c, u, hu, hv) {
+  const n = Math.hypot(u[0], u[1]), a = [u[0] / n, u[1] / n], b = [-a[1], a[0]];
+  const p = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s, t]) => [c[0] + s * hu * a[0] + t * hv * b[0], c[1] + s * hu * a[1] + t * hv * b[1]]);
+  return { p, ejes: [a, b] };
+}
+function chocan(r1, r2, margen = 0.5) {
+  for (const e of [...r1.ejes, ...r2.ejes]) {
+    const pa = r1.p.map(q => q[0] * e[0] + q[1] * e[1]), pb = r2.p.map(q => q[0] * e[0] + q[1] * e[1]);
+    if (Math.max(...pa) + margen < Math.min(...pb) || Math.max(...pb) + margen < Math.min(...pa)) return false;
+  }
+  return true;
+}
+const SERVO_A = rect([0, -L1 + 12.5], [0, 1], 22.61, 12.36);
+const TUBO_C = (19 + L2 - 10) / 2, TUBO_M = (L2 - 10 - 19) / 2;   // tubo de la tibia (20 mm): de 19 mm de la rodilla a L2 − 10
+function chocaTibia(id, q2) {
+  if (id !== 'A') return false;
+  const w = [Math.sin(q2), -Math.cos(q2)];
+  return chocan(rect([w[0] * TUBO_C, -L1 + w[1] * TUBO_C], w, TUBO_M, 10), SERVO_A);
+}
+let LIM_A = null;
+for (let g = 60; g <= 170; g += 0.5) if (chocaTibia('A', g * Math.PI / 180)) { LIM_A = g; break; }
+const grados = g => g === null ? '—' : fmt(g, g % 1 ? 1 : 0);
+$('#lim-a').textContent = grados(LIM_A);
+$('#lim-a2').textContent = grados(LIM_A);
+const PIE_A = LIM_A === null ? null : Math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * Math.cos(LIM_A * Math.PI / 180));   // cadera–pie, rodilla al límite
+$('#lim-a-d').textContent = PIE_A === null ? '—' : fmt(PIE_A);
+$('#lim-a-f').textContent = PIE_A === null ? '—' : fmt(100 * PIE_A / (L1 + L2));
+
+/* ------------------------------------------------------------ geometría: X adelante, Y izquierda (hacia fuera), Z arriba */
+const P = (x, y, z) => new THREE.Vector3(x, z, -y);
+const cache = {};
+function mat(color, o = {}) {
+  const k = color + JSON.stringify(o);
+  if (!cache[k]) cache[k] = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05 }, o));
+  return cache[k];
+}
+const M = {
+  servo: mat('#2e333b'), rodilla: mat('#c2327a'), choque: mat('#ff3b6b', { emissive: '#7a0f2a' }),
+  disco: mat('#c8cdd3', { metalness: 0.5, roughness: 0.35 }), acero: mat('#aeb6bf', { metalness: 0.55, roughness: 0.35 }),
+  muslo: mat('#9aa6b4'), tibia: mat('#3d6fb3'), pie: mat('#33373d', { roughness: 0.85 }),
+  abd: mat('#8f73b3'), biela: mat('#d79a2b', { metalness: 0.2 }), manivela: mat('#3a3f45'), soporte: mat('#3f9e8a'),
+  cuerpo: mat('#a3adb9', { transparent: true, opacity: 0.16, depthWrite: false })
+};
+const BORDE = new THREE.LineBasicMaterial({ color: 0x1b2430, transparent: true, opacity: 0.38 });
+function borde(me) { me.add(new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry, 25), BORDE)); return me; }
+function caja(x0, x1, y0, y1, z0, z1, m, conBorde = true) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), m);
+  me.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+  return conBorde ? borde(me) : me;
+}
+function cilY(x, z, y0, y1, r, m, seg = 28) {
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, seg), m);
+  me.rotation.x = Math.PI / 2; me.position.copy(P(x, (y0 + y1) / 2, z));
+  return me;
+}
+function cilX(y, z, x0, x1, r, m, seg = 28) {
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, x1 - x0, seg), m);
+  me.rotation.z = Math.PI / 2; me.position.copy(P((x0 + x1) / 2, y, z));
+  return me;
+}
+function trapecio(zTop, zBot, aTop, aBot, y0, y1, m) {        // tubo de la tibia: ancho que se afina, grosor constante en Y
+  const s = new THREE.Shape();
+  s.moveTo(-aTop / 2, zTop); s.lineTo(aTop / 2, zTop); s.lineTo(aBot / 2, zBot); s.lineTo(-aBot / 2, zBot); s.lineTo(-aTop / 2, zTop);
+  const me = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false }), m);
+  me.position.z = -y1;
+  return borde(me);
+}
+function bielaVertical(largo, m) {                              // barra con bolas en los extremos, a lo largo de Z del robot
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, largo - 6, 16), m));
+  for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.SphereGeometry(2.9, 16, 12), m); b.position.y = s * largo / 2; g.add(b); }
+  return g;
+}
+function ancla(padre, x, y, z) { const o = new THREE.Object3D(); o.position.copy(P(x, y, z)); padre.add(o); return o; }
+
+const ESC = [];
+function construir(id) {
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x8a93a0, 0.8));
+  const s1 = new THREE.DirectionalLight(0xffffff, 0.7); s1.position.set(320, 480, 260); sc.add(s1);
+  const s2 = new THREE.DirectionalLight(0xffffff, 0.3); s2.position.set(-300, 120, -380); sc.add(s2);
+  const e = { id, sc, et: [] };
+  const et = (o, texto, clase = '') => { const d = document.createElement('div'); d.className = 'et ' + clase; d.textContent = texto; capa.appendChild(d); e.et.push({ o, d, clase }); return d; };
+
+  // cuerpo (esquina delantera izquierda), servo de abducción y su horquilla
+  sc.add(caja(-30, 124, 0, 58, -18, 28, M.cuerpo, false));
+  sc.add(caja(82.5, 117.5, 9.9, 55.1, -12.36, 12.36, M.servo));
+  sc.add(cilX(45, 0, 117.5, 120.3, 9.6, M.disco)); sc.add(cilX(45, 0, 79.7, 82.5, 9.6, M.disco));
+  sc.add(caja(120.3, 123.3, 33, 67.5, -14, 14, M.abd)); sc.add(caja(76.7, 79.7, 33, 67.5, -14, 14, M.abd));
+  sc.add(caja(76.7, 123.3, 63.5, 67.5, -12, 14, M.abd));
+  // servo de cadera (cuerpo hacia arriba) y su disco motriz; el pasivo queda metido en la carcasa
+  sc.add(caja(87.64, 112.36, 67.5, 102.5, -40.11, 5.11, M.servo));
+  sc.add(cilY(100, -30, 102.5, 105.3, 9.6, M.disco));
+  et(ancla(sc, 112.4, 85, -10), 'servo de cadera');
+  et(ancla(sc, 100, 30, 14), 'abducción');
+
+  // pata: cadera → muslo → rodilla
+  const cadera = new THREE.Group(); cadera.position.copy(P(100, 0, -30)); sc.add(cadera);
+  const muslo = new THREE.Group(); cadera.add(muslo);
+  const rodilla = new THREE.Group(); rodilla.position.copy(P(0, 0, -L1)); muslo.add(rodilla);
+  e.muslo = muslo; e.rodilla = rodilla;
+  const zFinMuslo = id === 'A' ? -(L1 - 22) : -L1;
+  for (const [y0, y1] of [[63.5, 67.5], [105.3, 109.3]]) {
+    muslo.add(caja(-12, 12, y0, y1, zFinMuslo, 4, M.muslo));
+    muslo.add(cilY(0, 0, y0, y1, 14, M.muslo));
+    if (id !== 'A') muslo.add(cilY(0, -L1, y0, y1, 9, M.muslo));
+  }
+  // tibia y pie
+  if (id === 'A') {
+    for (const [y0, y1] of [[63.5, 67.5], [105.3, 109.3]]) { rodilla.add(caja(-10, 10, y0, y1, -22, 0, M.tibia)); rodilla.add(cilY(0, 0, y0, y1, 14, M.tibia)); }
+    rodilla.add(caja(-10, 10, 63.5, 109.3, -26, -21, M.tibia));
+    rodilla.add(trapecio(-21, -L2 + 6, 20, 13, 75, 95, M.tibia));
+  } else {
+    rodilla.add(cilY(0, 0, 72, 98, 10, M.tibia));
+    rodilla.add(trapecio(0, -L2 + 6, 20, 13, 75, 95, M.tibia));
+    rodilla.add(cilY(0, 0, 62.5, 115.3, 2.2, M.acero));
+  }
+  const pie = new THREE.Mesh(new THREE.SphereGeometry(13, 28, 18), M.pie); pie.position.copy(P(0, 85, -L2)); rodilla.add(pie);
+
+  // servo de rodilla y transmisión según la opción
+  if (id === 'A') {
+    e.servoRod = caja(-12.36, 12.36, 67.5, 102.5, -L1 - 10.11, -L1 + 35.11, M.rodilla); muslo.add(e.servoRod);
+    muslo.add(cilY(0, -L1, 102.5, 105.3, 9.6, M.disco));
+    et(ancla(muslo, 12.4, 85, -L1 + 18), 'servo de rodilla');
+  } else if (id === 'C') {
+    e.servoRod = caja(87.64, 112.36, 117.1, 152.1, -40.11, 5.11, M.rodilla); sc.add(e.servoRod);
+    sc.add(cilY(100, -30, 114.3, 117.1, 9.6, M.disco));
+    sc.add(caja(88, 112, 63.5, 155.1, 5.11, 9.11, M.soporte)); sc.add(caja(88, 112, 152.1, 155.1, -44, 5.11, M.soporte));
+    const man = new THREE.Group(); cadera.add(man);
+    man.add(cilY(0, 0, 110.3, 114.3, 7, M.manivela)); man.add(caja(-4.5, 4.5, 110.3, 114.3, -RC, 0, M.manivela)); man.add(cilY(0, -RC, 109.3, 115.3, 2.6, M.acero));
+    e.manivela = man;
+    et(ancla(sc, 112.4, 134.6, -18), 'servo de rodilla');
+    et(ancla(sc, 100, 155.1, -38), 'soporte nuevo');
+    et(ancla(man, 0, 113, -RC), 'manivela');
+  } else {                                       // D: echado encima del servo de cadera, mirando hacia el centro
+    e.servoRod = caja(64.89, 110.11, 76.5, 111.5, 8.11, 32.83, M.rodilla); sc.add(e.servoRod);
+    sc.add(cilY(100, ZK, 111.5, 114.3, 9.6, M.disco));
+    sc.add(caja(64, 112, 67.5, 111.5, 5.11, 8.11, M.soporte));          // base sobre el servo de cadera
+    sc.add(caja(64, 90, 111.5, 122.3, 5.11, 8.11, M.soporte));          // puente hasta la placa exterior, detrás de la manivela
+    sc.add(caja(88, 112, 119.3, 122.3, -42, 8.11, M.soporte));          // placa exterior con el eje del balancín doble
+    sc.add(cilY(100, -30, 118.8, 122.3, 2.5, M.acero));
+    const manS = new THREE.Group(); manS.position.copy(P(100, 0, ZK)); sc.add(manS);     // manivela del servo
+    manS.add(cilY(0, 0, 114.3, 118.8, 6, M.manivela)); manS.add(caja(-4, 4, 114.8, 118.8, -RC, 0, M.manivela)); manS.add(cilY(0, -RC, 113.8, 119.8, 2.6, M.acero));
+    const doble = new THREE.Group(); cadera.add(doble);                                    // balancín doble en el eje de cadera
+    doble.add(cilY(0, 0, 110.3, 118.8, 7, M.manivela));
+    doble.add(caja(-4.5, 4.5, 110.3, 114.3, -RC, 0, M.manivela)); doble.add(cilY(0, -RC, 109.3, 115.3, 2.6, M.acero));
+    const brazo1 = new THREE.Group(); brazo1.rotation.z = BETA; doble.add(brazo1);
+    brazo1.add(caja(-4, 4, 114.8, 118.8, -RC, 0, M.manivela)); brazo1.add(cilY(0, -RC, 113.8, 119.8, 2.6, M.acero));
+    const corta = bielaVertical(ZK + 30, M.biela); sc.add(corta);
+    Object.assign(e, { manivela: doble, manServo: manS, corta });
+    et(ancla(sc, 87.5, 94, 33), 'servo de rodilla (echado)');
+    et(ancla(sc, 112, 122.3, -40), 'soporte nuevo');
+    et(ancla(brazo1, 0, 117, -RC), 'balancín doble');
+    et(ancla(corta, 0, 0, 0), 'biela corta');
+  }
+  if (id !== 'A') {                              // biela larga en paralelogramo y balancín en la tibia
+    const yb = 112.3;
+    const bie = bielaVertical(L1, M.biela); muslo.add(bie);
+    Object.assign(e, { biela: bie, yb });
+    const bal = new THREE.Group(); bal.rotation.z = PHI; rodilla.add(bal);
+    bal.add(caja(-4, 4, yb - 2, yb + 2, -RC, 0, M.tibia)); bal.add(cilY(0, -RC, yb - 3, yb + 3, 2.6, M.acero));
+    et(ancla(bie, 0, 0, 0), id === 'D' ? 'biela larga' : 'biela');
+    et(ancla(bal, 0, yb, -RC), 'balancín');
+  }
+  e.etChoque = et(ancla(rodilla, 0, 85, -30), 'la tibia toca el servo', 'choque');
+
+  // suelo y cotas de ancho
+  e.suelo = new THREE.Group(); sc.add(e.suelo);
+  const cotas = [[109.3, 'hoy · 109 mm']];
+  if (id === 'C') cotas.push([155.1, 'C · 155 mm']);
+  if (id === 'D') cotas.push([131.8, 'D · 132 mm']);
+  e.lineas = [];
+  cotas.forEach(([y, txt], k) => {
+    const g = new THREE.BufferGeometry().setFromPoints([P(142, y, Z_SUELO), P(142, y, 36)]);
+    const l = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0x586575, dashSize: 4, gapSize: 3 }));
+    l.computeLineDistances(); sc.add(l); e.lineas.push(l);
+    et(ancla(sc, 142, y, Z_SUELO + (k ? 26 : 8)), txt, 'cota');   // la segunda cota, más arriba para no pisar la primera
+  });
+  return e;
+}
+for (const id of ['A', 'C', 'D']) ESC.push(construir(id));
+
+function rehacerSuelos() {
+  for (const e of ESC) {
+    e.suelo.clear();
+    const g = new THREE.GridHelper(320, 16, new THREE.Color(css('--scene-grid')), new THREE.Color(css('--scene-grid2')));
+    g.position.set(100, 0, -90); e.suelo.add(g);
+    for (const l of e.lineas) l.material.color.set(css('--muted'));
+  }
+  renderer.setClearColor(new THREE.Color(css('--scene')), 1);
+}
+rehacerSuelos();
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+(mq.addEventListener ? mq.addEventListener('change', rehacerSuelos) : mq.addListener(rehacerSuelos));
+new MutationObserver(rehacerSuelos).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ------------------------------------------------------------ cámara compartida y vistas */
+const camara = new THREE.PerspectiveCamera(28, 0.7, 5, 6000);
+const controles = new THREE.OrbitControls(camara, renderer.domElement);
+controles.enableDamping = true; controles.dampingFactor = 0.08; controles.minDistance = 160; controles.maxDistance = 1800;
+const OBJ = [100 - (L1 - 80), 90, -66];       // encuadre del muslo de 80, corrido hacia atrás lo que crece el muslo: la rodilla echada no se sale
+const VISTAS = { iso: [430, 360, 170], lado: [0, 620, 0], frente: [620, 0, 0], arriba: [8, 0, 620] };
+function ponerVista(v) {
+  const o = VISTAS[v];
+  controles.target.copy(P(...OBJ));
+  camara.position.copy(P(OBJ[0] + o[0], OBJ[1] + o[1], OBJ[2] + o[2]));
+  controles.update();
+  marcar('[data-vista]', b => b.dataset.vista === v);
+}
+
+/* ------------------------------------------------------------ disposición: tres columnas o tres filas */
+let marcos = [], anchoCss = 0, altoCss = 0;
+const NOMBRES = { A: 'Hoy: servo en la rodilla', C: 'Servo coaxial en la cadera', D: 'Servo echado sobre el de cadera' };
+const SUBS = { A: `servo a ${fmt(L1 - 12.5, 1)} mm de la cadera, en la pata`, C: 'servo fuera de la pata · +46 mm por lado', D: 'servo fuera de la pata · +23 mm por lado' };
+const titulos = ESC.map(e => {
+  const d = document.createElement('div'); d.className = 'titulo';
+  d.innerHTML = `<b><i style="background:var(--opt-${e.id.toLowerCase()})">${e.id}</i>${NOMBRES[e.id]}</b><span class="sub"></span>`;
+  capa.appendChild(d); return d;
+});
+const separadores = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'sep'; capa.appendChild(d); return d; });
+function medir() {
+  anchoCss = vista.clientWidth;
+  const columnas = anchoCss >= 760;
+  const alto = columnas ? Math.round(Math.min(660, Math.max(460, anchoCss * 0.52))) : Math.round(Math.min(540, Math.max(360, anchoCss * 1.05))) * 3;
+  vista.style.height = alto + 'px';
+  altoCss = alto;
+  renderer.setSize(anchoCss, altoCss, false);
+  marcos = ESC.map((e, i) => columnas
+    ? { x: Math.round(i * anchoCss / 3), y: 0, w: Math.round(anchoCss / 3), h: altoCss }
+    : { x: 0, y: Math.round(i * altoCss / 3), w: anchoCss, h: Math.round(altoCss / 3) });
+  camara.aspect = marcos[0].w / marcos[0].h; camara.updateProjectionMatrix();
+  marcos.forEach((m, i) => { titulos[i].style.left = m.x + 'px'; titulos[i].style.top = m.y + 'px'; titulos[i].style.maxWidth = (m.w - 8) + 'px'; });
+  separadores.forEach((s, i) => {
+    const m = marcos[i + 1];
+    Object.assign(s.style, columnas ? { left: m.x + 'px', top: '0', width: '1px', height: altoCss + 'px' } : { left: '0', top: m.y + 'px', width: anchoCss + 'px', height: '1px' });
+  });
+}
+new ResizeObserver(medir).observe(vista);
+medir();
+
+/* ------------------------------------------------------------ animación */
+let modo = 'trote', vel = 0.5, corriendo = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, t = 0.2, antes = null;
+let conEtiquetas = true;
+const v3 = new THREE.Vector3();
+function actualizar(p) {
+  const th = p.q1 + p.q2 + PHI;                 // manivela de la rodilla, desde la vertical hacia abajo
+  for (const e of ESC) {
+    e.muslo.rotation.z = p.q1;
+    e.rodilla.rotation.z = p.q2;
+    if (e.manivela) e.manivela.rotation.z = th;
+    if (e.manServo) {
+      const a1 = th + BETA;
+      e.manServo.rotation.z = a1;
+      e.corta.position.copy(P(100 + RC * Math.sin(a1), 116.8, (-30 + ZK) / 2 - RC * Math.cos(a1)));
+    }
+    if (e.biela) {
+      const a = p.q2 + PHI;
+      e.biela.position.copy(P(RC * Math.sin(a), e.yb, -L1 / 2 - RC * Math.cos(a)));
+    }
+    e.suelo.position.y = -30 + p.suelo - 13;
+    e.choca = chocaTibia(e.id, p.q2);
+    e.servoRod.material = e.choca ? M.choque : M.rodilla;
+  }
+  $('#lectura').textContent = `Cadera ${fmt(deg(p.q1))}° · rodilla ${fmt(deg(p.q2))}° · en C y D el servo de rodilla gira a cadera + rodilla = ${fmt(deg(p.q1 + p.q2))}°`;
+  titulos.forEach((d, i) => {
+    const e = ESC[i], s = d.querySelector('.sub');
+    s.textContent = e.choca ? 'la tibia toca el servo de rodilla' : SUBS[e.id];
+    s.classList.toggle('aviso', !!e.choca);
+  });
+}
+function etiquetas() {
+  for (let i = 0; i < ESC.length; i++) {
+    const m = marcos[i];
+    for (const { o, d, clase } of ESC[i].et) {
+      const visible = conEtiquetas && (clase !== 'choque' || ESC[i].choca);
+      if (!visible) { d.hidden = true; continue; }
+      o.getWorldPosition(v3); v3.project(camara);
+      const x = m.x + (v3.x + 1) / 2 * m.w, y = m.y + (1 - v3.y) / 2 * m.h;
+      const fuera = v3.z > 1 || x < m.x + 4 || x > m.x + m.w - 30 || y < m.y + 44 || y > m.y + m.h - 6;
+      d.hidden = fuera;
+      if (!fuera) d.style.transform = `translate(${Math.round(x + 6)}px, ${Math.round(y - 10)}px)`;
+    }
+  }
+}
+function dibujar() {
+  for (let i = 0; i < ESC.length; i++) {
+    const m = marcos[i], yGL = altoCss - m.y - m.h;
+    renderer.setViewport(m.x, yGL, m.w, m.h);
+    renderer.setScissor(m.x, yGL, m.w, m.h);
+    renderer.render(ESC[i].sc, camara);
+  }
+  etiquetas();
+}
+function bucle(ahora) {
+  if (antes !== null && corriendo) t += Math.min(0.05, (ahora - antes) / 1000) * vel;
+  antes = ahora;
+  actualizar(pose(modo, t));
+  controles.update();
+  dibujar();
+  requestAnimationFrame(bucle);
+}
+
+/* ------------------------------------------------------------ controles */
+function marcar(sel, f) { document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', f(b) ? 'true' : 'false')); }
+document.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { modo = b.dataset.modo; t = modo === 'levantarse' ? 0 : 0.2; marcar('[data-modo]', x => x.dataset.modo === modo); }));
+document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => ponerVista(b.dataset.vista)));
+document.querySelectorAll('[data-vel]').forEach(b => b.addEventListener('click', () => { vel = +b.dataset.vel; marcar('[data-vel]', x => +x.dataset.vel === vel); }));
+const bPlay = $('#b-play');
+function pintarPlay() { bPlay.textContent = corriendo ? 'Pausa' : 'Reproducir'; bPlay.setAttribute('aria-pressed', corriendo ? 'true' : 'false'); }
+bPlay.addEventListener('click', () => { corriendo = !corriendo; pintarPlay(); });
+$('#b-etiq').addEventListener('click', e => { conEtiquetas = !conEtiquetas; e.currentTarget.setAttribute('aria-pressed', conEtiquetas ? 'true' : 'false'); });
+marcar('[data-modo]', x => x.dataset.modo === modo);
+marcar('[data-vel]', x => +x.dataset.vel === vel);
+pintarPlay();
+ponerVista('iso');
+requestAnimationFrame(bucle);
+})();
+</script>

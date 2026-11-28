@@ -1,0 +1,90 @@
+# Parametros del cuadrupedo (unidades SI: m, kg, rad). Es el UNICO archivo que hay que editar para
+# cambiar medidas o masas: el xacro lo lee al generarse.
+#
+# Fuentes (repositorio ra-cuadrupedo, diseno vigente del 2026-10-09: pata 90/95 y rodilla con el
+# mecanismo D): mecanica/esqueleto.py, mecanismo_d.json, cuerpo_distribucion.py, despiece_cuerpo.html,
+# masa_pata.json. Las masas son ESTIMACIONES (modelo FDM y fichas de los componentes, 2,39 kg en total):
+# cuando lleguen las piezas, pesarlas y corregir aqui.
+
+geometria:
+  dx: 0.100          # x del eje de abduccion (y del de cadera) respecto al centro del cuerpo (+ delante, - detras)
+  wr: 0.045          # y del eje de abduccion (medio ancho en los ejes de abduccion)
+  wl: 0.040          # desplazamiento lateral del eje de abduccion al plano de la pata (hacia fuera)
+  dz: 0.030          # el eje de cadera esta dz por debajo del de abduccion
+  L1: 0.090          # muslo: eje de cadera -> eje de rodilla
+  L2: 0.095          # tibia: eje de rodilla -> centro del pie
+  r_pie: 0.013       # radio de la cupula de TPU del pie
+
+cuerpo:                # caja envolvente (despiece_cuerpo.html v4), respecto a base_link
+  largo: 0.2486
+  ancho: 0.120
+  alto: 0.0725
+  z_centro: 0.01575  # la caja va de z = -0.0205 a +0.052
+  imu_xyz: [0.0, 0.0, 0.0168]   # ICM-20948 sobre la cubierta (orientacion por definir)
+
+servo:                 # Feetech ST3215-C018 a 12 V
+  largo: 0.04522
+  ancho: 0.02472
+  alto: 0.035
+  par: 2.94          # N.m, par de bloqueo de la hoja de datos (30 kgf.cm)
+  velocidad: 3.86    # rad/s, medida sin carga por SmallDog a 12,1 V
+
+limites:               # rad. El cero de todas las articulaciones es la pata recta hacia abajo
+  abd: [-0.4608, 0.4608]     # +-26,4 grados (hacia fuera lo limita la tapa; hacia dentro es un SUPUESTO simetrico)
+  cadera: [-1.7453, 0.7854]  # -100 .. +45 grados (SUPUESTO: no hay tope propio calculado)
+  rodilla: [0.7854, 2.3038]  # 45 .. 132 grados. Era 146 (limite del mecanismo D); el 2026-11-12 se bajo a 136
+                             # porque el nervio de la tibia toca el muslo (142,7 en la DI, ~138 en la DD), y el
+                             # 2026-11-17 a 132 comun porque las traseras topan antes (TI 133,9, TD 134,6)
+  # Ademas, el mecanismo D exige -0.2356 <= cadera + rodilla <= 1.5097 (-13,5 .. 86,5 grados).
+  # Ese limite acoplado NO cabe en un URDF: lo debe respetar el controlador.
+
+poses:                 # [abd, cadera, rodilla] en rad, iguales en las 4 patas (las usa scripts/pose.py)
+  de_pie: [0.0, -0.6981, 1.3528]     # cadera a 0.1443 m del pie: base_link a 0.1873 m del suelo
+  agachado: [0.0, -0.95, 1.85]       # base_link a 0.1544 m del suelo
+  echado: [0.0, -1.2125, 2.3038]     # q1 = -69,47, q2 = 132 grados (en el limite de la rodilla), pie bajo la cadera:
+                                     # base_link a 0.1184 m del suelo. En el robot: DI 2048/1258/2344 (17-11).
+                                     # Antes: [0.0, -1.2536, 2.3736] (136, hasta 2026-11-17) y [0.0, -1.3533, 2.5345]
+
+rodilla_d:             # mecanismo de rodilla D (lo usa scripts/rodilla_d.py)
+  phi_grados: -11.5    # theta1 = q1 + q2 + phi + beta = q1 + q2 + 53,5 grados
+  beta_grados: 65.0
+  limite_tibia_grados: [-13.5, 86.5]   # limite acoplado de q1 + q2
+
+# Masas e inercias por eslabon (kg, m, kg.m2). Centro de masas (cm) e inercia en el marco de la
+# articulacion del eslabon, con la pata recta (pose cero), para la pata IZQUIERDA. Las derechas usan
+# el espejo (el xacro cambia el signo de cm_y, ixy e iyz).
+masas:
+  base_link:           # cuerpo sin bateria: estructura impresa, 4 servos de abduccion, electronica y cables
+    m: 0.92646
+    cm: [-0.00214, 0.00017, 0.00967]
+    I: {ixx: 1.45355e-3, iyy: 5.38549e-3, izz: 6.11341e-3, ixy: -6.518e-6, ixz: -3.0211e-5, iyz: -7.014e-6}
+  bateria:             # LiPo 3S 2200 mAh, 108 x 34,5 x 25 mm (eslabon fijo aparte)
+    m: 0.183
+    cm: [0.0, 0.0, -0.003]
+    caja: [0.108, 0.0345, 0.025]
+  horquilla_delantera: # gira con la abduccion: servos de cadera y de rodilla, soporte, placa 5, manivela, bielas cortas
+    m: 0.22388
+    cm: [-0.00484, 0.05033, -0.00163]
+    I: {ixx: 2.34902e-4, iyy: 1.74553e-4, izz: 1.61984e-4, ixy: 1.5362e-5, ixz: 2.7163e-5, iyz: -2.8682e-5}
+  horquilla_trasera:   # igual, con el servo de rodilla apuntando hacia el centro (+x) y el soporte mas largo
+    m: 0.22824
+    cm: [0.00121, 0.05033, -0.00148]
+    I: {ixx: 2.36486e-4, iyy: 1.82432e-4, izz: 1.70512e-4, ixy: 3.644e-6, ixz: -1.2446e-5, iyz: -2.8650e-5}
+  muslo:               # placas, travesano, biela larga, disco del servo de cadera, rodamientos
+    m: 0.05441
+    cm: [0.00301, 0.00963, -0.04197]
+    I: {ixx: 8.23850e-5, iyy: 6.24013e-5, izz: 2.96970e-5, ixy: -6.030e-6, ixz: 2.333e-6, iyz: 2.241e-6}
+  tibia:               # tibia con su balancin y rodamientos de la rodilla, SIN la cupula del pie
+    m: 0.03553
+    cm: [-0.0001, 0.0028, -0.0418]
+    I: {ixx: 4.208e-5, iyy: 3.137e-5, izz: 1.220e-5, ixy: 8.2e-8, ixz: 7.5e-8, iyz: -2.264e-6}
+  pie:                 # cupula de TPU (esfera de r_pie); cm respecto al centro de la esfera
+    m: 0.00405
+    cm: [0.0, 0.0, -0.003]
+
+gazebo:
+  pie_mu: 1.0          # friccion del pie (el suelo del mundo plano tiene 1.0)
+  pie_kp: 1.0e6        # rigidez del contacto del pie (N/m)
+  pie_kd: 100.0        # amortiguamiento del contacto del pie (N.s/m)
+  pie_min_depth: 0.0001
+  amortiguamiento: 0.5   # amortiguamiento viscoso de cada articulacion (N.m.s/rad); la reductora del ST3215 real tiene ~0,9

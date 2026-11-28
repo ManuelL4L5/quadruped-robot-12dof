@@ -1,0 +1,94 @@
+# Controladores de ros2_control para la simulacion en Gazebo.
+#
+# joint_trajectory_controller recibe POSICIONES articulares (trajectory_msgs/JointTrajectory) y las
+# sigue con un PID que manda esfuerzo a cada articulacion, como el lazo de posicion de un ST3215.
+#   topico  /joint_trajectory_controller/joint_trajectory
+#   accion  /joint_trajectory_controller/follow_joint_trajectory
+# El orden de las articulaciones es el de los IDs de los servos (1 a 12).
+
+controller_manager:
+  ros__parameters:
+    update_rate: 1000        # Hz, igual que el paso de la fisica (1 ms)
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_sim_time: true
+    joints:                   # ojo: /joint_states NO respeta este orden; leerlo por msg.name
+      - di_abd_joint       # ID 1
+      - di_cadera_joint    # ID 2
+      - di_rodilla_joint   # ID 3
+      - dd_abd_joint       # ID 4
+      - dd_cadera_joint    # ID 5
+      - dd_rodilla_joint   # ID 6
+      - ti_abd_joint       # ID 7
+      - ti_cadera_joint    # ID 8
+      - ti_rodilla_joint   # ID 9
+      - td_abd_joint       # ID 10
+      - td_cadera_joint    # ID 11
+      - td_rodilla_joint   # ID 12
+    interfaces:
+      - position
+      - velocity
+      - effort
+
+joint_trajectory_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints:
+      - di_abd_joint
+      - di_cadera_joint
+      - di_rodilla_joint
+      - dd_abd_joint
+      - dd_cadera_joint
+      - dd_rodilla_joint
+      - ti_abd_joint
+      - ti_cadera_joint
+      - ti_rodilla_joint
+      - td_abd_joint
+      - td_cadera_joint
+      - td_rodilla_joint
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: true   # se puede mandar solo una parte de las articulaciones
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    constraints:
+      stopped_velocity_tolerance: 0.0
+      goal_time: 1.0                  # la accion da error si 1 s despues del final no se llego
+      di_abd_joint:     {goal: 0.05}  # rad (~3 grados)
+      di_cadera_joint:  {goal: 0.05}
+      di_rodilla_joint: {goal: 0.05}
+      dd_abd_joint:     {goal: 0.05}
+      dd_cadera_joint:  {goal: 0.05}
+      dd_rodilla_joint: {goal: 0.05}
+      ti_abd_joint:     {goal: 0.05}
+      ti_cadera_joint:  {goal: 0.05}
+      ti_rodilla_joint: {goal: 0.05}
+      td_abd_joint:     {goal: 0.05}
+      td_cadera_joint:  {goal: 0.05}
+      td_rodilla_joint: {goal: 0.05}
+    # PID de posicion -> esfuerzo (N.m/rad, N.m/(rad.s), N.m.s/rad). p ~ rigidez del lazo de un ST3215
+    # (40,9 segun SmallDog). El termino i quita el error permanente bajo carga, como el servo real.
+    gains:
+      di_abd_joint:     {p: 40.0, i: 20.0, d: 0.3, i_clamp: 1.0}
+      di_cadera_joint:  {p: 40.0, i: 20.0, d: 0.2, i_clamp: 1.0}
+      di_rodilla_joint: {p: 40.0, i: 20.0, d: 0.1, i_clamp: 1.0}
+      dd_abd_joint:     {p: 40.0, i: 20.0, d: 0.3, i_clamp: 1.0}
+      dd_cadera_joint:  {p: 40.0, i: 20.0, d: 0.2, i_clamp: 1.0}
+      dd_rodilla_joint: {p: 40.0, i: 20.0, d: 0.1, i_clamp: 1.0}
+      ti_abd_joint:     {p: 40.0, i: 20.0, d: 0.3, i_clamp: 1.0}
+      ti_cadera_joint:  {p: 40.0, i: 20.0, d: 0.2, i_clamp: 1.0}
+      ti_rodilla_joint: {p: 40.0, i: 20.0, d: 0.1, i_clamp: 1.0}
+      td_abd_joint:     {p: 40.0, i: 20.0, d: 0.3, i_clamp: 1.0}
+      td_cadera_joint:  {p: 40.0, i: 20.0, d: 0.2, i_clamp: 1.0}
+      td_rodilla_joint: {p: 40.0, i: 20.0, d: 0.1, i_clamp: 1.0}

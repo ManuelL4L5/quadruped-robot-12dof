@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!--
+  Cuadrupedo de 12 GDL del proyecto de Robotica Avanzada (UTEC 2026-2).
+
+  Generar el URDF        xacro ra_cuadrupedo.urdf.xacro gazebo:=false > ra_cuadrupedo.urdf
+  Argumento gazebo       true agrega ros2_control, la IMU y los sensores de contacto de Gazebo
+
+  Marco base_link = centro del cuerpo en x e y, a la altura de los ejes de abduccion
+  (x adelante, y izquierda, z arriba). De pie, base_link queda a 0.1873 m del suelo.
+  Patas di (delantera izquierda), dd (delantera derecha), ti (trasera izquierda), td (trasera derecha).
+  Medidas y masas en config/robot.yaml.
+-->
+<robot name="ra_cuadrupedo" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="gazebo" default="true"/>
+
+  <!-- Parametros (config/robot.yaml) -->
+  <xacro:property name="P" value="${xacro.load_yaml('$(find ra_cuadrupedo_description)/config/robot.yaml')}"/>
+  <xacro:property name="G" value="${P['geometria']}"/>
+  <xacro:property name="C" value="${P['cuerpo']}"/>
+  <xacro:property name="S" value="${P['servo']}"/>
+  <xacro:property name="L" value="${P['limites']}"/>
+  <xacro:property name="M" value="${P['masas']}"/>
+  <xacro:property name="GZ" value="${P['gazebo']}"/>
+
+  <xacro:include filename="$(find ra_cuadrupedo_description)/urdf/inercias.xacro"/>
+  <xacro:include filename="$(find ra_cuadrupedo_description)/urdf/pata.xacro"/>
+
+  <material name="cuerpo"><color rgba="0.80 0.80 0.82 1"/></material>
+  <material name="servo"><color rgba="0.20 0.20 0.22 1"/></material>
+  <material name="pata"><color rgba="0.95 0.55 0.15 1"/></material>
+  <material name="pie"><color rgba="0.10 0.10 0.10 1"/></material>
+  <material name="bateria"><color rgba="0.20 0.55 0.30 1"/></material>
+
+  <!-- ===== Cuerpo ===== -->
+  <link name="base_link">
+    <xacro:inercia_completa d="${M['base_link']}" sy="1"/>
+    <visual>
+      <origin xyz="0 0 ${C['z_centro']}" rpy="0 0 0"/>
+      <geometry><box size="${C['largo']} ${C['ancho']} ${C['alto']}"/></geometry>
+      <material name="cuerpo"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${C['z_centro']}" rpy="0 0 0"/>
+      <geometry><box size="${C['largo']} ${C['ancho']} ${C['alto']}"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Bateria, fija al cuerpo (eslabon aparte para poder cambiar su masa y su posicion) -->
+  <link name="bateria">
+    <xacro:inercia_caja m="${M['bateria']['m']}" x="${M['bateria']['caja'][0]}" y="${M['bateria']['caja'][1]}"
+                        z="${M['bateria']['caja'][2]}"/>
+    <visual>
+      <geometry><box size="${M['bateria']['caja'][0]} ${M['bateria']['caja'][1]} ${M['bateria']['caja'][2]}"/></geometry>
+      <material name="bateria"/>
+    </visual>
+  </link>
+  <joint name="bateria_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="bateria"/>
+    <origin xyz="${M['bateria']['cm'][0]} ${M['bateria']['cm'][1]} ${M['bateria']['cm'][2]}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- IMU (ICM-20948) -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="${C['imu_xyz'][0]} ${C['imu_xyz'][1]} ${C['imu_xyz'][2]}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== Patas ===== -->
+  <xacro:pata p="di" sx="1"  sy="1"  horq="${M['horquilla_delantera']}"/>
+  <xacro:pata p="dd" sx="1"  sy="-1" horq="${M['horquilla_delantera']}"/>
+  <xacro:pata p="ti" sx="-1" sy="1"  horq="${M['horquilla_trasera']}"/>
+  <xacro:pata p="td" sx="-1" sy="-1" horq="${M['horquilla_trasera']}"/>
+
+  <!-- ===== Simulacion ===== -->
+  <xacro:if value="$(arg gazebo)">
+    <xacro:include filename="$(find ra_cuadrupedo_description)/urdf/gazebo.xacro"/>
+  </xacro:if>
+
+</robot>

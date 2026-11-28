@@ -1,0 +1,38 @@
+{
+ "parametros": {
+  "masa": 3.0,
+  "L1": 90.0,
+  "L2": 95.0,
+  "r_pie": 13.0,
+  "frac_h": 0.78,
+  "zancada": 100.0,
+  "alza": 35.0,
+  "D_x": 200.0,
+  "w_r": 45.0,
+  "w_l": 40.0,
+  "d_z": 30.0,
+  "servo_L": 45.22,
+  "servo_W": 24.72,
+  "servo_H": 35.0,
+  "servo_eje": 10.11,
+  "hub_D": 19.2,
+  "hub_mas": 20.3,
+  "hub_menos": 16.95,
+  "par_bloqueo": 2.94,
+  "par_consistente": 1.5
+ },
+ "resultados": {
+  "h": 144.3,
+  "x_rodilla": -57.85,
+  "q1_pie": -39.999,
+  "q2_pie": 77.512,
+  "tau_rodilla_pie": 0.851,
+  "tau_cadera_max": 0.736,
+  "tau_rodilla_max": 1.108,
+  "q1_min": -62.313,
+  "q1_max": -16.323,
+  "q2_min": 68.751,
+  "q2_max": 107.628,
+  "extension_max": 0.825
+ }
+}

@@ -1,0 +1,1095 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+	(uuid "852760d1-30fc-50a6-a093-02157aebe29b")
+	(paper "A4")
+	(title_block
+		(title "Pata — hub y 3 servos")
+		(date "2026-09-14")
+		(rev "A")
+		(company "Proyecto de Robótica Avanzada — UTEC")
+	)
+	(lib_symbols
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794) (xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cuadrupedo:Molex_5267_3P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Molex_5267_3P"
+				(at 0 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Conector (header) Molex 5267 3 pines, paso 2,50 mm (hub). Orden visto desde la placa"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Molex_5267_3P_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Molex_5267_3P_1_1"
+				(pin passive line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "DATA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cuadrupedo:ST3215"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "M"
+				(at 0 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "ST3215"
+				(at 0 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Servo Feetech ST-3215-C018 (12 V, 30 kg·cm). Orden visto desde el servo: VCC siempre el central"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "ST3215_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "ST3215_1_1"
+				(pin bidirectional line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "DATA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(hierarchical_label "VBAT" (shape passive) (at 20.32 33.02 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "56c101bb-da0f-56b4-807b-7fbb36e6c2c9"))
+	(symbol (lib_id "Device:Fuse") (at 33.02 33.02 90)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c0206fd9-4c80-5b18-9df6-9c3112a5485a")
+		(property "Reference" "F10" (at 33.02 29.21 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "MINI 10 A" (at 33.02 36.83 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "portafusibles en línea 18 AWG en la entrada del hub" (at 33.02 33.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2ba1fe2b-99dd-54aa-87e6-a2e94edd5404"))
+		(pin "2" (uuid "5de45013-b14c-5d3b-a662-db360602bcc0"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "F10") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "F20") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "F30") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "F40") (unit 1))
+		))
+	)
+	(wire (pts (xy 20.32 33.02) (xy 29.21 33.02)) (stroke (width 0) (type default)) (uuid "8423be9a-ff42-5aef-815b-0ca542631c6f"))
+	(wire (pts (xy 36.83 33.02) (xy 43.18 33.02)) (stroke (width 0) (type default)) (uuid "6d3ff03c-1337-518a-bcfa-347e64c0a7ca"))
+	(junction (at 43.18 33.02) (diameter 0) (color 0 0 0 0) (uuid "68081841-e8a7-54e9-98c7-65b8a2a6a839"))
+	(symbol (lib_id "Device:C_Polarized") (at 43.18 39.37 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1d122736-2ffd-5c58-875e-0ac6eb17a764")
+		(property "Reference" "C10" (at 45.72 36.83 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1000 µF / 25 V baja ESR" (at 45.72 41.91 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 43.18 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 43.18 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 43.18 39.37 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b0ff2ee3-49b9-55bb-96b6-fad23e5e2857"))
+		(pin "2" (uuid "52a60067-e712-5d4d-80ab-10ed3d42eecf"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "C10") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "C20") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "C30") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "C40") (unit 1))
+		))
+	)
+	(wire (pts (xy 43.18 33.02) (xy 43.18 35.56)) (stroke (width 0) (type default)) (uuid "21ec73e4-2698-58f6-bad7-977a1bc55da3"))
+	(wire (pts (xy 43.18 43.18) (xy 43.18 45.72)) (stroke (width 0) (type default)) (uuid "f8b319eb-5cce-573d-a6f6-fc7a5fd1821b"))
+	(symbol (lib_id "power:GND") (at 43.18 45.72 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7220b9ab-1ced-57a4-a09d-575efd4fc611")
+		(property "Reference" "#PWR101" (at 43.18 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 43.18 49.53 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 43.18 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "084f39a9-399c-5ede-854f-cf1172d3aaad"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#PWR101") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#PWR201") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#PWR301") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#PWR401") (unit 1))
+		))
+	)
+	(wire (pts (xy 43.18 33.02) (xy 53.34 33.02)) (stroke (width 0) (type default)) (uuid "e30ba7dc-cafb-5fc7-9d08-a6534a5678ff"))
+	(junction (at 53.34 33.02) (diameter 0) (color 0 0 0 0) (uuid "436b2e17-7a6d-5bc6-962e-fcde6ad84cc3"))
+	(wire (pts (xy 53.34 33.02) (xy 53.34 30.48)) (stroke (width 0) (type default)) (uuid "da2e919c-b337-5d17-816f-4efcd802cf3b"))
+	(symbol (lib_id "power:PWR_FLAG") (at 53.34 30.48 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d01a191f-0e8c-580a-9c82-a0444661fd3d")
+		(property "Reference" "#FLG101" (at 53.34 28.575 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 53.34 26.67 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 53.34 30.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 53.34 30.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 53.34 30.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "925e76d4-14bc-58f2-b3de-cc7c56744ffb"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#FLG101") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#FLG201") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#FLG301") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#FLG401") (unit 1))
+		))
+	)
+	(wire (pts (xy 53.34 33.02) (xy 60.96 33.02)) (stroke (width 0) (type default)) (uuid "08c53aed-7b4d-52eb-8815-b077d634ba04"))
+	(label "VPATA" (at 60.96 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a6511a24-e6d5-5711-9247-999a7ba5fcd4"))
+	(hierarchical_label "GND" (shape passive) (at 20.32 53.34 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f1679c0e-e832-5d4d-aecf-8d3d20d53616"))
+	(wire (pts (xy 20.32 53.34) (xy 25.4 53.34)) (stroke (width 0) (type default)) (uuid "8b0a4721-d542-5121-a04d-4093ebb32c14"))
+	(symbol (lib_id "power:GND") (at 25.4 53.34 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d5004808-17d6-5042-8866-a7b8cff3b4ad")
+		(property "Reference" "#PWR102" (at 25.4 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 25.4 57.15 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 25.4 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 25.4 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7a79bc41-d0d1-5893-ae42-c1aca95ed1a9"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#PWR102") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#PWR202") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#PWR302") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#PWR402") (unit 1))
+		))
+	)
+	(text "portafusibles en\nlínea 18 AWG" (exclude_from_sim no) (at 20.32 44.45 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0b9da44f-a2df-5535-b6d4-68a62a93263f"))
+	(hierarchical_label "DATA" (shape bidirectional) (at 20.32 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4b05f6ad-486a-5fad-a093-0628f47255b1"))
+	(wire (pts (xy 20.32 68.58) (xy 30.48 68.58)) (stroke (width 0) (type default)) (uuid "c27fb0ad-04fb-5c0e-bf7f-26530a60018a"))
+	(label "DATA" (at 30.48 68.58 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8405af01-f4e3-5161-bf63-16adb1453eeb"))
+	(symbol (lib_id "cuadrupedo:Molex_5267_3P") (at 139.7 45.72 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "16f4172d-093a-50df-84e8-66038a9b5a4d")
+		(property "Reference" "J11" (at 132.08 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "Molex 5267 3P" (at 132.08 55.88 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 139.7 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 139.7 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1598173d-edba-59fa-b809-36460d38342a"))
+		(pin "2" (uuid "13593c1b-8ccb-5334-9874-4bbb87ac16f3"))
+		(pin "3" (uuid "ffbc9a48-7054-54a7-9906-256b1498c591"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "J11") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "J21") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "J31") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "J41") (unit 1))
+		))
+	)
+	(symbol (lib_id "cuadrupedo:ST3215") (at 182.88 45.72 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "11326426-266e-53eb-8634-a2cbaf9467fc")
+		(property "Reference" "M11" (at 175.26 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ST-3215-C018 abducción" (at 175.26 55.88 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 182.88 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 182.88 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 182.88 45.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "3" (uuid "bfa50dc4-15dc-59e7-9750-c3b56e56fa69"))
+		(pin "2" (uuid "1442d759-5419-551f-ab0d-393949369e2c"))
+		(pin "1" (uuid "70e689bb-acf4-58f2-b1af-d457ce5375ea"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "M11") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "M21") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "M31") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "M41") (unit 1))
+		))
+	)
+	(wire (pts (xy 149.86 40.64) (xy 172.72 40.64)) (stroke (width 0) (type default)) (uuid "cf9cebbb-134a-530e-b8f1-5e2c0ea904bb"))
+	(wire (pts (xy 149.86 45.72) (xy 172.72 45.72)) (stroke (width 0) (type default)) (uuid "dab620a2-7118-57d1-8763-887213a8a27f"))
+	(wire (pts (xy 149.86 50.8) (xy 172.72 50.8)) (stroke (width 0) (type default)) (uuid "453b93a2-858b-5591-902c-d1327cfae34d"))
+	(label "DATA" (at 153.67 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "966433c9-14c8-5fae-9f68-cff790bff492"))
+	(label "VPATA" (at 153.67 45.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "24767452-5caf-5209-ae76-8e9293a395bb"))
+	(junction (at 161.29 50.8) (diameter 0) (color 0 0 0 0) (uuid "9cb10b0c-bfa8-593f-b8c6-dc057a6eb67f"))
+	(wire (pts (xy 161.29 50.8) (xy 161.29 54.61)) (stroke (width 0) (type default)) (uuid "8f1e190b-877f-553c-bffe-75fa00d5a904"))
+	(symbol (lib_id "power:GND") (at 161.29 54.61 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "467c06fe-9186-521a-8097-7b55302ea339")
+		(property "Reference" "#PWR103" (at 161.29 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 161.29 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 161.29 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.29 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.29 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "689f720d-3f31-5dec-8d32-f33919837c9e"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#PWR103") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#PWR203") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#PWR303") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#PWR403") (unit 1))
+		))
+	)
+	(symbol (lib_id "cuadrupedo:Molex_5267_3P") (at 139.7 91.44 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "78a9d216-fd29-593f-9a01-f17178f65b26")
+		(property "Reference" "J12" (at 132.08 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "Molex 5267 3P" (at 132.08 101.6 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 139.7 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 139.7 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "710bfd19-12a3-521b-9203-3ed9d55ecf3d"))
+		(pin "2" (uuid "70d6eed6-b235-5d5b-b0f1-0fc2f0095749"))
+		(pin "3" (uuid "6d2f9dea-a522-5fe1-85d4-73060fca14aa"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "J12") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "J22") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "J32") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "J42") (unit 1))
+		))
+	)
+	(symbol (lib_id "cuadrupedo:ST3215") (at 182.88 91.44 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "ac2c9410-75fd-58c0-9fc3-b754351cfa73")
+		(property "Reference" "M12" (at 175.26 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ST-3215-C018 cadera" (at 175.26 101.6 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 182.88 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 182.88 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 182.88 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "3" (uuid "42660473-fd6c-5011-90df-5eaf53a8cb5f"))
+		(pin "2" (uuid "624e4582-c986-5dfa-b449-ffbc2304bdc6"))
+		(pin "1" (uuid "ef4c533b-d38d-5595-8924-92079d9175fd"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "M12") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "M22") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "M32") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "M42") (unit 1))
+		))
+	)
+	(wire (pts (xy 149.86 86.36) (xy 172.72 86.36)) (stroke (width 0) (type default)) (uuid "cfe803c9-8c98-5bc5-80f6-caf824d6d1fa"))
+	(wire (pts (xy 149.86 91.44) (xy 172.72 91.44)) (stroke (width 0) (type default)) (uuid "0a2204a2-377e-5efb-ab6e-12f5d1d1a98f"))
+	(wire (pts (xy 149.86 96.52) (xy 172.72 96.52)) (stroke (width 0) (type default)) (uuid "809db427-86cf-5b08-9242-904420eda1b1"))
+	(label "DATA" (at 153.67 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6cfa1634-c249-56ad-a751-3fd6cf39cfbb"))
+	(label "VPATA" (at 153.67 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dbdc1f67-9cea-5859-b39f-334fd5db3686"))
+	(junction (at 161.29 96.52) (diameter 0) (color 0 0 0 0) (uuid "1b34c45b-dd63-5072-8560-1e2ab3536b6f"))
+	(wire (pts (xy 161.29 96.52) (xy 161.29 100.33)) (stroke (width 0) (type default)) (uuid "e037cadc-c553-5fa4-b7e2-a348937bebcd"))
+	(symbol (lib_id "power:GND") (at 161.29 100.33 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8084fca0-761b-5851-b824-778bdecd6ddc")
+		(property "Reference" "#PWR104" (at 161.29 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 161.29 104.14 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "45b03e6a-57b3-5ae0-9866-171dcd6bb032"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#PWR104") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#PWR204") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#PWR304") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#PWR404") (unit 1))
+		))
+	)
+	(symbol (lib_id "cuadrupedo:Molex_5267_3P") (at 139.7 137.16 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "0046c3b3-f398-5a5a-b36a-fa17b9b3194b")
+		(property "Reference" "J13" (at 132.08 127 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "Molex 5267 3P" (at 132.08 147.32 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 139.7 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 139.7 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "256256a0-06ba-5fea-ab2d-2473a19e5540"))
+		(pin "2" (uuid "d66ffb20-7399-5a12-8b33-a441307fc7c2"))
+		(pin "3" (uuid "76c42e26-cbe7-57f4-887c-322089cd4133"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "J13") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "J23") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "J33") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "J43") (unit 1))
+		))
+	)
+	(symbol (lib_id "cuadrupedo:ST3215") (at 182.88 137.16 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f7946ff5-769b-5a05-9597-946d5956a230")
+		(property "Reference" "M13" (at 175.26 127 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ST-3215-C018 rodilla" (at 175.26 147.32 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 182.88 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 182.88 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 182.88 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "3" (uuid "95d791d3-77c3-58d4-8daa-6976464f12e0"))
+		(pin "2" (uuid "180e528f-a992-590e-94cb-4cbf5026cdec"))
+		(pin "1" (uuid "b33dea87-1e7e-5db0-83ce-f5aeaf059739"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "M13") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "M23") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "M33") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "M43") (unit 1))
+		))
+	)
+	(wire (pts (xy 149.86 132.08) (xy 172.72 132.08)) (stroke (width 0) (type default)) (uuid "748a3181-4be5-56d4-950c-d126b7f1ccbe"))
+	(wire (pts (xy 149.86 137.16) (xy 172.72 137.16)) (stroke (width 0) (type default)) (uuid "4f40fe7c-62af-5bba-b0f8-e9daa5232ba0"))
+	(wire (pts (xy 149.86 142.24) (xy 172.72 142.24)) (stroke (width 0) (type default)) (uuid "8ee01e2e-8282-576d-b653-6f75b35c6008"))
+	(label "DATA" (at 153.67 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ac95b73f-4e88-58a8-8a07-f9c10d452afa"))
+	(label "VPATA" (at 153.67 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "aea593bc-70b6-53bb-adf8-bc904b86d9aa"))
+	(junction (at 161.29 142.24) (diameter 0) (color 0 0 0 0) (uuid "3ab32ff4-0d89-54e2-9fe5-3ba6a500d73f"))
+	(wire (pts (xy 161.29 142.24) (xy 161.29 146.05)) (stroke (width 0) (type default)) (uuid "5744e9da-68f8-5915-953c-b672b8216369"))
+	(symbol (lib_id "power:GND") (at 161.29 146.05 0)
+		(unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "45a0e69b-e2e2-5501-b33a-40e4a76dcd63")
+		(property "Reference" "#PWR105" (at 161.29 152.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 161.29 149.86 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 161.29 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.29 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.29 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "24d61506-66b0-5b27-8ec5-37ab816d1921"))
+		(instances (project "cuadrupedo"
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/cc86103d-8db2-55f7-a493-4859f05497e9" (reference "#PWR105") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/2202b1ae-2b7f-57a8-8035-6c5761d73edb" (reference "#PWR205") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/98dc0027-1a6e-55c9-b54f-6e50c9ff506f" (reference "#PWR305") (unit 1))
+			(path "/3eb197e4-6105-5d8c-86d9-667ff3d84e07/11508a80-4bd3-586b-acc2-0844acbfaaf1" (reference "#PWR405") (unit 1))
+		))
+	)
+	(text "cable de 3 hilos del servo (≈ 20 cm)" (exclude_from_sim no) (at 148.59 31.75 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "47cdfdda-715f-5c6c-a8a7-2b2f470a780c"))
+	(text "Hub: placa perforada 5×7 cm. 12 V y GND del hub con hilo\nde 18 AWG (hasta 8 A), SOLDADOS al hub, no enchufados, con\nalivio de tensión: si el GND se suelta, hasta 8 A vuelven por\nel GND del hilo de datos y queman la placa lógica.\nCada servo en su propio conector (contacto 5264 ≈ 3 A)." (exclude_from_sim no) (at 205.74 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "feccff46-0b59-5339-94a1-5a54adf8d38c"))
+	(text "Las redes DATA / VPATA / GND de los tres conectores\nse unen en el hub (mismo hilo de datos)." (exclude_from_sim no) (at 205.74 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2925c3e3-95da-5e61-86b5-50f08111a859"))
+	(text "Referencias por instancia: pata k → F{k}0, C{k}0,\nJ{k}1-3, M{k}1-3 (DI=1, DD=2, TI=3, TD=4)." (exclude_from_sim no) (at 205.74 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8c932cd9-cf31-55b4-874e-74bde1db4751"))
+	(text "IDs por instancia (k = 1 DI, 2 DD, 3 TI, 4 TD):\nM{k}1 = 3k−2 abducción, M{k}2 = 3k−1 cadera, M{k}3 = 3k rodilla\n→ DI 1-2-3, DD 4-5-6, TI 7-8-9, TD 10-11-12.\nTodos salen de fábrica con el mismo ID: asignarlos de uno en uno\nen banco (adaptador con jumper H4 en «B», por USB)." (exclude_from_sim no) (at 20.32 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "277f8ed5-4154-5346-bd0b-7624fc31662c"))
+	(embedded_fonts no)
+)

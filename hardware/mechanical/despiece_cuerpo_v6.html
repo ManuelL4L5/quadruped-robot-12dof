@@ -1,0 +1,976 @@
+<meta charset="utf-8">
+<title>Despiece del cuadrúpedo v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eef1f5;
+  --panel:#ffffff;
+  --ink:#15202c;
+  --muted:#586575;
+  --faint:#8f9aa8;
+  --line:#d4dae2;
+  --grid:#e8ecf1;
+  --chip:#e3e8ee;
+  --chip-on:#15202c;
+  --chip-on-ink:#ffffff;
+  --focus:#2f5f9e;
+  --accent:#c2327a;
+  --scene:#e4e9ef;
+  --scene-grid:#c3ccd7;
+  --scene-grid2:#d6dde5;
+  --tip-bg:rgba(21,32,44,.92);
+  --tip-ink:#ffffff;
+  --et-bg:rgba(255,255,255,.88);
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+    --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+    --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --tip-bg:rgba(228,233,239,.95); --tip-ink:#0e1319; --et-bg:rgba(21,28,36,.88);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+  --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+  --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --tip-bg:rgba(228,233,239,.95); --tip-ink:#0e1319; --et-bg:rgba(21,28,36,.88);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:24px 56px;display:grid;gap:16px}
+header h1{font-size:clamp(23px,2.7vw,31px);font-weight:700;letter-spacing:-.012em;line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:80ch}
+header a{color:var(--focus)}
+.version{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 8px;margin-bottom:8px}
+.ctrl{display:grid;gap:10px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.grupo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grupo>span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 13px/1 var(--sans);padding:7px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 13px/1 var(--sans);color:var(--muted);background:transparent;border:1px dashed var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chips button[aria-pressed="true"]{color:var(--ink);background:var(--panel);border:1px solid var(--faint)}
+.chips button i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+input[type=range]{width:180px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.visor{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vista{position:relative;width:100%;aspect-ratio:16/10;min-height:360px;background:var(--scene);touch-action:none}
+.vista canvas{display:block;width:100%;height:100%}
+#etiquetas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.et{position:absolute;left:0;top:0;font:500 11.5px/1.2 var(--sans);color:var(--ink);background:var(--et-bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;white-space:nowrap;transform-origin:0 0}
+.et::before{content:"";position:absolute;left:-4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ink)}
+.et.pieza{font-weight:700;font-size:12.5px}
+.et.paso{border-color:var(--accent);color:var(--accent)}
+.et.paso::before{background:var(--accent)}
+#tip{position:absolute;max-width:300px;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.4;padding:7px 9px;border-radius:6px}
+#sin-webgl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--muted)}
+.visor figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:9px 14px 12px;font-size:12.5px;color:var(--muted)}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font:400 12px/1.4 var(--mono)}
+.leyenda span{display:inline-flex;align-items:center;gap:5px}
+.leyenda b{display:inline-block;width:14px;height:4px;border-radius:2px}
+.info{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.card h2{font-size:17px;margin:0;font-weight:700}
+.card-h{font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--line)}
+td{padding:8px 10px 8px 0;vertical-align:top;border-bottom:1px solid var(--grid)}
+td:first-child{font-weight:600;white-space:nowrap}
+ul.lista{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14px}
+ul.lista b{font-weight:600}
+ol.pasos{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px}
+.nota{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.nota p{margin:0;max-width:100ch}
+.nota ul.lista{font-size:13px;gap:5px;padding-left:2px;max-width:100ch}
+.nota ul.lista li::before{content:"·";margin-right:7px;color:var(--faint)}
+.col{display:grid;gap:16px}
+@media (max-width:900px){.info{grid-template-columns:1fr}}
+@media (max-width:640px){.vista{aspect-ratio:4/5}input[type=range]{width:130px}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="version">Versión 6 · 22-10-2026</span>
+    <h1>Despiece del cuadrúpedo</h1>
+    <p>Cuerpo en seis piezas impresas, redibujado con las medidas reales de los componentes y revisado por choques, montaje y parte eléctrica. El nodo de potencia son dos PCT-218 en una cuna impresa con la cubierta, detrás de la Pi. Horquillas y patas simplificadas. La v6 añade el soporte de clic del BEC y deja la rama lógica de la primera versión sin VBAT_SENSE ni el PTC de VLOG. Versiones anteriores: <a href="https://claude.ai/artifact/Qx7yS98rHFM9mbNp7jyHBh">despiece v5</a> y <a href="https://claude.ai/artifact/7ccZEdKThfhYTPAut3CF2a">despiece v4</a>.</p>
+  </header>
+
+  <section class="ctrl" aria-label="Controles del modelo">
+    <div class="fila">
+      <div class="grupo"><span>Separación</span>
+        <div class="seg" role="group" aria-label="Estado"><button id="b-armado" type="button">Armado</button><button id="b-despiece" type="button">Despiece</button></div>
+        <input id="r-sep" type="range" min="0" max="100" value="0" aria-label="Separación de las piezas">
+      </div>
+      <div class="grupo"><span>Vista</span>
+        <div class="seg" role="group" aria-label="Vista"><button id="v-iso" type="button" data-vista="iso">3/4</button><button id="v-lado" type="button" data-vista="lado">Lado</button><button id="v-arriba" type="button" data-vista="arriba">Arriba</button><button id="v-abajo" type="button" data-vista="abajo">Abajo</button><button id="v-cuna" type="button" data-vista="cuna">Cuna</button><button id="v-nodo" type="button" data-vista="nodo">Nodo</button></div>
+      </div>
+    </div>
+    <div class="grupo"><span>Mostrar</span>
+      <div class="chips" id="chips">
+        <button id="c-lid" type="button" data-vis="lid"><i style="background:#a3adb9"></i>Tapa</button>
+        <button id="c-deck" type="button" data-vis="deck"><i style="background:#4e9e8a"></i>Cubierta lógica</button>
+        <button id="c-nodo" type="button" data-vis="nodo"><i style="background:#c0704e"></i>Cuna del nodo</button>
+        <button id="c-tray" type="button" data-vis="tray"><i style="background:#6f8fb5"></i>Bandeja</button>
+        <button id="c-cunas" type="button" data-vis="cunas"><i style="background:#8f73b3"></i>Cunas</button>
+        <button id="c-hatch" type="button" data-vis="hatch"><i style="background:#c69f3a"></i>Trampilla</button>
+        <button id="c-elec" type="button" data-vis="elec">Electrónica</button>
+        <button id="c-cables" type="button" data-vis="cables">Cables</button>
+        <button id="c-patas" type="button" data-vis="patas">Patas</button>
+        <button id="c-uniones" type="button" data-vis="uniones">Tornillos y pines</button>
+        <button id="c-barrido" type="button" data-vis="barrido">Barrido de horquillas</button>
+        <button id="c-etiq" type="button" data-vis="etiquetas">Etiquetas</button>
+      </div>
+    </div>
+  </section>
+
+  <figure class="visor">
+    <div id="vista" class="vista">
+      <div id="etiquetas"></div>
+      <div id="tip" hidden></div>
+      <p id="sin-webgl" hidden></p>
+    </div>
+    <figcaption>
+      <span>Arrastra para girar, rueda o pellizca para acercar y pasa el cursor por cualquier pieza o cable para ver qué es. Anillos magenta: conectores que se sueltan.</span>
+      <span class="leyenda" aria-label="Colores de los cables">
+        <span><b style="background:#d64541"></b>+12 V</span>
+        <span><b style="background:#3a3f45"></b>GND</span>
+        <span><b style="background:#8e5bd6"></b>USB-C 5 V</span>
+        <span><b style="background:#b39ddb"></b>mazo de datos</span>
+        <span><b style="background:#e3b505"></b>UART1</span>
+        <span><b style="background:#45b36b"></b>UART2</span>
+        <span><b style="background:#e9ecef;outline:1px solid #b9c0c8"></b>bus de servos</span>
+        <span><b style="background:#7c848f"></b>cable de servo</span>
+        <span><b style="background:#3b8fd9"></b>SPI IMU</span>
+        <span><b style="background:#8b96a3"></b>USB Pi–ESP32</span>
+        <span><b style="background:#f4f4f4;outline:1px solid #b9c0c8"></b>balanceo</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="info">
+    <section class="card">
+      <h2>Seis piezas, cada una con su función</h2>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Pieza</th><th>Qué lleva</th><th>Cómo se une</th><th>Impresión</th></tr></thead>
+          <tbody>
+            <tr><td>Bandeja</td><td>La potencia de la batería: XT60H suelto en coleta, fusible principal de 30 A, los dos adaptadores de bus, la alarma (hundida en un bolsillo del suelo) y los fusibles de pata. El suelo tiene el hueco de la batería.</td><td>Es la base: las demás piezas se atornillan a ella.</td><td>4 perímetros, 25–30 % giroide</td></tr>
+            <tr><td>Cunas (2)</td><td>Los dos servos de abducción de cada extremo y el hub doble de esas dos patas.</td><td>4 × M3 desde dentro de la bandeja a insertos en la cuna, y 2 pines de centrado de ⌀7 que toman el corte.</td><td>5 perímetros, 40 %: reciben las cargas de las patas</td></tr>
+            <tr><td>Trampilla</td><td>La batería, sobre espuma de 2 mm, con correa de velcro y dos nervios que la centran. Sale entera como un cajón.</td><td>2 ganchos atrás que suben por ranuras del suelo y apoyan encima, y 2 tornillos de mano delante, a insertos colocados desde arriba. Va por debajo del suelo y solapa el hueco.</td><td>3–4 perímetros</td></tr>
+            <tr><td>Cubierta lógica</td><td>Pi 5 en separadores de 10 mm, ESP32 en zócalo sobre perfboard, IMU, la cuna del nodo con los dos PCT-218, la rama lógica (F2, el BEC de canto en su soporte de clic y una plaquita con C2) y otra plaquita con C1 y el TVS. Tiene tres pasos de cable.</td><td>4 × M3 a insertos en los salientes de la bandeja. La cuna del nodo, los cuatro postes de las plaquitas y el soporte del BEC son parte de la misma pieza.</td><td>4 perímetros, 25 %, boca arriba y sin soportes</td></tr>
+            <tr><td>Tapa</td><td>Rejilla sobre el disipador de la Pi y el nodo, ranuras sobre el BEC y el pisador con espuma que asegura el BEC. Llega hasta el frente de las horquillas y cubre los dos hubs.</td><td>4 × M3 a separadores de latón M3 × 35 atornillados en la cubierta.</td><td>3 perímetros, 15–20 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="nota">
+        <p><b>Por qué el nodo va en la cubierta.</b> Un PCT-218 mide 41 × 21 × 14,5 mm, las palancas suben unos 7,5 mm al abrirse y el cable necesita 20–40 mm para doblarse delante de las entradas. En la bandeja solo hay 28 mm de alto. Sobre la cubierta hay sitio, y las palancas se alcanzan quitando la tapa. Aguanta la corriente: al trotar el tronco lleva unos 3 A, frente a los 32 A del conector. Los picos de 25–40 A, cuando se traban varios servos, superan ese valor pero duran 2 s como mucho, hasta que corta la protección de los servos.</p>
+        <p><b>Por qué la cuna va impresa con la cubierta.</b> Así no hacen falta tornillos, insertos ni salientes por debajo, y la cubierta se imprime boca arriba sin soportes. Los bloques quedan sujetos por un labio delantero y por un diente de clic en las paredes de los extremos (o con cinta VHB).</p>
+        <p><b>Por qué no una tapa inferior grande.</b> Si todo el fondo se desatornilla, el cableado de la bandeja queda colgando cada vez que cambias la batería. Así, lo único que sale por abajo es la trampilla con la batería, y el resto del cableado no se toca.</p>
+        <p><b>Por qué cunas aparte.</b> Son las piezas que más sufren: se imprimen más macizas, en su mejor orientación, y se reimprimen sin tocar la bandeja si cambias la cadera. Es la división que usa SmallDog.</p>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="card">
+        <h2>Por dónde cruzan los cables</h2>
+        <ul class="lista">
+          <li><b>Paso del tronco</b> (delante a la derecha): suben el tronco + (desde el fusible de 30 A) y el tronco −, y baja VLOG. Los troncos siguen a la derecha de la Pi (y ≈ −30 y −34) y entran bajo ella hasta el nodo.</li>
+          <li><b>Bajo la Pi</b> (10 mm entre la cubierta y la placa): en la capa baja, el tronco +, TI+ y DI+; en la capa alta, el tronco −, TD−, DD− y la rama lógica −. Además, el SPI de la IMU, por delante.</li>
+          <li><b>Paso izquierdo</b> (junto al ESP32): bajan la potencia de DI y TI y el mazo con UART1 y UART2, soldado bajo el perfboard del ESP32.</li>
+          <li><b>Paso derecho</b> (sobre la alarma): baja la potencia de DD y TD. TD+, DD+ y la rama lógica + salen del nodo hacia la derecha sin cruzar el tronco.</li>
+          <li><b>Ventanas de bus</b> (una en cada mamparo): los pares de 18 AWG de las dos patas de ese extremo y el bus de datos de ese hub: DEL por la delantera y TRAS por la trasera. No hay cable de datos entre las cunas.</li>
+          <li><b>Paso central</b> (muesca en la viga superior de cada cuna, detrás del hub): dos columnas por lado. La exterior lleva el par de la pata y el cable del servo de abducción; la interior, el bus de datos, que llega al hub por debajo, por el hueco de sus separadores.</li>
+          <li><b>Salida junto al eje</b>: los cables de cadera y rodilla salen de la cuna al lado del eje de abducción, con brida en la horquilla a 16–20 mm del eje.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Qué hay que soltar</h2>
+        <ol class="pasos">
+          <li><b>Cambiar la batería:</b> quita los dos tornillos de mano y baja la trampilla. El XT60H y el conector del alargue de balanceo van sueltos junto al borde del hueco: sácalos por el hueco y desenchúfalos fuera.</li>
+          <li><b>Cambiar el fusible de 30 A:</b> con la batería desenchufada y la trampilla fuera; su tapa mira al hueco de la batería.</li>
+          <li><b>Abrir la tapa:</b> 4 tornillos, ningún cable. Deja a mano las palancas del nodo y F2 (para abrir F2, aparta la coleta USB-C).</li>
+          <li><b>Levantar la cubierta:</b> batería desenchufada → tapa → soltar en las palancas los 10 cables de potencia que suben de la bandeja (etiquetados) → 4 tornillos → levantarla unos centímetros y desenchufar el conector UART de cada adaptador (el mazo va soldado al perfboard). VLOG y los dos rabos de la plaquita del tronco suben por el paso del tronco: tienen holgura para levantarla unos centímetros. Para sacarla del todo, desuelda los rabos arriba, en la plaquita, y VLOG en su punto.</li>
+          <li><b>Separar una cuna:</b> con la tapa fuera y la cubierta levantada, 4 tornillos desde dentro de la bandeja. Queda colgando de sus cables, que van soldados al hub; no hace falta desconectarla.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="nota">
+    <p><b>Orden de montaje.</b> Cunas en la bandeja (antes que los adaptadores) → electrónica de la bandeja, con los dos rabos de la plaquita del tronco ya empalmados al tronco + (después del fusible) y al tronco − → separadores de la tapa y de la Pi en la cubierta (M3 avellanados desde abajo) → IMU, perfboard del ESP32 sobre sus separadores de nylon de 3 mm (con el mazo y el SPI ya soldados por debajo), F2, la plaquita de la rama lógica (ya soldada), el BEC con sus cables ya soldados (encaja con un clic en su soporte) y los PCT-218 → cubierta sobre la bandeja, con el tronco, VLOG y los rabos de C1/D1 subiendo por el paso del tronco → rabos soldados a la plaquita del tronco y la plaquita atornillada → conectores UART en los adaptadores → cables del nodo, primero la capa baja → Pi → coleta y USB → tapa. Con la Pi puesta, las entradas 1–4 de cada bloque y la microSD quedan detrás del disipador: para tocarlas hay que quitar la Pi.</p>
+    <p><b>Para que no se enreden.</b> En la bandeja, la potencia va pegada a las paredes con clips impresos y los datos más arriba o por el otro lado. Sobre la cubierta, la potencia va detrás y a la derecha de la Pi, en dos capas bajo ella. Cada cruce entre piezas tiene un sitio fijo con peine o pasacables de borde redondeado. Corta los cables a medida con 2–3 cm de holgura y etiqueta cada extremo (DI, DD, TI, TD).</p>
+    <p><b>Cambios de la v6 (22-10).</b></p>
+    <ul class="lista">
+      <li><b>Soporte de clic para el BEC</b>, impreso con la cubierta. Sustituye al nervio del v5, que con el BEC real de 6 mm chocaba 0,5 mm. El BEC entra de canto, con los componentes hacia dentro, y se toca solo por sus cantos y por la zona del logo:
+        <ul>
+          <li>el extremo de los puentes 12V/8V entra en un poste en U con un diente que hace clic sobre su esquina superior;</li>
+          <li>el extremo de los agujeros apoya en un tope en L, 3 mm por debajo de IN, así que las cuatro almohadillas quedan libres por las dos caras;</li>
+          <li>un dedo en la zona del logo frena la cara de componentes;</li>
+          <li>con la tapa puesta, un pisador con espuma bloquea la subida.</li>
+        </ul>
+        Ocupa 233 mm² en planta, frente a los 262,5 del nervio y el BEC del v5. Cotas, parámetros para Fusion, medidas y montaje: <code>mecanica/soporte_bec.md</code>.</li>
+      <li>El BEC se dibuja con sus componentes medidos en la foto oficial de Matek (±0,3 mm): diodo SMC, MLCC, MOSFET, inductor y los componentes pequeños.</li>
+      <li>Los cables al BEC (IN, G y la coleta USB-C) acaban ahora en las almohadillas reales (x = 26,55) y entran por la cara de componentes.</li>
+      <li>Las ranuras de la tapa sobre el BEC se ensanchan hacia dentro, hasta y = −49,5, para que caigan sobre la cara de componentes.</li>
+      <li><b>Primera versión sin VBAT_SENSE ni el PTC F3.</b> La alarma de celdas avisa de la batería baja, así que se quitan R1, R2, C5 y el hilo de sensado. VLOG sale directo del 12 V de la plaquita, protegido solo por F2: hazlo en 22 AWG o más grueso para que F2 lo cubra. F3 queda como mejora para después de las pruebas.</li>
+      <li>F2 es uno de los cuatro portafusibles MINI de 18 AWG del banco, con un fusible de 5 A (beige).</li>
+    </ul>
+    <p><b>Cambios de la v5 respecto a la v4.</b> En la v4 la potencia estaba dibujada mucho más pequeña de lo que es. Por ejemplo, el portafusibles MINI salía de 8 × 14 × 7 mm y mide unos 42 × 14 × 25; el XT60 enchufado salía de 16 mm y mide unos 40. Con las medidas reales:</p>
+    <ul class="lista">
+      <li>El nodo pasa a una cuna impresa con la cubierta. P+ queda así: 1 TI+, 2 DI+, 3 tronco +, 4 y 5 libres, 6 TD+, 7 DD+, 8 rama lógica.</li>
+      <li>La cadena batería → XT60H → fusible de 30 A va por el carril derecho y sube por un paso nuevo. El par XT60H va suelto, en coleta, para poder sacarlo por el hueco al cambiar la batería. El balanceo pasa por un alargue fijo en la alarma.</li>
+      <li>Suben a la cubierta la rama lógica (F2, BEC y C2), C1 con el TVS y un PTC nuevo para VLOG. VLOG ya no pasa por el perfboard del ESP32.</li>
+      <li>C2 + F3 y C1 + D1 van en dos plaquitas de perfboard atornilladas a postes impresos con la cubierta (decidido el 19-10). Antes estaban de pie sobre la cubierta, sujetos solo por sus cables, y la vibración habría rajado las soldaduras de las patas. Son de FR-4 de doble cara con agujeros metalizados, porque el TVS es de montaje superficial.
+        <ul>
+          <li>Plaquita de la rama lógica: 10 × 5 agujeros, entre F2 y el paso del tronco, con C2, F3 y R1 (en la v6 queda solo C2).</li>
+          <li>Plaquita del tronco: 7 × 7 agujeros, delante del paso del tronco, con C1 y D1. Le llegan dos rabos de 20 AWG empalmados al tronco en la bandeja.</li>
+          <li>Las dos van a 7 mm de la cubierta, para que el tronco − pase por debajo con holgura.</li>
+          <li>Los condensadores llegan a z = 40,1 (44,1 si son de 10 × 20), a 10 mm de la tapa.</li>
+          <li>Cada tornillo queda a una fila del canto.</li>
+        </ul></li>
+      <li>Buses por extremo (decidido el 19-10): DEL = DI + DD (IDs 1–6, UART1) y TRAS = TI + TD (IDs 7–12, UART2). Cada adaptador va a su hub con un par DATA + GND trenzado y ya no hay cable de datos entre las cunas, que además formaba un lazo de masa entre los dos hubs. El adaptador TRAS va en la esquina trasera izquierda, girado para no tapar el tornillo de la cuna trasera.</li>
+      <li>El ESP32 va enchufado en un zócalo de hembras soldado a un perfboard sobre separadores de 3 mm; los cables se sueldan al perfboard por debajo y el mazo de los UART se suelta en los adaptadores.</li>
+      <li>Los fusibles de pata van en línea, con terminales crimpados y termorretráctil: los portafusibles no caben en ningún recorrido. Los cuatro portafusibles de 18 AWG quedan para el banco.</li>
+      <li>La alarma con carcasa mide 29 mm de alto y solo hay 28 libres: va hundida 2 mm en un bolsillo del suelo, y la repisa se corta sobre ella.</li>
+      <li>Pi 5, Active Cooler, ESP32 y el chip de la IMU se corrigen con los planos oficiales. Los separadores traseros de la tapa se mueven a (−60, ±49,5) y la tapa sube 0,5 mm, para que el separador mida de verdad 35 mm. La rejilla de la tapa llega hasta el nodo y se abren ranuras sobre el BEC.</li>
+      <li>Los condensadores pasan a ⌀10 × 16, la medida del modelo de 25 V. Mide los tuyos: el 1000 µF / 25 V más común es de 10 × 20, que también cabe.</li>
+    </ul>
+    <p><b>Supuestos y medidas pendientes.</b> Varias cotas salen de anuncios y de fotos medidas a escala. Mide con calibrador antes de pasar a Fusion:</p>
+    <ul class="lista">
+      <li>PCT-218: largo y fondo (para el alojamiento de 41,8 × 21,4), altura del eje de entrada (supuesta a 4,5 mm de la base del conector) y alto con la palanca abierta.</li>
+      <li>Alarma: alto con carcasa (si mide 27 mm o menos, el bolsillo sobra), y posición del zumbador y del botón.</li>
+      <li>Par XT60H enchufado (36–41 mm), ancho del portafusibles y largo de los cables de la batería.</li>
+      <li>Ancho de las cuchillas del fusible MINI, para los terminales crimpados.</li>
+      <li>Enchufe USB-C de la coleta: parte rígida de 16 mm o menos; si es más larga, usa uno acodado.</li>
+      <li>Alto del Active Cooler montado; posición de los dos USB-C y de la antena del ESP32 clon; medidas de la placa de la IMU (26 × 15 es un supuesto).</li>
+      <li>Por qué cara sale el cable de la batería: tiene que ser el lado derecho de su cara trasera.</li>
+    </ul>
+    <p><b>Pendiente de decidir.</b></p>
+    <ul class="lista">
+      <li>Cables de los sensores de contacto (FSR) de los cuatro pies: no están dibujados. Irían con el cable del servo de rodilla hasta el hub, con el bus de su hub hasta la bandeja y por el paso izquierdo, junto al mazo, hasta el perfboard del ESP32 (4 señales más 3V3; ADC1 libres: GPIO 2, 6, 7, 8 y 9).</li>
+      <li>C3 (1000 µF) y C4 (100 nF) en los 5 V de la Pi, que están en el esquema. C4 pesa poco y puede ir soldado en las almohadillas OUT y G del BEC. C3 no debe colgar de ellas, porque es justo el fallo que llevó a las plaquitas: o se quita del esquema o va en su propia plaquita, con un par corto desde el BEC.</li>
+      <li>Mejora para después de las pruebas: F3, un PTC de 0,5 A (Bourns MF-R050 o Littelfuse RXEF050), entre VLOG y los adaptadores. Iría de pie en la plaquita de la rama lógica, en x 34,4–37,5, y −49 a −41. No elijas uno de 0,65 A o más: miden 9,7 mm o más y quedan casi pegados al BEC. Hasta entonces, hacer VLOG en 22 AWG basta para que F2 lo proteja.</li>
+      <li>Soporte del BEC: mide tu placa (largo, alto y grosor del PCB, dónde acaba el diodo, resistencias y LED del extremo lejano) e imprime una probeta de la franja del soporte antes que la cubierta.</li>
+      <li>Magnetómetro de la IMU: con el tronco y la rama lógica bajo la Pi y el ventilador encima, no será fiable. El acelerómetro y el giróscopo no se ven afectados.</li>
+    </ul>
+    <p>Los cables están dibujados de forma indicativa y en varios puntos no respetan el radio mínimo: la subida del tronco, las salidas del nodo y el paso central de las cunas. Al cablear, deja 10 mm rectos a la salida de cada entrada y radios de 10 mm o más en 18 AWG y de 14 mm o más en 14 AWG; sube el tronco en arco antes de tumbarlo. Siguen pendientes dos choques que ya venían de la v4: las vigas de la cuna invaden 1,5 mm el servo, y los salientes M3 de la cuna caen dentro del barrido de las horquillas. Hay que verificarlos con el STEP del ST3215 y la horquilla real. Uniones y ajustes de impresión de las cunas tomados de SmallDog (github.com/alarin/smalldog, 3d/README.md).</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const vista = $('#vista'), capaEt = $('#etiquetas'), tip = $('#tip');
+const aviso = msg => { const a = $('#sin-webgl'); a.textContent = msg; a.hidden = false; };
+if (!window.THREE || !THREE.OrbitControls) { aviso('No se pudo cargar three.js: revisa la conexión y recarga la página.'); return; }
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (e) { aviso('Este navegador no tiene WebGL activo, así que no puede mostrar el modelo 3D.'); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+vista.prepend(renderer.domElement);
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 8000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 90;
+controls.maxDistance = 2400;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a93a0, 0.78));
+const sol = new THREE.DirectionalLight(0xffffff, 0.72); sol.position.set(300, 520, 380); scene.add(sol);
+const sol2 = new THREE.DirectionalLight(0xffffff, 0.28); sol2.position.set(-420, 160, -300); scene.add(sol2);
+
+// Marco del robot: X adelante, Y izquierda, Z arriba (mm). three.js usa Y arriba.
+const P = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+/* ------------------------------------------------------------ materiales y utilidades */
+const cache = {};
+function mat(color, o = {}) {
+  const k = color + JSON.stringify(o);
+  if (!cache[k]) cache[k] = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.62, metalness: 0.05 }, o));
+  return cache[k];
+}
+const ACERO = mat('#aeb6bf', { metalness: 0.55, roughness: 0.35 });
+const LATON = mat('#c9a44a', { metalness: 0.6, roughness: 0.35 });
+const SERVO = mat('#2e333b');
+const DISCO = mat('#c8cdd3', { metalness: 0.5, roughness: 0.35 });
+const C = { tray: '#6f8fb5', cunas: '#8f73b3', deck: '#4e9e8a', lid: '#a3adb9', hatch: '#c69f3a', nodo: '#c0704e' };
+
+const GR = {};
+function grupo(id, off) { const g = new THREE.Group(); g.userData.off = off; scene.add(g); GR[id] = g; }
+grupo('tray', [0, 0, 0]); grupo('cunaD', [80, 0, 0]); grupo('cunaT', [-80, 0, 0]);
+grupo('deck', [0, 0, 70]); grupo('nodo', [0, 0, 70]); grupo('lid', [0, 0, 135]); grupo('hatch', [0, 0, -85]);   // la cuna del nodo se imprime con la cubierta
+
+const pick = [];
+function poner(gid, me, capa, info, pieza) {
+  me.userData.capa = capa;
+  if (pieza) me.userData.pieza = pieza;
+  if (info) { me.userData.info = info; pick.push(me); }
+  GR[gid].add(me);
+  return me;
+}
+function caja(x0, x1, y0, y1, z0, z1, m) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), m);
+  me.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+  return me;
+}
+function cil(eje, a0, a1, c1, c2, r, m, seg = 24) {   // 'x': c1 = y, c2 = z · 'y': c1 = x, c2 = z · 'z': c1 = x, c2 = y
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.abs(a1 - a0), seg), m), a = (a0 + a1) / 2;
+  if (eje === 'x') { me.rotation.z = Math.PI / 2; me.position.copy(P(a, c1, c2)); }
+  else if (eje === 'y') { me.rotation.x = Math.PI / 2; me.position.copy(P(c1, a, c2)); }
+  else me.position.copy(P(c1, c2, a));
+  return me;
+}
+function rect(p, x0, x1, y0, y1) { p.moveTo(x0, y0); p.lineTo(x1, y0); p.lineTo(x1, y1); p.lineTo(x0, y1); p.lineTo(x0, y0); return p; }
+function placa(plano, r, huecos, a0, t, m) {   // 'xy': (X,Y) extruida en Z · 'yz': (Y,Z) en X · 'xz': (X,Z) en Y
+  const s = rect(new THREE.Shape(), ...r);
+  for (const h of huecos) {
+    if (h.c) { const q = new THREE.Path(); q.absarc(h.c[0], h.c[1], h.r, 0, Math.PI * 2, true); s.holes.push(q); }
+    else s.holes.push(rect(new THREE.Path(), ...h));
+  }
+  const me = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 10 }), m);
+  if (plano === 'xy') { me.rotation.x = -Math.PI / 2; me.position.y = a0; }
+  else if (plano === 'yz') { me.rotation.y = Math.PI / 2; me.position.x = a0; }
+  else me.position.z = -(a0 + t);
+  return me;
+}
+function barra(A, B, ancho, y0, y1, m) {      // barra en el plano XZ de A=(x,z) a B=(x,z), grosor en Y de y0 a y1
+  const dx = B[0] - A[0], dz = B[1] - A[1];
+  const me = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx, dz), ancho, y1 - y0), m);
+  me.rotation.z = Math.atan2(dz, dx);
+  me.position.copy(P((A[0] + B[0]) / 2, (y0 + y1) / 2, (A[1] + B[1]) / 2));
+  return me;
+}
+function pieza(gid, id, me, info) {
+  poner(gid, me, 'pieza', info, id);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry, 25),
+    new THREE.LineBasicMaterial({ color: 0x1b2430, transparent: true, opacity: id === 'lid' ? 0.35 : 0.45 }));
+  e.position.copy(me.position); e.rotation.copy(me.rotation);
+  poner(gid, e, 'pieza', null, id);
+}
+const elec = (gid, me, info) => poner(gid, me, 'elec', info);
+const union = (gid, me, info) => poner(gid, me, 'union', info);
+
+/* ------------------------------------------------------------ bandeja */
+const mB = mat(C.tray);
+pieza('tray', 'tray', placa('xy', [-76, 76, -60, 60], [[-57, 57, -21, 21], [-63, -60, 15, 23], [-63, -60, -23, -15], [-59, -17, -57.5, -44], { c: [61, 12], r: 1.7 }, { c: [61, -12], r: 1.7 }], -17.5, 2.5, mB),
+  'Bandeja · suelo con el hueco de la batería (114 × 42 mm), las ranuras de los ganchos de la trampilla, los agujeros de los tornillos de mano y el bolsillo de la alarma. Aquí va fijo todo el cableado de potencia.');
+pieza('tray', 'tray', caja(-59, -17, -57.5, -44, -17.5, -17, mB), 'Bandeja · piel de 0,5 mm bajo el bolsillo de la alarma: la alarma con carcasa mide 29 mm de alto y la bandeja tiene 28 libres, así que va hundida 2 mm.');
+pieza('tray', 'tray', caja(-76, 76, 57.5, 60, -15, 13, mB), 'Bandeja · pared izquierda, con clips para los cables.');
+const rejilla = [];
+for (const x of [-26, -23]) for (const z of [-6, -2, 2, 6]) rejilla.push({ c: [x, z], r: 1.1 });
+pieza('tray', 'tray', placa('xz', [-76, 76, -15, 13], [[-50, -30, -8, 4], ...rejilla], -60, 2.5, mB),
+  'Bandeja · pared derecha: ventana para la pantalla de la alarma (ajústala al medir la alarma) y rejilla para oír el zumbador.');
+for (const x0 of [73.5, -76]) {
+  pieza('tray', 'tray', placa('yz', [-60, 60, -15, 13], [[-16, 16, -6, 10]], x0, 2.5, mB),
+    'Bandeja · mamparo con la ventana de bus (32 × 16 mm): por aquí pasan la potencia y los datos de las dos patas de ese extremo.');
+}
+pieza('tray', 'tray', caja(-73.5, 73.5, 54.5, 57.5, 10, 13, mB), 'Bandeja · repisa donde apoya la cubierta lógica.');
+for (const [x0, x1] of [[-73.5, -60], [-16, 73.5]]) pieza('tray', 'tray', caja(x0, x1, -57.5, -54.5, 10, 13, mB), 'Bandeja · repisa derecha, cortada sobre la alarma (la alarma llega a z = 12).');
+for (const s of [1, -1]) {
+  for (const x of [-66, 66]) pieza('tray', 'tray', cil('z', 3, 13, x, s * 53, 4, mB), 'Bandeja · saliente con inserto M3 para la cubierta.');
+  for (const x of (s > 0 ? [-40, 0, 40] : [0, 40])) pieza('tray', 'tray', caja(x - 2, x + 2, s > 0 ? 54.8 : -57.5, s > 0 ? 57.5 : -54.8, 4.5, 9.5, mB), 'Clip de cable impreso en la pared.');
+}
+for (const y of [12, -12]) pieza('tray', 'tray', cil('z', -15, -7, 61, y, 4, mB), 'Bandeja · saliente de 8 mm con inserto M3 colocado desde arriba, para un tornillo de mano de la trampilla.');
+
+// electrónica de potencia (fija en la bandeja): batería → XT60H → fusible de 30 A, en línea por el carril derecho
+elec('tray', caja(-50, -25, -38.4, -22, -15, -5.8, mat('#e2b93b')), 'XT60H hembra, la de la batería. El par (≈ 40 × 16,4 × 9,2 mm; mide el real) va suelto en coleta y se guarda de plano junto al borde del hueco, con velcro: al bajar la trampilla se saca por el hueco y se desenchufa fuera.');
+elec('tray', caja(-25, -8.8, -38.4, -22, -15, -5.8, mat('#cf9f22')), 'XT60H macho del robot, desconexión principal, en una coleta de 12 AWG de unos 8 cm hasta el portafusibles. Con el par de plano, el contacto + queda del lado de la pared (y ≈ −34) y el − del lado del hueco (y ≈ −27): márcalo antes de soldar.');
+elec('tray', caja(2, 44, -46, -21, -15, -1, mat('#3a3f45')), 'Portafusibles MINI de 30 A (12 AWG, ≈ 42 × 14 × 25 mm), de lado. La tapa mira al hueco de la batería: el fusible se cambia por abajo con la trampilla fuera. Entre el XT60H y el portafusibles quedan 11 mm para la coleta y la subida del tronco −.');
+elec('tray', caja(12, 34, -21.6, -21, -13, -3, mat('#d64541')), 'Tapa del portafusibles con el fusible principal de 30 A.');
+elec('tray', caja(-58.5, -17.5, -57.5, -44.5, -17, 12, mat('#2d6cdf', { transparent: true, opacity: 0.9 })), 'Alarma BX100 con carcasa (≈ 41 × 13 × 29 mm, mídela), de pie contra la pared derecha y hundida 2 mm en el bolsillo del suelo. Va enchufada al balanceo mientras el robot funciona; se suelta para cargar y guardar.');
+elec('tray', caja(-50, -30, -58, -57.4, -8, 4, mat('#ff4a4a', { emissive: '#7a1010' })), 'Pantalla de la alarma, visible por la ventana de la pared.');
+elec('tray', caja(-66, -58.5, -53.9, -48.2, -10, 2.3, mat('#f4f4f4')), 'Alargue de balanceo JST-XH de 4 pines enchufado al extremo trasero de la alarma: se queda puesto.');
+elec('tray', caja(-48, -35.7, -27.2, -21.5, -5.8, 1.7, mat('#f4f4f4')), 'Conector del alargue de balanceo (JST-XH hembra), guardado junto al XT60H: al bajar la trampilla se saca por el hueco y la batería se desenchufa fuera.');
+
+// adaptadores de bus: alimentación hacia la pared (VLOG soldado por debajo, en las patas del borne); puertos y header hacia la batería
+const PIEZAS_AD = [   // coordenadas de la placa (STEP): x a lo largo de los 42 mm, y = 0 en el borde de alimentación · [x0, x1, y0, y1, alto, color, texto]
+  [5.2, 14.6, -0.8, 13, 11, '#26282c', 'jack DC (sin usar)'],
+  [16.9, 24.9, -0.8, 7.5, 8.4, '#3f8f5a', 'borne de alimentación: VLOG va soldado por debajo, en sus patas'],
+  [27.3, 36.9, -0.8, 7.3, 3.25, '#b8bec6', 'USB-C'],
+  [5.5, 15.5, 27, 33, 5.9, '#eceff2', 'puerto de servo (entrada vertical)'],
+  [17.5, 27.5, 27, 33, 5.9, '#eceff2', 'puerto de servo (entrada vertical)'],
+  [29.4, 36.8, 30.5, 33, 9, '#1d1d1d', 'header del UART'],
+  [33.2, 38.1, 14.7, 22.1, 9, '#1d1d1d', 'jumper A/B (confírmalo en la serigrafía)'],
+];
+for (const a of [{ x0: -21, y0: 54, n: 'del bus DEL (DI + DD, IDs 1–6, UART1). Su bus sale por la ventana delantera hacia el hub delantero', c: 'DEL', giro: false },
+                 { x0: -65, y0: 55, n: 'del bus TRAS (TI + TD, IDs 7–12, UART2). Va en la esquina trasera izquierda y girado, con los puertos hacia delante, para dejar libre el tornillo de la cuna trasera; su bus sale por la ventana trasera hacia el hub trasero', c: 'TRAS', giro: true }]) {
+  const bx = (u0, u1) => (a.giro ? [a.x0 + 42 - u1, a.x0 + 42 - u0] : [a.x0 + u0, a.x0 + u1]);
+  elec('tray', caja(a.x0, a.x0 + 42, a.y0 - 33, a.y0, -12, -10.4, mat('#1f5fa8')), `Adaptador de bus Waveshare ${a.n}. Placa de 42 × 33 mm sobre separadores de 3 mm.`);
+  for (const [bx0, bx1, by0, by1, h, col, t] of PIEZAS_AD) elec('tray', caja(...bx(bx0, bx1), a.y0 - by1, a.y0 - by0, -10.4, -10.4 + h, mat(col)), `Adaptador ${a.c} · ${t}.`);
+  for (const dx of [2.5, 39.5]) for (const dy of [2.5, 30.5]) union('tray', cil('z', -15, -12, a.x0 + dx, a.y0 - dy, 1.6, LATON, 12), null);
+  elec('tray', caja(...bx(29.4, 36.8), a.y0 - 33, a.y0 - 30.5, -7.9, 6.1, mat('#30353c')), `Conector Dupont de 3 pines (GND, RX, TX) del mazo, enchufado en el header UART del adaptador ${a.c}: aquí se suelta el mazo al levantar la cubierta. Una gota de cola caliente lo fija contra la vibración.`);
+}
+
+// fusibles de pata: MINI de 10 A en línea en el + de cada par, con terminales hembra planos crimpados y termorretráctil
+for (const [x0, x1, y0, y1, z0, z1, n] of [[-15, 15, 40, 53, 3, 9, 'DI'], [-68, -40, 35, 48, 2, 8, 'TI'], [-68, -40, -44, -31, 2, 8, 'TD'], [3, 33, -56, -43, 3, 9, 'DD']]) {
+  elec('tray', caja(x0, x1, y0, y1, z0, z1, mat('#9c3b3b', { transparent: true, opacity: 0.45, depthWrite: false })),
+    `Fusible MINI de 10 A de la pata ${n}, en línea en el + del par de 18 AWG: terminales hembra planos crimpados en las cuchillas (mide su ancho) y funda termorretráctil. No se sueldan: el estaño moja mal la aleación de zinc y el calor llega al elemento. Los portafusibles de pata no caben en ningún recorrido y quedan para el banco.`);
+  const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2 + 1.2;
+  elec('tray', caja(xm - 5.5, xm + 5.5, ym - 1.9, ym + 1.9, z0 + 0.8, z1 - 0.8, mat('#d64541')), `Fusible de 10 A de la pata ${n}.`);
+}
+
+/* ------------------------------------------------------------ trampilla con la batería */
+// Va por debajo del suelo y solapa el hueco: un golpe en la panza lo recibe la bandeja, no los tornillos.
+const mT = mat(C.hatch);
+pieza('hatch', 'hatch', caja(-63, 64, -24, 24, -20.5, -17.5, mT), 'Trampilla · va por debajo del suelo y solapa el hueco: si el robot cae de panza, el golpe lo recibe la bandeja y no los tornillos.');
+for (const s of [1, -1]) {
+  const [y0, y1] = s > 0 ? [15.5, 22.5] : [-22.5, -15.5];
+  pieza('hatch', 'hatch', caja(-62.7, -60.3, y0, y1, -17.5, -13.5, mT), 'Trampilla · gancho trasero: sube por una ranura del suelo y apoya encima. Sostiene la mitad del peso sin tornillos y hace de bisagra.');
+  pieza('hatch', 'hatch', caja(-66, -60.3, y0, y1, -15, -13.5, mT), 'Trampilla · punta del gancho, apoyada sobre el suelo de la bandeja.');
+  pieza('hatch', 'hatch', caja(-54, 54, s > 0 ? 18.5 : -20.5, s > 0 ? 20.5 : -18.5, -17.5, -12, mT), 'Trampilla · nervio lateral: rigidiza la placa y centra la batería (37 mm de hueco).');
+  union('hatch', cil('z', -25, -20.5, 61, s * 12, 4.5, ACERO), 'Tornillo de mano M3 (2). Entra a un inserto colocado desde arriba: la carga empuja el inserto contra el plástico en vez de arrancarlo.');
+  union('hatch', cil('z', -20.5, -8, 61, s * 12, 1.5, ACERO), null);
+}
+elec('hatch', caja(-54, 54, -17.25, 17.25, -17.5, -15.5, mat('#93ad93')), 'Espuma de 2 mm bajo la batería.');
+elec('hatch', caja(-54, 54, -17.25, 17.25, -15.5, 9.5, mat('#30353c')), 'Batería CNHL 3S 2200 mAh, 108 × 34,5 × 25 mm, 183 g (la HJ de Bracsan, 105 × 35 × 25, también cabe). Los cables tienen que salir por el lado derecho de su cara trasera.');
+elec('hatch', caja(-40, 40, -17.5, 17.5, -10, 4, mat('#d9a441')), 'Batería CNHL 3S 2200 mAh.');
+for (const x of [-32, 32]) {
+  const v = mat('#243a5e');
+  elec('hatch', caja(x - 5, x + 5, -17.6, 17.6, 9.5, 10.3, v), 'Correa de velcro: rodea la batería y pasa por dos ranuras de la trampilla.');
+  elec('hatch', caja(x - 5, x + 5, 17.25, 18.1, -21.3, 10.3, v), null);
+  elec('hatch', caja(x - 5, x + 5, -18.1, -17.25, -21.3, 10.3, v), null);
+  elec('hatch', caja(x - 5, x + 5, -18.1, 18.1, -21.3, -20.5, v), null);
+}
+
+/* ------------------------------------------------------------ cunas, servos de abducción, hubs y patas */
+// Pata de pie: muslo L1 y tibia L2 (mm), cadera a z = −30 y centro del pie bajo la cadera al 78 % de L1 + L2 (esqueleto.py).
+const L1 = 90, L2 = 95, Z_CADERA = -30, R_PIE = 13;
+const H_PIE = 0.78 * (L1 + L2), Z_PIE = Z_CADERA - H_PIE;                   // 144,3 → centro del pie a z = −174,3
+const cq1 = (L1 * L1 + H_PIE * H_PIE - L2 * L2) / (2 * L1 * H_PIE);        // coseno del muslo con la vertical (q1 ≈ −40°)
+const U = [Math.sqrt(1 - cq1 * cq1), cq1];                                  // dirección del muslo, de la rodilla a la cadera
+const DX_RODILLA = -L1 * U[0], Z_RODILLA = Z_CADERA - L1 * U[1];            // rodilla 57,8 mm detrás de la cadera, a z = −98,9
+const mC = mat(C.cunas), mPata = mat('#c3cad3'), mHorq = mat('#b7bfca', { transparent: true, opacity: 0.55, depthWrite: false });
+for (const sx of [1, -1]) {
+  const g = sx > 0 ? 'cunaD' : 'cunaT', ext = sx > 0 ? 'delantera' : 'trasera';
+  const mx = (a, b) => (sx > 0 ? [a, b] : [-b, -a]);
+  pieza(g, 'cunas', placa('yz', [-60, 60, -15, 13], [[-16, 16, -6, 10]], sx > 0 ? 76 : -79, 3, mC),
+    `Cuna ${ext} · brida que se atornilla al mamparo de la bandeja, con la misma ventana de bus.`);
+  for (const yv of [[8, 18], [-18, -8]]) pieza(g, 'cunas', caja(...mx(79, 84), ...yv, 9.4, 15.4, mC),
+    `Cuna ${ext} · viga superior (deja libre el barrido de las horquillas), con el paso central de 16 mm para los cables del hub.`);
+  pieza(g, 'cunas', caja(...mx(79, 84), -18, 18, -16, -10, mC), `Cuna ${ext} · viga inferior.`);
+  pieza(g, 'cunas', caja(...mx(84, 117.5), -26, 26, 12.4, 15.4, mC), `Cuna ${ext} · placa superior: sujeta la mitad interior de los dos servos y lleva el hub doble.`);
+  pieza(g, 'cunas', caja(...mx(84, 117.5), -26, 26, -16, -12.4, mC), `Cuna ${ext} · placa inferior.`);
+  pieza(g, 'cunas', caja(...mx(117.5, 120), -20, 20, -16, 15.4, mC), `Cuna ${ext} · cierre del extremo, entre los dos servos.`);
+  pieza(g, 'cunas', caja(...mx(120, 121), -20, 20, 12.4, 15.4, mC), `Cuna ${ext} · placa superior alargada hasta x = 121 en la franja central, para apoyar el hub doble.`);
+  for (const y of [28, -28]) for (const z of [-9, 7]) {
+    pieza(g, 'cunas', cil('x', ...mx(79, 82), y, z, 3.8, mC), `Cuna ${ext} · saliente con inserto M3.`);
+    union(g, cil('x', ...mx(70, 73.5), y, z, 2.8, ACERO), 'M3 × 10 desde dentro de la bandeja a un inserto de la cuna (4 por cuna). Los tornillos solo aprietan.');
+    union(g, cil('x', ...mx(73.5, 82), y, z, 1.5, ACERO), null);
+  }
+  for (const y of [48, -48]) union(g, cil('x', ...mx(70.5, 76), y, -1, 3.4, mC), 'Pin de centrado de ⌀7 (2 por cuna): entra en un agujero del mamparo y toma el corte y la torsión.');
+
+  for (const sy of [1, -1]) {
+    const n = (sx > 0 ? 'D' : 'T') + (sy > 0 ? 'I' : 'D');
+    const my = (a, b) => (sy > 0 ? [a, b] : [-b, -a]);
+    const hx = sx * 100;
+    elec(g, caja(...mx(82.5, 117.5), ...my(9.9, 55.1), -12.36, 12.36, SERVO), `Servo de abducción ${n} (ST3215). Su conector mira al centro.`);
+    elec(g, cil('x', ...mx(117.5, 120.3), sy * 45, 0, 9.6, DISCO), `Disco motriz del servo de abducción ${n}.`);
+    poner(g, cil('x', ...mx(79, 124.3), sy * 45, 0, 27, mat('#e05050', { transparent: true, opacity: 0.16, depthWrite: false }), 40), 'barrido',
+      'Zona que barren las horquillas al abducir ±80°: la cuna, la bandeja y la tapa no pueden meter material aquí.');
+    // horquilla, servo de cadera y pata (simplificados)
+    for (const xa of [[79.05, 83.05], [120.3, 124.3]]) {
+      poner(g, caja(...mx(...xa), ...my(33, 68), -12, 12, mHorq), 'pata', `Horquilla de abducción ${n} (simplificada).`);
+      poner(g, caja(...mx(...xa), ...my(60, 72), -44, -12, mHorq), 'pata', `Horquilla de abducción ${n} (simplificada).`);
+    }
+    poner(g, caja(...mx(79.05, 124.3), ...my(64, 104), -44, -40.1, mHorq), 'pata', `Horquilla de abducción ${n}: puente bajo el servo de cadera.`);
+    poner(g, caja(hx - 12.36, hx + 12.36, ...my(67.5, 102.5), -40.11, 5.11, SERVO), 'pata', `Servo de cadera ${n}. Su conector queda arriba.`);
+    poner(g, cil('y', ...my(102.5, 105.3), hx, -30, 9.6, DISCO), 'pata', null);
+    const H = [hx, Z_CADERA], K = [hx + DX_RODILLA, Z_RODILLA], F = [hx, Z_PIE], u = U;
+    for (const yy of [[62, 66], [104, 108]]) poner(g, barra(H, K, 13, ...my(...yy), mPata), 'pata', `Muslo ${n} (${L1} mm).`);
+    poner(g, barra([K[0] - 10.11 * u[0], K[1] - 10.11 * u[1]], [K[0] + 35.11 * u[0], K[1] + 35.11 * u[1]], 24.72, ...my(67.5, 102.5), SERVO), 'pata', `Servo de rodilla ${n}, sobre el muslo.`);
+    poner(g, cil('y', ...my(102.5, 105.3), K[0], K[1], 9.6, DISCO), 'pata', null);
+    poner(g, barra(K, F, 10, ...my(81, 89), mPata), 'pata', `Tibia ${n} (${L2} mm).`);
+    const pie = new THREE.Mesh(new THREE.SphereGeometry(R_PIE, 24, 16), mat('#d2694a'));
+    pie.position.copy(P(F[0], sy * 85, F[1]));
+    poner(g, pie, 'pata', `Pie de TPU ${n}.`);
+  }
+
+  // hub doble: perfboard de 15 × 17 agujeros sobre separadores de 3 mm; el trasero es el mismo girado 180°
+  const hc = (c, r) => [sx * (82.65 + 1.27 + c * 2.54), sx * (20.32 - r * 2.54)];   // columna y fila de la placa → x, y del robot
+  elec(g, caja(...mx(82.65, 120.75), -21.59, 21.59, 18.4, 20, mat('#2f7d4f')),
+    `Hub doble ${sx > 0 ? 'delantero (DI + DD), bus DEL' : 'trasero (TI + TD), bus TRAS'}: perfboard de 15 × 17 agujeros (38,1 × 43,2 mm). Cada pata tiene su 12 V con su fusible de 10 A; el GND es común y los seis servos comparten un solo DATA, que llega por un par trenzado desde su adaptador.`);
+  for (const [c, r] of [[10, 4], [4, 12]]) { const [x, y] = hc(c, r); union(g, cil('z', 15.4, 18.4, x, y, 2, mat('#ececec'), 12), 'Separador de nylon de 3 mm y tornillo M2 × 6 (2 por hub).'); }
+  for (const s of [1, -1]) {
+    const pata = (sx > 0 ? 'D' : 'T') + (s > 0 ? 'I' : 'D');
+    for (const [k, art] of [[2, 'abducción'], [7, 'cadera'], [12, 'rodilla']]) {
+      const x = sx * (82.65 + 1.27 + k * 2.54);
+      elec(g, caja(x - 5, x + 5, ...(s > 0 ? [13.24, 24.24] : [-24.24, -13.24]), 20, 26.5, mat('#eceff2')), `Hub · conector 5264 a 90° de ${art} ${pata}: la abertura mira hacia su pata.`);
+      elec(g, caja(x - 4.2, x + 4.2, ...(s > 0 ? [24.24, 32.04] : [-32.04, -24.24]), 21.15, 25.35, mat('#ddd3c0')), `Enchufe del cable del servo de ${art} ${pata}.`);
+    }
+  }
+  for (const [c, r] of [[6, 7], [11, 9]]) { const [x, y] = hc(c, r); elec(g, cil('z', 20, 36, x, y, 5, mat('#2b3a55')), 'Hub · condensador de 1000 µF / 25 V de una pata, de pie (⌀10 × 16). Quedan ~14 mm hasta la tapa.'); }
+}
+
+/* ------------------------------------------------------------ cubierta lógica */
+const mD = mat(C.deck);
+const PASOS = [[-40, -24, 36, 52], [-40, -24, -52, -36], [44, 56, -46, -34]];   // izquierdo, derecho (sin pasar bajo F2) y paso del tronco
+pieza('deck', 'deck', placa('xy', [-73.5, 73.5, -57.5, 57.5], PASOS, 13, 2.5, mD),
+  'Cubierta lógica · separa la bandeja de la lógica; encima van también el nodo, el tronco y la rama lógica, detrás y a la derecha de la Pi. Tiene tres pasos de cable con peine y cantos redondeados: izquierdo, derecho y el del tronco. Se imprime boca arriba y sin soportes, con la cuna del nodo.');
+// Soporte de clic del BEC (v6, 22-10): sustituye al nervio del v5. Cotas y parámetros en mecanica/soporte_bec.md.
+// BEC de canto con los componentes hacia +y: PCB en y −55,9/−54,3, envolvente hasta −49,9; agujeros hacia F2 (x = 25).
+pieza('deck', 'deck', caja(60.1, 62.1, -57.3, -52.3, 15.5, 40.9, mD), 'Soporte del BEC · poste lejano, fondo (2,0 mm): frena el BEC en +x y es la raíz del clic. Flexa 0,6–0,8 mm hacia +x al montar. Radio de 0,5 en la raíz, cara +x.');
+pieza('deck', 'deck', caja(58.5, 60.1, -57.3, -56.1, 15.5, 40.9, mD), 'Soporte del BEC · poste lejano, pared trasera (1,2 mm): frena la cara de atrás del PCB en todo su alto, con 0,2 de juego.');
+pieza('deck', 'deck', caja(58.5, 60.1, -53.5, -52.3, 15.5, 37.0, mD), 'Soporte del BEC · poste lejano, pared delantera: solo tope de vuelco. Queda a 0,8 de la cara de componentes para que pasen las resistencias de la esquina, y su cara superior queda por debajo del LED.');
+pieza('deck', 'deck', caja(59.3, 60.1, -56.1, -54.5, 39.7, 40.9, mD), 'Soporte del BEC · diente de clic: vuela 0,8 desde el fondo y queda 0,2 sobre el canto superior del PCB. Chaflán de entrada de 0,8 × 45° en su arista superior −x. Se imprime como puente entre la pared trasera y el fondo.');
+pieza('deck', 'deck', caja(22.6, 24.9, -57.3, -54.1, 15.5, 21.5, mD), 'Soporte del BEC · tope cercano (en L con el labio): frena el BEC en −x por debajo de IN, a 3,35 mm de la almohadilla. Chaflán de 1,0 × 45° arriba en +x: al bajar, corre el PCB hacia el poste y hace el clic.');
+pieza('deck', 'deck', caja(24.9, 28.0, -57.3, -56.1, 15.5, 21.5, mD), 'Soporte del BEC · labio trasero: frena la cara de atrás en el extremo de los agujeros, con 0,2 de juego. Chaflán de 0,4 arriba.');
+pieza('deck', 'deck', caja(35.8, 39.6, -54.1, -52.6, 15.5, 21.0, mD), 'Soporte del BEC · dedo: frena la cara de componentes, con 0,2 de juego, en la zona libre del logo de Matek (entre el diodo SMC y los componentes pequeños). Chaflán de 0,4 arriba.');
+// Raspberry Pi 5: cotas del STEP oficial y de los planos RP-008347 y RP-008187
+elec('deck', caja(-42.5, 42.5, -28, 28, 25.5, 27.1, mat('#2f7d4f')), 'Raspberry Pi 5, sobre 4 separadores M2,5 de 10 mm.');
+elec('deck', caja(23.95, 45.55, -26.51, -8.99, 27.1, 40.43, mat('#b8bec6', { metalness: 0.45, roughness: 0.4 })), 'Pi 5 · Ethernet, hacia delante.');
+for (const [y0, y1] of [[-6.25, 8.25], [11.75, 26.25]]) elec('deck', caja(28, 45.5, y0, y1, 27.1, 43.3, mat('#b8bec6', { metalness: 0.45, roughness: 0.4 })), 'Pi 5 · dos USB-A apilados, hacia delante.');
+elec('deck', caja(-42, 21.5, -20.8, 21.4, 27.1, 40.5, mat('#3a3f47')), 'Pi 5 · Active Cooler: envolvente del plano RP-008187 con los pines de muelle. El alto (z = 40,5) es estimado: mídelo montado. Sopla hacia atrás y hacia arriba.');
+elec('deck', cil('z', 40.5, 41, -0.7, 6.1, 10.5, mat('#1f2329'), 32), 'Toma del ventilador (≈ ⌀21): la rejilla de la tapa queda encima.');
+elec('deck', caja(-35.4, 15.4, 22, 27, 27.1, 35.7, mat('#1d1d1d')), 'Pi 5 · conector GPIO (lado izquierdo).');
+elec('deck', caja(22.8, 26.6, 21, 27, 27.1, 31.4, mat('#f4f4f4')), 'Pi 5 · conector del ventilador (JST-SH de 4 pines).');
+for (const [x0, x1] of [[-20.45, -12.95], [-7.05, 0.45]]) elec('deck', caja(x0, x1, -29, -21.5, 27.1, 30.6, mat('#b8bec6', { metalness: 0.45 })), 'Pi 5 · micro-HDMI.');
+elec('deck', caja(-35.8, -26.8, -29.2, -21.7, 27.2, 30.4, mat('#b8bec6', { metalness: 0.45 })), 'Pi 5 · USB-C de alimentación, en el borde derecho.');
+for (const x of [-39, 19]) for (const y of [24.5, -24.5]) union('deck', cil('z', 15.5, 25.5, x, y, 2.5, LATON, 14), 'Separador M2,5 × 10 de la Pi. Debajo quedan 9,5 mm libres para la IMU y los cables del nodo.');
+// ESP32-S3 enchufado en un zócalo (dos tiras de hembras) soldado a un perfboard; los cables se sueldan al perfboard por debajo
+elec('deck', caja(-23, 42.7, 30, 55.4, 18.5, 20.1, mat('#2f7d4f')), 'Perfboard del ESP32, sobre 4 separadores de nylon de 3 mm. Lleva soldadas las dos tiras de hembras donde se enchufa el ESP32 (la placa del ESP32 no tiene agujeros). Por debajo se sueldan el mazo de los UART y el SPI de la IMU, cada uno en el pin del zócalo que le toca.');
+for (const [x, y] of [[-21, 36], [-21, 49], [40, 36], [40, 49]]) union('deck', cil('z', 15.5, 18.5, x, y, 2, mat('#ececec'), 12), 'Separador de nylon de 3 mm del perfboard del ESP32 (4): deja sitio a las soldaduras de abajo.');
+for (const [y0, y1] of [[30, 32.54], [52.86, 55.4]]) {
+  elec('deck', caja(-19.9, 36, y0, y1, 20.1, 28.6, mat('#26282c')), 'Zócalo: tira de hembras de 2,54 mm y 8,5 mm de alto, soldada al perfboard. Los pines macho del ESP32 entran aquí, así que se puede sacar sin desoldar.');
+  elec('deck', caja(-19.9, 36, y0, y1, 28.6, 31.1, mat('#1d1d1d')), 'Pines macho del ESP32 (su plástico).');
+}
+elec('deck', caja(-20, 42.7, 30, 55.4, 31.1, 32.7, mat('#18191b')), 'ESP32-S3-DevKitC-1 (clon N16R8 con USB-C), enchufado en el zócalo: controla los dos buses y lee la IMU. Queda unos 9 mm más alto que en la v4.');
+elec('deck', caja(-26.5, -1, 33.8, 51.8, 32.7, 35.8, mat('#c3c8ce', { metalness: 0.5, roughness: 0.35 })), 'ESP32-S3 · módulo WROOM-1: la antena sobresale 6,5 mm del extremo de la placa.');
+elec('deck', caja(38.5, 43.6, 33, 39, 32.7, 35.9, ACERO), 'ESP32-S3 · USB-C que va a la Pi (en el clon, mide la posición de los dos).');
+elec('deck', caja(38.5, 43.6, 46.4, 52.4, 32.7, 35.9, ACERO), 'ESP32-S3 · segundo USB-C, sin usar (posición por medir en el clon).');
+elec('deck', caja(-13, 13, -7.5, 7.5, 15.5, 17.1, mat('#7a3fb0')), 'IMU ICM-20948, rígida sobre la cubierta y bajo la Pi, cerca del centro. Mide la placa: la cota de 26 × 15 mm no tiene fuente.');
+elec('deck', caja(-1.5, 1.5, -1.5, 1.5, 17.1, 18.1, mat('#1d1d1d')), 'IMU ICM-20948 (chip de 3 × 3 × 1 mm).');
+// rama lógica, ahora en la cubierta: nodo P+ → F2 → C2 y BEC → coleta USB-C de la Pi
+elec('deck', caja(-23.5, 18.5, -57, -43, 15.5, 40.5, mat('#3a3f45')), 'Portafusibles MINI de la rama lógica (18 AWG), de pie con la tapa arriba. Para cambiar F2 hay que apartar la coleta USB-C, que pasa por encima: déjale unos 3 cm de holgura.');
+elec('deck', caja(-8, 8, -51, -49, 40.5, 41, mat('#d64541')), 'F2: fusible de 5 A de la rama lógica.');
+// BEC Matek BEC12S-PRO: PCB y componentes medidos en la foto oficial de Matek (±0,3 mm). u desde el canto de OUT (arriba), v desde el canto de los agujeros.
+{
+  const X0 = 25, ZT = 39.5, YT = -55.9, YC = -54.3;
+  const bec = (v0, v1, u0, u1, h, color, txt, atras) => elec('deck', caja(X0 + v0, X0 + v1, atras ? YT - h : YC, atras ? YT : YC + h, ZT - u1, ZT - u0, mat(color)), txt);
+  elec('deck', caja(25, 60, YT, YC, 15.5, 39.5, mat('#1f4f9c')), 'BEC Matek BEC12S-PRO: PCB de 35 × 24 × 1,6, de canto en su soporte de clic, con los componentes hacia dentro (+y). 12 V → 5,2 V para la Pi. Agujeros en x = 26,55, en el canto que mira a F2: OUT en z 37,6, G en 33,7, G en 29,9 e IN en 26,1. No puentees los pads 12V/8V. Grosor total de unos 6 mm.');
+  bec(0.55, 9.6, 17.4, 23.5, 2.6, '#2a2d33', 'BEC · diodo SMC, en el canto inferior junto a los agujeros (el tope queda a 0,65).');
+  bec(4.5, 7.1, 12.4, 16.0, 2.5, '#b08d57', 'BEC · MLCC de entrada (1210).');
+  bec(8.0, 10.65, 12.4, 16.0, 2.5, '#b08d57', 'BEC · MLCC de entrada (1210).');
+  bec(4.3, 10.9, 7.2, 10.4, 0.7, '#2a2d33', 'BEC · resistencia shunt R010.');
+  bec(11.5, 17.9, 11.3, 16.5, 1.1, '#2a2d33', 'BEC · MOSFET (alto): componente caliente; ninguna pieza de PETG lo toca.');
+  bec(11.5, 17.9, 5.3, 10.7, 1.1, '#2a2d33', 'BEC · MOSFET (bajo): componente caliente.');
+  bec(4.6, 18.0, 0.95, 4.6, 1.8, '#b08d57', 'BEC · 6 MLCC de salida, a lo largo del canto superior.');
+  bec(19.1, 29.7, 0.4, 11.4, 4.4, '#8a9099', 'BEC · inductor «100» (el componente más alto, 4,4 mm): caliente.');
+  bec(21.5, 28.5, 15.8, 22.3, 1.2, '#2a2d33', 'BEC · controlador LM5116 (TSSOP).');
+  bec(15.6, 21.5, 18.5, 23.7, 0.9, '#3a3d44', 'BEC · fila de componentes pequeños del canto inferior (el dedo del soporte queda a 1,0).');
+  bec(28.5, 29.9, 18.5, 23.7, 0.9, '#3a3d44', 'BEC · componentes pequeños del canto inferior, junto al extremo lejano.');
+  bec(29.9, 31.9, 0.6, 23.7, 0.9, '#3a3d44', 'BEC · columna de componentes pequeños junto al extremo lejano.');
+  bec(32.5, 34.8, 18.6, 22.4, 0.6, '#3a3d44', 'BEC · resistencias 01C, 692 y 432 de la esquina lejana: pasan por el hueco de 0,8 de la pared delantera del poste.');
+  bec(33.0, 34.6, 0.85, 2.0, 0.8, '#e8e8e8', 'BEC · LED, en la esquina lejana superior: la pared delantera del poste acaba por debajo.');
+  bec(0.3, 2.8, 0.75, 14.6, 0.8, '#c9ccd1', 'BEC · soldaduras de las almohadillas por la cara de atrás: córtalas a ≤ 1,0 mm, porque la falda de la tapa está a 1,6.', true);
+}
+// plaquitas de perfboard (decidido el 19-10, revisado el 20-10; en la v6 salen F3 y R1): C2 y C1 + D1 van soldados a una placa de FR-4 de doble cara
+// con agujeros metalizados, atornillada a dos postes impresos con la cubierta; no cuelgan de sus cables. Rejilla de 2,54 mm.
+// Postes de 7 mm: las soldaduras de abajo quedan a ≥ 5,5 mm de la cubierta y el tronco − pasa 2,8 mm por debajo de la plaquita de la rama.
+// Cada tornillo queda a 3,81 mm (una fila) de los cantos, y sus 4 agujeros vecinos van sin soldar.
+const PERF = mat('#3f7f4f'), Z_PLQ = 22.5, Z_PLQ1 = 24.1;
+for (const [x, y, q] of [[20.67, -40.01, 'rama lógica'], [40.99, -42.55, 'rama lógica'], [60.81, -26.03, 'tronco'], [70.97, -36.19, 'tronco']]) {
+  pieza('deck', 'deck', cil('z', 15.5, Z_PLQ, x, y, 2.3, mD, 18), `Cubierta lógica · poste de 7 mm (⌀4,6, con radio de 0,5 en la base) de la plaquita del ${q}. Agujero de ⌀1,8 y 7,5 mm de fondo para un tornillo M2 × 8 autorroscante (en la placa, ⌀2,2; ⌀2,4 si es ST2,2).`);
+  union('deck', cil('z', Z_PLQ1, Z_PLQ1 + 1.3, x, y, 1.9, ACERO, 14), `Tornillo M2 × 8 de la plaquita del ${q} a su poste. Se aprieta con un destornillador de precisión (vástago de ⌀3 y 30 mm o más) con la tapa quitada.`);
+}
+elec('deck', caja(19.4, 44.8, -48.9, -36.2, Z_PLQ, Z_PLQ1, PERF),
+  'Plaquita de la rama lógica: perfboard de 10 × 5 agujeros (25,4 × 12,7 mm) más una oreja de una columna en las dos filas de arriba, para que el tornillo izquierdo no quede en el canto. Puntos, con x a lo largo de la plaquita: 12 V desde F2 (20,67; −47,63) y 12 V a IN del BEC (23,21; −47,63), abajo a la izquierda; masa a G del BEC (20,67; −45,09); masa desde el nodo (23,21; −37,47), arriba; VLOG de los adaptadores (43,53; −45,09), que entra por abajo y baja directo al paso del tronco. Uniones, por debajo: 12 V por la fila de abajo hasta C2 + y, siguiendo por esa fila, hasta VLOG (sin F3 en la v1: VLOG queda protegido solo por F2, así que hazlo en 22 AWG o más grueso); masa en hilo aislado hasta C2 −. Los agujeros que eran de F3 y R1 quedan libres. Sin soldar: los vecinos de los tornillos y (40,99 y 43,53; −37,47), que quedan sobre el tronco −. Los agujeros de los cables de 18 AWG se taladran a ⌀1,3. Sin brida: deja curva de holgura en cada cable y una gota de silicona neutra o termofusible en cada entrada.');
+elec('deck', caja(16.86, 19.4, -41.28, -36.2, Z_PLQ, Z_PLQ1, PERF), 'Plaquita de la rama lógica · oreja de una columna: F2 acaba en y = −43, así que aquí sí cabe.');
+elec('deck', cil('z', Z_PLQ1, Z_PLQ1 + 16, 28.29, -42.55, 5, mat('#2b3a55')), 'C2: 1000 µF / 25 V (⌀10 × 16) a la entrada del BEC, asentado en la plaquita con un cordón de silicona neutra en la base. Patas: − en (25,75; −42,55) y + en (30,83; −42,55). Si el tuyo mide ⌀10 × 20, llega a z = 44,1: sigue cabiendo bajo la tapa. Deja libre la tapa del condensador: es su válvula de alivio.');
+elec('deck', caja(57, 74.78, -40, -22.22, Z_PLQ, Z_PLQ1, PERF),
+  'Plaquita del tronco: perfboard de 7 × 7 agujeros (17,8 × 17,8 mm) con C1 y D1; vuela 1,3 mm sobre el canto de la cubierta, sin nada debajo. Llegan dos rabos de 20 AWG desde el tronco: + en (58,27; −33,65) y − en (58,27; −38,73), a 5,08 mm para que no se forme un puente de estaño, que sería un corto de la batería. Uniones, por debajo: + por (60,81; −33,65) hacia abajo hasta el cátodo de D1 y por (60,81; −31,11) → (63,35; −31,11) → (63,35; −28,57) hasta C1 +; − por la fila de abajo hasta el ánodo de D1 y por (65,89; −33,65) → (68,43; −33,65) → (68,43; −31,11) → (70,97; −31,11) hasta C1 −. Sin soldar: los vecinos de los tornillos.');
+elec('deck', cil('z', Z_PLQ1, Z_PLQ1 + 16, 68.43, -28.57, 5, mat('#2b3a55')), 'C1: 1000 µF / 25 V (⌀10 × 16) entre el tronco + (después del fusible) y el tronco −, asentado con silicona en la plaquita del tronco. Patas: + en (65,89; −28,57) y − en (70,97; −28,57). En la bandeja tapaba un tornillo de la cuna delantera.');
+elec('deck', caja(61.05, 65.65, -37.99, -34.39, Z_PLQ1, Z_PLQ1 + 2.3, mat('#1d1d1d')), 'D1: TVS SMBJ15A (encapsulado SMB), soldado arriba entre (60,81; −36,19), el cátodo con la franja, que va a +, y (65,89; −36,19), el ánodo, que va a −. Por eso la placa es de doble cara. Si D1 queda al revés, conduce en directo a través de la batería y salta el fusible de 30 A.');
+elec('deck', caja(61.05, 62.05, -37.99, -34.39, Z_PLQ1 + 2.3, Z_PLQ1 + 2.4, mat('#e4e4e4')), null);
+elec('deck', caja(-37.3, -25.3, -45, -29.2, 25.6, 32, mat('#4a4f57')), 'Enchufe USB-C recto de la coleta: cabe si su parte rígida mide 16 mm o menos; si no, usa uno acodado.');
+for (const x of [-66, 66]) for (const y of [53, -53]) union('deck', cil('z', 15.5, 17.3, x, y, 2.8, ACERO), 'M3 × 8 de la cubierta a un inserto de la bandeja (4).');
+for (const [x, y] of [[-60, 49.5], [-60, -49.5], [64, 46], [64, -46]]) union('deck', cil('z', 15.5, 50.5, x, y, 2.6, LATON, 6), 'Separador de latón M3 × 35 para la tapa (4), fijado con un M3 avellanado desde abajo que enrasa en la cubierta (el trasero derecho queda 1 mm sobre la alarma). Los traseros se corren a (−60, ±49,5) para dejar sitio a la cuna del nodo.');
+for (const [x0, x1, y0, y1] of PASOS) {
+  const q = [P(x0, y0, 15.7), P(x1, y0, 15.7), P(x1, y1, 15.7), P(x0, y1, 15.7)];
+  const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(q), new THREE.LineBasicMaterial({ color: css('--accent') || '#c2327a' }));
+  poner('deck', l, 'pieza', null, 'deck');
+}
+
+/* ------------------------------------------------------------ cuna del nodo (sobre la cubierta, detrás de la Pi) */
+const mN = mat(C.nodo);
+const X_ENT = -51, Z_ENT = 21.5;                                          // cara de las entradas; eje supuesto a z = 21,5 (medir)
+const yEnt = (pol, i) => (pol === '-' ? 1 : -1) * (5.5 + 4.73 * (i - 1)); // entrada i, contando desde la pared central
+pieza('nodo', 'nodo', caja(-73.5, -49.6, -44.8, 44.8, 15.5, 17, mN), 'Cuna del nodo · se imprime de una pieza con la cubierta (sin tornillos ni insertos). Alojamientos de 41,8 × 21,4 mm: mide los PCT-218 y ajústalos.');
+pieza('nodo', 'nodo', caja(-73.5, -72.2, -44.8, 44.8, 17, 25, mN), 'Cuna del nodo · pared trasera, más baja que el bloque para no estorbar el giro de las palancas.');
+pieza('nodo', 'nodo', caja(-73.5, -49.6, -1.5, 1.5, 17, 33, mN), 'Cuna del nodo · pared central entre P+ y P−: sobresale por encima de las palancas.');
+for (const s of [1, -1]) {
+  pieza('nodo', 'nodo', caja(-73.5, -49.6, s > 0 ? 43.3 : -44.8, s > 0 ? 44.8 : -43.3, 17, 29.5, mN), 'Cuna del nodo · pared del extremo, hasta la altura del bloque, con un diente de clic de 0,5 mm hacia dentro (no dibujado) que lo retiene hacia arriba. Alternativa: cinta VHB bajo cada bloque.');
+  pieza('nodo', 'nodo', caja(-50.8, -49.6, s > 0 ? 1.5 : -43.3, s > 0 ? 43.3 : -1.5, 17, 19, mN), 'Cuna del nodo · labio delantero de 2 mm: impide que el bloque se deslice hacia la Pi y no tapa las bocas, que empiezan a 2,9 mm de la base.');
+}
+for (const pol of ['+', '-']) {
+  const s = pol === '-' ? 1 : -1;
+  elec('nodo', caja(-72, -51, s > 0 ? 1.7 : -42.7, s > 0 ? 42.7 : -1.7, 17, 29, mat('#dfe3e8')), pol === '+'
+    ? 'Nodo P+ (PCT-218, 8 entradas, 32 A, ≈ 41 × 21 × 14,5 mm). Entradas desde la pared central: 1 TI+, 2 DI+, 3 tronco + (tras el fusible de 30 A), 4 y 5 libres, 6 TD+, 7 DD+, 8 rama lógica. Al trotar lleva ≈ 3 A; los picos de 25–40 A (hasta que corta la protección de los servos) duran 2 s como mucho.'
+    : 'Nodo P− (PCT-218): masa en estrella. Entradas desde la pared central: 1 tronco −, 2 TD−, 3 DD−, 4 rama lógica, 5 libre, 6 DI−, 7 TI−, 8 libre.');
+  for (let i = 1; i <= 8; i++) {
+    const y = yEnt(pol, i);
+    elec('nodo', caja(-70, -53, y - 2, y + 2, 29, 31.5, mat('#f08a24')), `Palanca ${i} del nodo P${pol === '+' ? '+' : '−'}. Abierta sube ≈ 7,5 mm: se maneja con la tapa quitada.`);
+    elec('nodo', caja(-51.4, -50.9, y - 1.6, y + 1.6, Z_ENT - 1.6, Z_ENT + 1.6, mat('#1d1d1d')), null);
+  }
+}
+
+/* ------------------------------------------------------------ tapa */
+const mL = mat(C.lid, { transparent: true, opacity: 0.26, depthWrite: false });
+const hex = [];
+for (let j = 0; j < 8; j++) for (let i = 0; i < 16; i++) {
+  const x = -70 + i * 6 + (j % 2) * 3, y = -18 + j * 5.2;
+  if (x <= 20) hex.push({ c: [x, y], r: 2.1 });
+}
+const ranuras = [[26, 36, -56, -49.5], [38, 48, -56, -49.5], [50, 59, -56, -49.5]];   // sobre el BEC (v6: hasta −49,5, sobre la cara de componentes)
+pieza('lid', 'lid', placa('xy', [-124.3, 124.3, -60, 60], [...hex, ...ranuras], 50.5, 2, mL), 'Tapa · rejilla hexagonal sobre el disipador de la Pi, ampliada hacia atrás hasta encima del nodo (el disipador sopla hacia allí), y ranuras sobre el BEC. 4 tornillos a los separadores. Llega hasta el frente de las horquillas para cubrir los hubs.');
+pieza('lid', 'lid', caja(36.2, 37.8, -57.5, -54.3, 40.2, 50.5, mL), 'Tapa · pisador del BEC: nervio pegado a la falda, en el puente entre las dos primeras ranuras. Con la tapa puesta bloquea la subida del BEC y, con la espuma, evita que golpetee. Solo cubre el grosor del PCB y no pasa sobre los MLCC.');
+elec('lid', caja(36.2, 37.8, -56.1, -54.3, 39.5, 40.2, mat('#3c7d5a')), 'Espuma del pisador: celda cerrada NO conductora (EVA, neopreno o silicona esponjosa; nunca la negra antiestática), de 1 mm sin comprimir, pegada con silicona neutra. Se comprime 0,3 sobre el canto del PCB.');
+for (const s of [1, -1]) {
+  pieza('lid', 'lid', caja(-74, 74, s > 0 ? 57.5 : -60, s > 0 ? 60 : -57.5, 13.5, 50.5, mL), 'Tapa · falda central: queda 0,5 mm sobre las paredes de la bandeja, para que la altura la fijen los separadores.');
+  for (const t of [1, -1]) pieza('lid', 'lid', caja(...(t > 0 ? [74, 124.3] : [-124.3, -74]), s > 0 ? 57.5 : -60, s > 0 ? 60 : -57.5, 26, 50.5, mL),
+    'Tapa · sobre las cunas la falda se queda por encima de z = 26 para no chocar con las horquillas.');
+  pieza('lid', 'lid', caja(...(s > 0 ? [121.8, 124.3] : [-124.3, -121.8]), -60, 60, 28, 50.5, mL),
+    'Tapa · extremo: queda por delante del hub doble y empieza en z = 28, por encima del barrido de las horquillas.');
+}
+for (const [x, y] of [[-60, 49.5], [-60, -49.5], [64, 46], [64, -46]]) union('lid', cil('z', 52.5, 54.1, x, y, 3.2, ACERO), 'M3 × 6 de la tapa a su separador (4).');
+
+/* ------------------------------------------------------------ conectores que se sueltan */
+const mAnillo = mat('#d6338a', { emissive: '#5c0f35' });
+function anillo(gid, x, y, z, info) {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(5.5, 1.1, 10, 28), mAnillo);
+  t.rotation.x = Math.PI / 2;
+  t.position.copy(P(x, y, z));
+  poner(gid, t, 'conector', info);
+}
+anillo('tray', -25, -30.2, -4, 'Se suelta al cambiar la batería: XT60H (sale por el hueco al bajar la trampilla).');
+anillo('tray', -48.5, -24.35, 3, 'Se suelta al cambiar la batería: balanceo, en el conector del alargue.');
+anillo('tray', 12.1, 22.25, 8.5, 'Se suelta al levantar la cubierta: conector UART del adaptador DEL.');
+anillo('tray', -56.1, 23.25, 8.5, 'Se suelta al levantar la cubierta: conector UART del adaptador TRAS.');
+
+/* ------------------------------------------------------------ cables */
+const cables = [];
+const ROJO = '#d64541', NEGRO = '#3a3f45';
+function cable(pts, color, r, info) { cables.push({ pts, color, r, info, mesh: null }); }
+function par(pts, r, info, dz = 1.3) {
+  cable(pts.map(([x, y, z, g]) => [x, y, z + dz, g]), ROJO, r, info);
+  cable(pts.map(([x, y, z, g]) => [x, y, z - dz, g]), NEGRO, r, info);
+}
+const T = 'tray', D = 'deck', N = 'nodo', HT = 'hatch', CD = 'cunaD', CT = 'cunaT';
+const ent = (pol, i) => [X_ENT, yEnt(pol, i), Z_ENT, N];   // entrada i del nodo P+ o P−
+const R14 = 1.75, R18 = 1.15;
+// Bajo la Pi los cables del nodo van en dos capas: los − que cruzan hacia la derecha arriba (ZA) y los + que cruzan hacia la izquierda abajo (ZB).
+const ZA = 21.8, ZB = 17.5;
+// Paso central de cada cuna, en dos columnas por lado: la exterior (x = 80,2) lleva el par de la pata y el cable del servo de abducción;
+// la interior (x = 82,75), el bus de datos de ese hub, que sigue por debajo del hub (hueco de 3 mm de los separadores) hasta su pin.
+function cunaPar(sx, sy, g, n) {
+  const X = v => sx * v, Y = v => sy * v;
+  cable([[X(74.5), Y(12), 4.2, T], [X(76.8), Y(6), 6.2, g], [X(79.2), Y(1.8), 7.8, g], [X(80.4), Y(1.3), 9.9, g], [X(80.2), Y(1.3), 11.5, g], [X(80.2), Y(1.3), 16, g], [X(80.5), Y(1.6), 20.3, g], [X(83), Y(2.2), 21.4, g], [X(87.5), Y(2.6), 21.3, g]], ROJO, R18,
+    `+ de la pata ${n}: sube por el paso central (columna exterior) y se suelda encima del hub.`);
+  cable([[X(74.5), Y(12), 1.8, T], [X(77.4), Y(6.8), 3.4, g], [X(79.8), Y(4.6), 4.6, g], [X(80.5), Y(3.8), 6.8, g], [X(80.2), Y(3.7), 11.5, g], [X(80.2), Y(3.7), 16, g], [X(80.5), Y(4), 20.3, g], [X(83), Y(4.8), 21.4, g], [X(87.5), Y(5.2), 21.3, g]], NEGRO, R18,
+    `− de la pata ${n}: sube por el paso central (columna exterior) y se suelda encima del hub.`);
+}
+function cunaBus(sx, sy, g) {   // de la ventana del mamparo al pin DATA del hub: entra por debajo y sube por la columna interior
+  const X = v => sx * v, Y = v => sy * v;
+  return [[X(74.5), Y(14.6), -1.4, T], [X(78.5), Y(9.5), -2.6, g], [X(82.2), Y(2.4), -1.8, g], [X(82.75), Y(1.5), 0, g], [X(82.75), Y(1.5), 14, g], [X(82.9), Y(1.5), 16, g],
+          [X(84.5), Y(1.5), 16.9, g], [X(90), Y(3.5), 16.9, g], [X(94.08), Y(8.5), 16.9, g], [X(94.08), Y(10.16), 18.6, g], [X(94.08), Y(10.16), 21, g]];
+}
+
+// potencia: batería → XT60H (suelto, en coleta) → fusible de 30 A → paso del tronco → nodo
+cable([[-54, -13.5, 1.5, HT], [-60, -16, -1, HT], [-62, -28, -4, T], [-56, -33.8, -8, T], [-50, -33.8, -10.4, T]], ROJO, 2.25,
+  'Cable + de la batería (12 AWG): sale por el lado derecho de su cara trasera y llega al contacto + del XT60H hembra por la franja trasera.');
+cable([[-54, -9.5, -3, HT], [-57, -13, -7, HT], [-57.5, -24, -9.5, T], [-53, -26.6, -10.4, T], [-50, -26.6, -10.4, T]], NEGRO, 2.25,
+  'Cable − de la batería (12 AWG) hasta el contacto − del XT60H hembra.');
+cable([[-8.8, -33.8, -10.4, T], [-3, -36.5, -9.5, T], [2, -39.6, -8, T]], ROJO, 2.25, 'Coleta + de 12 AWG: XT60H macho → portafusibles de 30 A (unos 8 cm, recogida junto al XT60H).');
+cable([[44, -39.6, -8, T], [47.5, -38.6, -5, T], [49.6, -37.3, 2, T], [50, -37, 11, T], [50, -37, 16, D], [47, -33, 17.9, D], [40, -30, 17.9, D], [-20, -30, 17.9, D], [-30, -30, 17.9, D],
+       [-33, -26, 17.9, D], [-33, -20, 17.9, D], [-34.5, -16.5, 17.9, D], [-40, -14.96, 17.9, D], [-47, -14.96, 19.5, N], ent('+', 3)], ROJO, R14,
+  'Tronco + (14 AWG): fusible de 30 A → paso del tronco → a la derecha de la Pi (y ≈ −30) → bajo la Pi (capa baja) → entrada 3 del nodo P+.');
+cable([[-8.8, -26.6, -10.4, T], [-5, -27, -6, T], [-2, -29.5, 0.5, T], [3, -34, 3.2, T], [30, -38, 3.2, T], [42, -41, 4, T], [47, -43, 7, T], [49.6, -43, 11, T], [50, -43, 13, T], [50, -43, 16, D],
+       [47, -39, 17.9, D], [40, -34.5, 17.9, D], [-20, -34, 17.9, D], [-31, -34, 17.9, D], [-33, -31.5, 20.5, D], [-33, -28, ZA, D], [-33, 2, ZA, D], [-36, 5.5, ZA, D], [-46, 5.5, Z_ENT, N], ent('-', 1)], NEGRO, R14,
+  'Tronco − (14 AWG): XT60H → por encima del portafusibles → paso del tronco → a la derecha de la Pi (y ≈ −34) → bajo la Pi (capa alta) → entrada 1 del nodo P−.');
+cable([[48.6, -38, -1.5, T], [51.6, -36, 0, T], [52.9, -35.3, 5, T], [52.8, -35.4, 11, T], [52.8, -35.4, 16, D], [54.5, -34.6, 21, D], [56.8, -33.9, 25.6, D], [58.27, -33.65, 25.1, D]], ROJO, 0.9,
+  'Rabo + de la plaquita del tronco (20 AWG, unos 6 cm): empalmado al tronco + en la bandeja, después del fusible y antes de que el tronco suba. Sube por el paso del tronco y se suelda arriba en la plaquita, con holgura para levantar la cubierta unos centímetros.');
+cable([[48.3, -43, 9, T], [51.3, -40.8, 9.4, T], [52.9, -40.5, 12.5, T], [52.9, -40.5, 16, D], [54.6, -39.8, 21, D], [56.8, -39, 25.6, D], [58.27, -38.73, 25.1, D]], NEGRO, 0.9,
+  'Rabo − de la plaquita del tronco (20 AWG, unos 5 cm): empalmado al tronco − en la bandeja, sube por el paso y se suelda arriba en la plaquita.');
+
+// patas: cada polo sale de su nodo, baja por su paso y se junta en par después del fusible de 10 A
+cable([ent('+', 1), [-47, -5.5, 18.5, D], [-37.5, -5.5, ZB, D], [-35, -3, ZB, D], [-35, 30, ZB, D], [-35, 37.5, 17, D], [-35, 39, 12, T], [-37, 41, 8, T], [-40, 41.5, 6.2, T]], ROJO, R18,
+  'TI + (18 AWG): nodo P+ → bajo la Pi (capa baja) → paso izquierdo → fusible de 10 A de TI.');
+cable([ent('-', 7), [-41, 33.88, Z_ENT, D], [-38.5, 37.6, 18, D], [-38.5, 38, 12, T], [-39, 38.5, 6, T], [-40, 41, 3.8, T]], NEGRO, R18,
+  'TI − (18 AWG): nodo P− → paso izquierdo → junto al fusible de TI.');
+par([[-68, 41.5, 5, T], [-67.5, 30, 3, T], [-69.5, 20, 3, T], [-72.8, 12.6, 2.8, T], [-74.5, 12, 3, T]], R18,
+  'Potencia de la pata TI (18 AWG): del fusible de 10 A a la ventana trasera.', 1.2);
+cunaPar(-1, 1, CT, 'TI');
+cable([ent('+', 2), [-47, -10.23, 18.5, D], [-31, -10.23, ZB, D], [-28.3, -7.5, ZB, D], [-28.3, 32, ZB, D], [-28.3, 38, 17, D], [-28.3, 39.5, 12, T], [-26, 44.5, 8, T], [-20, 46.5, 7.2, T], [-15, 46.5, 7.2, T]], ROJO, R18,
+  'DI + (18 AWG): nodo P+ → bajo la Pi (capa baja) → paso izquierdo → fusible de 10 A de DI.');
+cable([ent('-', 6), [-34.5, 29.15, Z_ENT, D], [-31.5, 31.5, 20.5, D], [-31.5, 37.5, 17, D], [-31.5, 38.5, 12, T], [-29, 44, 6, T], [-22, 46.5, 4.8, T], [-15, 46.5, 4.8, T]], NEGRO, R18,
+  'DI − (18 AWG): nodo P− → paso izquierdo → junto al fusible de DI.');
+par([[15, 46.5, 6, T], [35, 44, 4, T], [55, 38, 3, T], [64, 24, 3, T], [70, 12, 3, T], [74.5, 12, 3, T]], R18,
+  'Potencia de la pata DI (18 AWG): del fusible de 10 A a la ventana delantera.', 1.2);
+cunaPar(1, 1, CD, 'DI');
+cable([ent('+', 6), [-46, -29.15, 20.5, D], [-41.5, -30.5, 19, D], [-40.5, -34, 17.5, D], [-38.5, -38.5, 16.5, D], [-38.5, -40.5, 12, T], [-38.5, -39, 8, T], [-39.5, -37.5, 6.2, T], [-40, -37.5, 6.2, T]], ROJO, R18,
+  'TD + (18 AWG): nodo P+ → paso derecho → fusible de 10 A de TD. Sale hacia la derecha sin cruzar el tronco.');
+cable([ent('-', 2), [-46, 10.23, ZA, D], [-32, 10.23, ZA, D], [-29.5, 7.5, ZA, D], [-29.5, -30, ZA, D], [-29.5, -38, 20, D], [-29.5, -40.5, 17, D], [-29.5, -41, 12, T], [-31, -39.5, 9, T], [-36, -38, 6, T], [-40, -37.5, 3.8, T]], NEGRO, R18,
+  'TD − (18 AWG): nodo P− → bajo la Pi (capa alta) → paso derecho → junto al fusible de TD.');
+par([[-68, -37.5, 5, T], [-67.5, -30, 3, T], [-69.5, -20, 3, T], [-72.8, -12.6, 2.8, T], [-74.5, -12, 3, T]], R18,
+  'Potencia de la pata TD (18 AWG): del fusible de 10 A a la ventana trasera.', 1.2);
+cunaPar(-1, -1, CT, 'TD');
+cable([ent('+', 7), [-47, -33.88, 20, D], [-44, -36, 18.5, D], [-43, -40.5, 17.5, D], [-40, -43, 17, D], [-35, -43, 15.5, D], [-35, -42.8, 12, T], [-32, -43, 9, T], [-20, -43, 7.2, T], [-14, -45.5, 7.2, T], [-5, -49, 7.2, T], [3, -49.5, 7.2, T]], ROJO, R18,
+  'DD + (18 AWG): nodo P+ → paso derecho → junto a la alarma → fusible de 10 A de DD.');
+cable([ent('-', 3), [-46, 14.96, ZA, D], [-29, 14.96, ZA, D], [-26.5, 12, ZA, D], [-26.5, -30, ZA, D], [-26.5, -38, 20, D], [-26.5, -41.5, 17, D], [-26.5, -42, 12, T], [-25.5, -40.5, 8, T], [-20, -40.5, 4.8, T], [-14, -44, 4.8, T], [-5, -48.5, 4.8, T], [3, -49.5, 4.8, T]], NEGRO, R18,
+  'DD − (18 AWG): nodo P− → bajo la Pi (capa alta) → paso derecho → junto al fusible de DD.');
+par([[33, -49.5, 6, T], [45, -50, 5, T], [62, -40, 4, T], [70, -14, 4, T], [74.5, -12, 3, T]], R18,
+  'Potencia de la pata DD (18 AWG): del fusible de 10 A a la ventana delantera.', 1.2);
+cunaPar(1, -1, CD, 'DD');
+
+// rama lógica (18 AWG): nodo → F2 → C2 y BEC → coleta USB-C de la Pi
+cable([ent('+', 8), [-47.5, -40.5, Z_ENT, D], [-46.5, -47, Z_ENT, D], [-36, -50, 21.9, D], [-23.5, -50, 21.9, D]], ROJO, R18, 'Rama lógica + (18 AWG): nodo P+ → F2 de 5 A.');
+cable([ent('-', 4), [-46, 19.69, ZA, D], [-26, 19.69, ZA, D], [-23, 16.5, ZA, D], [-23, -30, ZA, D], [-22, -36, 22, D], [-19, -39.8, 22.3, D], [6, -39.6, 22.6, D], [13, -38.5, 25.4, D], [18.5, -35.4, 26.4, D], [23.21, -37.47, 25.6, D]], NEGRO, R18,
+  'Rama lógica − (18 AWG): nodo P− → bajo la Pi (capa alta) → por encima del tronco → plaquita de la rama lógica, donde entra por un agujero de ⌀1,3.');
+cable([[18.8, -50, 23, D], [20.1, -51.4, 24.8, D], [21, -50.4, 27.4, D], [20.9, -48.7, 27.4, D], [20.67, -47.63, 25.6, D]], ROJO, R18, '12 V tras F2 (rabo de 18 AWG del portafusibles) → plaquita de la rama lógica, con una curva de holgura.');
+cable([[23.21, -47.63, 25.1, D], [23.4, -49.8, 27.6, D], [24.9, -52.2, 27.4, D], [26.55, -53.7, 26.1, D]], ROJO, 0.9, '12 V de la plaquita a la almohadilla IN del BEC (20 AWG de silicona, unos 2 cm con curva), por la cara de componentes. Suéldalo con el BEC fuera, antes de encajarlo.');
+cable([[20.67, -45.09, 25.1, D], [21.3, -47.2, 30, D], [22.8, -50.5, 31.4, D], [24.9, -52.6, 30.4, D], [26.55, -53.7, 29.9, D]], NEGRO, 0.9, 'Masa de la plaquita a la almohadilla G de abajo del BEC (20 AWG de silicona, unos 2,5 cm con curva), por la cara de componentes.');
+cable([[26.55, -51.9, 37.6, D], [24.4, -51.7, 40.2, D], [21.6, -52.4, 43.1, D], [19.5, -53, 43.5, D], [-20, -53, 43.5, D], [-30, -52, 43, D], [-31, -48, 31, D], [-31.3, -45, 28.8, D]], '#8e5bd6', 2.25,
+  'Coleta USB-C de 5 A (cable UGREEN de 100 W cortado): almohadillas OUT y G de arriba del BEC → por encima de F2 → USB-C de la Pi. Déjale unos 3 cm de holgura para poder apartarla al cambiar F2, y pon una gota de silicona neutra sobre las soldaduras como alivio de tirón.');
+cable([[43.53, -45.09, 21.6, D], [44.8, -45, 20.6, D], [45.6, -44.8, 18, D], [45.6, -44.8, 15.6, D], [45.6, -44.8, 12.5, T], [46, -46.5, 9, T], [52, -47, 8.6, T], [60, -38, 8.6, T], [61, -25, 8, T], [61, -20, 7, T], [61, 20, 7, T],
+       [58, 28, 7.5, T], [48, 38, 8.5, T], [30, 47.5, 8.5, T], [18, 54.8, 7, T], [8, 55.8, 2.5, T], [1.5, 55.9, 1.2, T], [0, 55.9, -2, T], [0, 55.9, -9.5, T]], ROJO, 0.7,
+  'VLOG (+) para la lógica de los adaptadores: sale de la plaquita de la rama lógica (en la v1 sin F3, directo del 12 V tras F2: hazlo en 22 AWG o más grueso para que F2 lo proteja), baja por el paso del tronco, cruza la franja delantera de la bandeja y sigue por la pared izquierda hasta el borne del adaptador DEL, soldado por debajo. La masa del adaptador ya llega por el GND del UART: un segundo hilo de masa haría un lazo.');
+cable([[8, 55.8, 2.5, T], [2, 56.75, 3.3, T], [-6, 56.6, 2.8, T], [-20, 56.4, 2.5, T], [-41.5, 56.6, 2.5, T], [-44, 56.6, 0, T], [-44, 56.6, -9.5, T]], ROJO, 0.7, 'VLOG al borne del adaptador TRAS, soldado por debajo de la placa.');
+
+// datos entre niveles: el mazo de los dos UART va soldado bajo el perfboard del ESP32, baja por el paso izquierdo y se abre en la bandeja
+cable([[-21.5, 45.5, 17, D], [-24.2, 46.5, 17, D], [-25.2, 48.5, 16, D], [-25.2, 50, 12, T], [-25.2, 50, 2.5, T]], '#b39ddb', 1.0,
+  'Mazo de datos (UART1, UART2 y GND, 24 AWG): soldado por debajo del perfboard del ESP32, baja por el paso izquierdo y se abre en la bandeja. Al levantar la cubierta se suelta en los conectores Dupont de los adaptadores.');
+cable([[-25.2, 50, 2.5, T], [-22, 40, 1.8, T], [-10, 32, 1.8, T], [5, 28, 4, T], [10.5, 25, 7.5, T], [12.1, 22.25, 6.3, T]], '#e3b505', 0.8, 'UART1 (TX, RX, GND): ESP32 ↔ adaptador DEL (TX-TX, RX-RX, sin cruzar).');
+cable([[-25.2, 50, 2.5, T], [-29, 40, 1.8, T], [-40, 33, 1.4, T], [-50, 27.5, 3, T], [-54.5, 25.5, 7, T], [-56.1, 23.25, 6.3, T]], '#45b36b', 0.8, 'UART2 (TX, RX, GND): ESP32 ↔ adaptador TRAS (TX-TX, RX-RX, sin cruzar).');
+// buses de servos por extremo: cada adaptador → su hub con un par DATA + GND trenzado, sin cable de datos entre las cunas
+cable([[1.5, 24, -4.5, T], [1.5, 25.5, 3, T], [6, 27.5, 8.5, T], [20, 27.5, 9, T], [45, 23, 5, T], [62, 16.5, -0.5, T], ...cunaBus(1, 1, CD)], '#e9ecef', 0.9,
+  'Bus DEL (DATA + GND trenzados, 24 AWG, sin hilo VCC): adaptador DEL → hub delantero (DI + DD, IDs 1–6). En la cuna sube por la columna interior del paso central y llega al hub por debajo.');
+cable([[-33.5, 25, -4.5, T], [-36, 22.5, 0.5, T], [-50, 19.5, 2, T], [-62, 18.5, 2, T], [-70, 10, 0, T], [-72.5, -5, -1, T], ...cunaBus(-1, -1, CT)], '#e9ecef', 0.9,
+  'Bus TRAS (DATA + GND trenzados, 24 AWG, sin hilo VCC): adaptador TRAS → hub trasero (TI + TD, IDs 7–12), por la ventana trasera.');
+cable([[43.6, 36, 34.3, D], [58, 38, 34, D], [66, 30, 33.5, D], [62, 19, 32.5, D], [45.5, 19, 32.1, D]], '#8b96a3', 1.4,
+  'USB Pi ↔ ESP32 (datos y 5 V del ESP32): da la vuelta delante de la Pi. Mejor un cable de 10–15 cm o con conectores acodados.');
+cable([[13, 4, 16.8, D], [17, 10, 18.5, D], [24, 20, 19, D], [24, 30.8, 17.2, D]], '#3b8fd9', 0.7, 'SPI de la IMU al ESP32 (GPIO 10 a 13): por debajo de la Pi, soldado bajo el perfboard.');
+// balanceo: alargue fijo en la alarma; la batería se enchufa a él junto al borde del hueco
+cable([[-66.3, -51, -3.8, T], [-68.5, -46, -1, T], [-64, -40, 0.3, T], [-56, -32, 0.6, T], [-42, -29.8, 1, T], [-34, -29.5, 0.5, T], [-33.5, -25.5, -1.5, T], [-35.2, -24.35, -2, T]], '#f4f4f4', 0.8,
+  'Alargue de balanceo JST-XH (~10 cm): de la alarma a su conector, guardado junto al borde del hueco.');
+cable([[-54, -6, 6, HT], [-55.5, -12, 3.5, HT], [-55.5, -20, 0.5, T], [-50.5, -24.3, -2, T], [-48, -24.3, -2, T]], '#f4f4f4', 0.8,
+  'Balanceo de la batería: se enchufa al alargue. Se desenchufa para cargar.');
+// cables de servo (en la cuna, cruzando la abducción junto al eje)
+for (const sx of [1, -1]) for (const sy of [1, -1]) {
+  const g = sx > 0 ? CD : CT, hx = sx * 100, n = (sx > 0 ? 'D' : 'T') + (sy > 0 ? 'I' : 'D');
+  const ye = sy * 32.04, ze = 23.25, xa = sx * 89.0, xc = sx * 101.7, xk = sx * 114.4;   // salida de los enchufes del hub
+  const sk = [hx + DX_RODILLA + 35.11 * U[0], Z_RODILLA + 35.11 * U[1]];                 // extremo del servo de rodilla que mira a la cadera
+  const pm = [hx - 25 * U[0] + 8 * U[1], Z_CADERA - 25 * U[1] - 8 * U[0]];              // a 25 mm de la cadera y 8 mm fuera del eje del muslo: rodea la placa exterior
+  cable([[xa, ye, ze, g], [xa + sx * 0.2, sy * 34.5, 24.5, g], [xa - sx * 1, sy * 33, 27.5, g], [sx * 86, sy * 28, 27.5, g], [sx * 82.6, sy * 25.5, 26, g], [sx * 81.2, sy * 20, 22.5, g],
+         [sx * 80.3, sy * 13, 19.5, g], [sx * 80.2, sy * 8.5, 17.4, g], [sx * 80.2, sy * 6.6, 15.8, g], [sx * 80.2, sy * 6.4, 14.5, g], [sx * 80.2, sy * 6.4, 10, g], [sx * 81.6, sy * 6.6, 8.6, g], [sx * 83, sy * 6.7, 6.5, g], [sx * 83.6, sy * 6.7, 3, g],
+         [sx * 86, sy * 6.6, 2.5, g], [sx * 90, sy * 6.4, 2.5, g], [sx * 99, sy * 8, 3.5, g], [sx * 100, sy * 9.9, 4, g]], '#7c848f', 1.1,
+    `Servo de abducción ${n}: sale del hub hacia su pata, vuelve por encima de los enchufes y baja por el paso central (columna exterior) al conector del servo, que mira al centro.`);
+  cable([[xc, ye, ze, g], [xc + sx * 2.5, sy * 37.5, 22, g], [sx * 113.5, sy * 42, 17, g], [sx * 119.5, sy * 44, 14, g], [sx * 122.2, sy * 51.5, 7, g], [sx * 121.8, sy * 66, 6, g], [sx * 108, sy * 79, 6.5, g]], '#7c848f', 1.1,
+    `Servo de cadera ${n}: sale junto al eje de abducción, con brida en la horquilla a 16–20 mm del eje.`);
+  cable([[xk, ye, ze, g], [xk + sx * 1.5, sy * 37, 21, g], [sx * 121.7, sy * 46.2, 14.2, g], [sx * 126, sy * 55.5, 3.5, g], [sx * 125.5, sy * 72, -6, g], [hx + sx * 12, sy * 110.5, -24, g], [pm[0], sy * 110.5, pm[1], g], [pm[0], sy * 99, pm[1], g], [sk[0], sy * 100, sk[1], g]], '#7c848f', 1.1,
+    `Servo de rodilla ${n}: mismo camino, cruza el eje de cadera por fuera y baja por el muslo.`);
+}
+
+function construirCables() {
+  for (const c of cables) {
+    const v = c.pts.map(([x, y, z, g]) => P(x, y, z).add(GR[g].position));
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(v, false, 'centripetal'), Math.max(24, v.length * 12), c.r, 7, false);
+    if (!c.mesh) {
+      c.mesh = new THREE.Mesh(geo, mat(c.color, { roughness: 0.5 }));
+      c.mesh.userData.capa = 'cable';
+      if (c.info) { c.mesh.userData.info = c.info; pick.push(c.mesh); }
+      scene.add(c.mesh);
+    } else { c.mesh.geometry.dispose(); c.mesh.geometry = geo; }
+  }
+}
+
+/* ------------------------------------------------------------ etiquetas */
+const etiquetas = [];
+function etiqueta(txt, p, g, clase, dep) {
+  const el = document.createElement('div');
+  el.className = 'et ' + (clase || '');
+  el.textContent = txt;
+  capaEt.appendChild(el);
+  etiquetas.push({ el, p, g, dep });
+}
+etiqueta('Tapa', [60, 60, 51.5], 'lid', 'pieza', 'lid');
+etiqueta('Cubierta lógica', [60, 57, 15], 'deck', 'pieza', 'deck');
+etiqueta('Cuna del nodo', [-62, 44.5, 25], 'nodo', 'pieza', 'nodo');
+etiqueta('Bandeja', [10, 60, -2], 'tray', 'pieza', 'tray');
+etiqueta('Cuna delantera', [118, 26, 15], 'cunaD', 'pieza', 'cunas');
+etiqueta('Cuna trasera', [-118, 26, 15], 'cunaT', 'pieza', 'cunas');
+etiqueta('Trampilla con batería', [20, 24, -20.5], 'hatch', 'pieza', 'hatch');
+etiqueta('Paso izquierdo', [-32, 44, 16], 'deck', 'paso', 'deck');
+etiqueta('Paso derecho', [-31, -44, 16], 'deck', 'paso', 'deck');
+etiqueta('Paso del tronco', [50, -40, 16], 'deck', 'paso', 'deck');
+etiqueta('Ventana de bus', [75, 0, 10], 'tray', '', 'tray');
+etiqueta('Salida junto al eje', [121, 46, 14], 'cunaD', '', 'cunas');
+etiqueta('Nodo P−', [-62, 22, 32], 'nodo', '', 'elec');
+etiqueta('Nodo P+', [-62, -22, 32], 'nodo', '', 'elec');
+etiqueta('XT60H', [-30, -30, -5.8], 'tray', '', 'elec');
+etiqueta('Fusible 30 A', [23, -33, 0], 'tray', '', 'elec');
+etiqueta('Plaquita C1 + D1', [68.4, -28.6, 42], 'deck', '', 'elec');
+etiqueta('Plaquita C2', [28.3, -42.5, 42], 'deck', '', 'elec');
+etiqueta('BEC en su soporte', [48, -53, 44], 'deck', '', 'elec');
+etiqueta('Alarma BX100', [-38, -57.5, 13], 'tray', '', 'elec');
+etiqueta('Rama lógica', [-2, -50, 42], 'deck', '', 'elec');
+etiqueta('Pi 5', [0, 0, 44], 'deck', '', 'elec');
+etiqueta('ESP32', [12, 43, 33], 'deck', '', 'elec');
+etiqueta('Hub doble', [106, 0, 41], 'cunaD', '', 'elec');
+etiqueta('Paso central', [80.5, -8, 15.4], 'cunaD', 'paso', 'cunas');
+etiqueta('Extremo de la tapa', [124.3, 24, 44], 'lid', '', 'lid');
+
+/* ------------------------------------------------------------ visibilidad */
+const vis = { lid: true, deck: true, nodo: true, tray: true, cunas: true, hatch: true, elec: true, cables: true, patas: true, uniones: true, barrido: false, etiquetas: true };
+function aplicarVis() {
+  scene.traverse(o => {
+    const u = o.userData;
+    if (!u || !u.capa) return;
+    if (u.capa === 'pieza') o.visible = vis[u.pieza];
+    else if (u.capa === 'elec') o.visible = vis.elec;
+    else if (u.capa === 'cable') o.visible = vis.cables;
+    else if (u.capa === 'pata') o.visible = vis.patas;
+    else if (u.capa === 'union') o.visible = vis.uniones;
+    else if (u.capa === 'barrido') o.visible = vis.barrido;
+    else if (u.capa === 'conector') o.visible = vis.cables || vis.elec;
+  });
+  document.querySelectorAll('[data-vis]').forEach(b => b.setAttribute('aria-pressed', String(!!vis[b.dataset.vis])));
+}
+document.querySelectorAll('[data-vis]').forEach(b => b.addEventListener('click', () => { vis[b.dataset.vis] = !vis[b.dataset.vis]; aplicarVis(); }));
+
+/* ------------------------------------------------------------ despiece */
+let E = 0, Eobj = 0, Econstruido = -1;
+function aplicarE() {
+  for (const id in GR) { const o = GR[id].userData.off; GR[id].position.copy(P(o[0] * E, o[1] * E, o[2] * E)); }
+  construirCables();
+  Econstruido = E;
+  $('#r-sep').value = Math.round(E * 100);
+  $('#b-armado').setAttribute('aria-pressed', String(Eobj === 0));
+  $('#b-despiece').setAttribute('aria-pressed', String(Eobj === 1));
+}
+$('#b-armado').addEventListener('click', () => { Eobj = 0; aplicarE(); });
+$('#b-despiece').addEventListener('click', () => { Eobj = 1; aplicarE(); });
+$('#r-sep').addEventListener('input', e => { Eobj = E = e.target.value / 100; aplicarE(); });
+
+/* ------------------------------------------------------------ vistas */
+const VISTAS = {                                  // direccion desde el objetivo; la distancia se ajusta al visor
+  iso: { dir: P(430, -520, 300), obj: P(-15, 0, 5) },
+  lado: { dir: P(0, -860, 10), obj: P(-15, 0, 5) },
+  arriba: { dir: P(0, -70, 900), obj: P(-15, 0, 0) },
+  abajo: { dir: P(330, -430, -560), obj: P(-15, 0, -20) },
+  cuna: { dir: P(300, 280, 170), obj: P(96, 0, 24), r: 60, armar: true },    // la cuna delantera de cerca, armada
+  nodo: { dir: P(92, -106, 170), obj: P(-52, -4, 20), r: 58, armar: true },  // el nodo y las salidas bajo la Pi, armado
+};
+function distancia(r = 290) {                      // que quepa una esfera de radio r (290 mm: robot despiezado)
+  const v = THREE.MathUtils.degToRad(camera.fov), h = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
+  return r / Math.sin(Math.min(v, h) / 2);
+}
+let tween = null;
+function irA(nombre, inmediato) {
+  const v = VISTAS[nombre], cam = v.obj.clone().add(v.dir.clone().normalize().multiplyScalar(distancia(v.r)));
+  if (v.armar) Eobj = 0;
+  document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === nombre)));
+  if (inmediato) { camera.position.copy(cam); controls.target.copy(v.obj); controls.update(); tween = null; return; }
+  tween = { c0: camera.position.clone(), t0: controls.target.clone(), c1: cam, t1: v.obj.clone(), u: 0 };
+}
+document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => irA(b.dataset.vista)));
+
+/* ------------------------------------------------------------ tema y tamaño */
+let grid = null;
+function tema() {
+  scene.background = new THREE.Color(css('--scene') || '#e4e9ef');
+  if (grid) { scene.remove(grid); grid.geometry.dispose(); }
+  grid = new THREE.GridHelper(1000, 40, new THREE.Color(css('--scene-grid') || '#c3ccd7'), new THREE.Color(css('--scene-grid2') || '#d6dde5'));
+  grid.position.y = Z_PIE - R_PIE;                // suelo bajo el pie: z = −187,3
+  scene.add(grid);
+}
+tema();
+try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema); } catch (e) { /* navegador antiguo */ }
+new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function ajustar() {
+  const w = vista.clientWidth, h = vista.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(ajustar).observe(vista);
+ajustar();
+
+/* ------------------------------------------------------------ información al pasar el cursor */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+function visible(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
+renderer.domElement.addEventListener('pointermove', ev => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(pick.filter(visible), false);
+  const hit = hits.find(h => !h.object.material.transparent) || hits[0];
+  if (hit) {
+    tip.textContent = hit.object.userData.info;
+    tip.hidden = false;
+    const x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    tip.style.left = Math.min(x, r.width - tip.offsetWidth - 8) + 'px';
+    tip.style.top = Math.min(y, r.height - tip.offsetHeight - 8) + 'px';
+  } else tip.hidden = true;
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+/* ------------------------------------------------------------ bucle */
+const reducido = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+const tmp = new THREE.Vector3();
+function etiquetasFrame() {
+  const w = vista.clientWidth, h = vista.clientHeight;
+  for (const e of etiquetas) {
+    const detalle = !/pieza|paso/.test(e.el.className), deUnaPieza = /pieza/.test(e.el.className);
+    const ver = vis.etiquetas && vis[e.dep] && !(detalle && w < 700) && !(deUnaPieza && E < 0.25);
+    if (!ver) { e.el.style.display = 'none'; continue; }
+    tmp.copy(P(...e.p)).add(GR[e.g].position).project(camera);
+    if (tmp.z > 1 || tmp.z < -1) { e.el.style.display = 'none'; continue; }
+    e.el.style.display = '';
+    e.el.style.transform = `translate(${((tmp.x + 1) / 2 * w + 7).toFixed(1)}px, ${((1 - tmp.y) / 2 * h - 10).toFixed(1)}px)`;
+  }
+}
+let ultimo = null;
+function bucle(ts) {
+  const dt = ultimo === null ? 0 : Math.min(0.05, (ts - ultimo) / 1000);
+  ultimo = ts;
+  if (Math.abs(Eobj - E) > 1e-3) {
+    E += (Eobj - E) * Math.min(1, dt * (reducido ? 60 : 3.2));
+    if (Math.abs(Eobj - E) < 2e-3) E = Eobj;
+  }
+  if (E !== Econstruido) aplicarE();
+  if (tween) {
+    tween.u = Math.min(1, tween.u + dt / 0.7);
+    const k = tween.u < 0.5 ? 2 * tween.u * tween.u : 1 - Math.pow(-2 * tween.u + 2, 2) / 2;
+    camera.position.lerpVectors(tween.c0, tween.c1, k);
+    controls.target.lerpVectors(tween.t0, tween.t1, k);
+    if (tween.u >= 1) tween = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  etiquetasFrame();
+  requestAnimationFrame(bucle);
+}
+
+irA('iso', true);
+aplicarVis();
+if (reducido) { E = Eobj = 0.55; aplicarE(); }
+else { aplicarE(); setTimeout(() => { Eobj = 0.55; }, 500); }
+$('#b-armado').setAttribute('aria-pressed', 'false');
+$('#b-despiece').setAttribute('aria-pressed', 'false');
+requestAnimationFrame(bucle);
+})();
+</script>

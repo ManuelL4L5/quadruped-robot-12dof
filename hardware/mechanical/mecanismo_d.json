@@ -1,0 +1,4934 @@
+{
+ "meta": {
+  "titulo": "Mecanismo D de la rodilla (pata delantera izquierda, DI)",
+  "generado_por": "mecanica/mecanismo_d.py",
+  "unidades": "mm y grados",
+  "nota": "Fuente única: cambiar aquí y volver a generar. Lo marcado POR VERIFICAR no está comprobado."
+ },
+ "marco": {
+  "ejes": "x adelante, y izquierda (hacia fuera en DI), z arriba; origen en el centro del robot a la altura del eje de abducción",
+  "sagital_relativo": "x_r = x − 100, z_r = z + 30 (relativo al eje de cadera de DI)",
+  "angulos": "desde la vertical hacia abajo, positivos hacia delante: dirección e(a) = (sen a, −cos a); perpendicular p(a) = (cos a, sen a)",
+  "local": "cada pieza se da en (s, n) de su grupo: punto = origen + s·e(a) + n·p(a). Las del grupo «fijo» se dan en (x_r, z_r) de DI.",
+  "otras_patas": "DD = espejo en y de DI (mismos ángulos sagitales; piezas impresas en espejo). Traseras: la rodilla sigue hacia atrás, así que NO son el espejo en x de las delanteras. Todo el mecanismo (muslo, tibia, balancín doble con β = 65°, manivela, bielas, colgador, puente y placa 5) es IGUAL que en la delantera, en coordenadas relativas a su eje de cadera (x = −100 + x_r). Solo cambian el servo de rodilla, que apunta hacia +x (centro del robot), su realce y su pared, y la base, que se alarga hasta x_r = +35,11 (ver piezas_traseras_distintas). El puente queda detrás del extremo de salida del servo. Con β = −115° (espejo de la etapa 1) el brazo 1 cruza la biela larga al echarse."
+ },
+ "parametros": {
+  "L1": 90.0,
+  "L2": 95.0,
+  "r_pie": 13.0,
+  "escala_marchas": 1.1212,
+  "C0_generico_684": 181.0,
+  "RC": 20.0,
+  "phi": -11.5,
+  "beta_delantera": 65.0,
+  "beta_trasera": 65.0,
+  "Z_K": 53.47,
+  "elevacion_servo_rodilla": 3.0,
+  "espesor": 4.0,
+  "holgura": 0.5,
+  "espesor_colgador": 3.0,
+  "ajuste_asiento": 0.05,
+  "rodamientos": {
+   "MR84ZZ": {
+    "nombre": "MR84ZZ",
+    "d": 4.0,
+    "D": 8.0,
+    "B": 3.0
+   },
+   "R684ZZ": {
+    "nombre": "684ZZ",
+    "d": 4.0,
+    "D": 9.0,
+    "B": 4.0
+   }
+  },
+  "rodamiento_biela": "684ZZ",
+  "C0_NSK": {
+   "MR84ZZ": 139.0,
+   "684ZZ": 225.0
+  },
+  "Cr_NSK": {
+   "MR84ZZ": 435.0,
+   "684ZZ": 705.0
+  },
+  "arandela": {
+   "d": 4.0,
+   "D": 6.0,
+   "t": 0.5
+  },
+  "resalte": {
+   "D": 6.0,
+   "t": 0.5
+  },
+  "cabeza_hombro": {
+   "D": 8.0,
+   "k": 3.0
+  },
+  "inserto_M3": {
+   "largo": 4.0,
+   "D_ext": 4.2,
+   "agujero": 4.0
+  },
+  "inserto_M3_corto": {
+   "largo": 3.0,
+   "D_ext": 4.2,
+   "agujero": 3.9
+  },
+  "inserto_M3_medio": {
+   "largo": 5.0,
+   "D_ext": 4.2,
+   "agujero": 4.0
+  },
+  "inserto_M3_largo": {
+   "largo": 6.0,
+   "D_ext": 4.2,
+   "agujero": 4.0
+  },
+  "extra_inserto": 0.5,
+  "rebaje_central_manivela": 1.0,
+  "saliente_disco_pasivo_D": 18.0,
+  "servo": {
+   "L": 45.22,
+   "W": 24.72,
+   "H": 35.0,
+   "eje": 10.11,
+   "disco_D": 19.2,
+   "cara_motriz": 20.3,
+   "cara_pasiva": 16.95,
+   "agujeros_disco": {
+    "n": 4,
+    "rosca": "M3",
+    "circulo_D": 14.0,
+    "nota": "POR VERIFICAR (dato de SmallDog): 4 agujeros M3 en ⌀14 y tornillo central en el eje"
+   },
+   "hueco_conector": 6.0
+  },
+  "tibia_recto": 36.0,
+  "r_ojo": 6.5,
+  "ensanche_biela_larga": {
+   "s0": 20.0,
+   "s1": 74.0,
+   "rampa": 4.0,
+   "medio_ancho": 5.0
+  },
+  "nervio_biela_larga": {
+   "s0": 14.0,
+   "s1": 80.0,
+   "medio_ancho": 1.5,
+   "alto": 6.0
+  },
+  "nervio_biela_corta": {
+   "margen": 10.0,
+   "medio_ancho": 1.5,
+   "alto": 3.5
+  },
+  "realce_brazo2": {
+   "s0": 13.0,
+   "r0": 5.0
+  },
+  "realce_manivela": {
+   "s0": 15.0,
+   "r0": 4.5
+  },
+  "realce_muslo": {
+   "s0": 48.0,
+   "alto": 4.0
+  },
+  "colgador_raiz_x": [
+   -30.0,
+   10.0
+  ],
+  "criterios": {
+   "factor_impacto": 3.0,
+   "pandeo": 3.0,
+   "s0_min": 1.0,
+   "sigma_capa": 40.0,
+   "sigma_entre_capas": 20.0,
+   "factor_plastico": 2.0,
+   "E_PETG": 2000.0,
+   "par_bloqueo": 2.94,
+   "nota": "Resistencias del PETG impreso y E: POR VERIFICAR. Impacto = 3 × estática (no medido)."
+  }
+ },
+ "ejes": {
+  "abduccion": {
+   "dir": "x",
+   "y": 45.0,
+   "z": 0.0
+  },
+  "cadera": {
+   "dir": "y",
+   "x": 100.0,
+   "z": -30.0
+  },
+  "servo_rodilla": {
+   "dir": "y",
+   "x": 100.0,
+   "z": 23.47
+  },
+  "rodilla_recta": [
+   100.0,
+   -120.0
+  ],
+  "rodilla_de_pie": [
+   42.15,
+   -98.945
+  ],
+  "rodilla_echado": [
+   12.119,
+   -49.417
+  ]
+ },
+ "pila_y": [
+  {
+   "elemento": "muslo · placa interior (a 0,5 de la carcasa)",
+   "y0": 63.0,
+   "y1": 67.0
+  },
+  {
+   "elemento": "  muslo · saliente ⌀18 hasta el disco pasivo",
+   "y0": 67.0,
+   "y1": 68.05
+  },
+  {
+   "elemento": "servo de cadera (carcasa)",
+   "y0": 67.5,
+   "y1": 102.5
+  },
+  {
+   "elemento": "disco motriz del servo de cadera",
+   "y0": 102.5,
+   "y1": 105.3
+  },
+  {
+   "elemento": "muslo · placa exterior",
+   "y0": 105.3,
+   "y1": 109.3
+  },
+  {
+   "elemento": "colgador del soporte (eje del balancín doble)",
+   "y0": 109.8,
+   "y1": 112.8
+  },
+  {
+   "elemento": "  arandela contra el colgador",
+   "y0": 112.8,
+   "y1": 113.3
+  },
+  {
+   "elemento": "plano 1: brazo 2 del balancín doble · brazo exterior de la tibia*",
+   "y0": 113.3,
+   "y1": 117.3
+  },
+  {
+   "elemento": "  balancín doble · rodamiento 684 n.º 1",
+   "y0": 113.3,
+   "y1": 117.3
+  },
+  {
+   "elemento": "  balancín doble · 2 arandelas (labio)",
+   "y0": 117.3,
+   "y1": 118.3
+  },
+  {
+   "elemento": "  balancín doble · rodamiento 684 n.º 2",
+   "y0": 118.3,
+   "y1": 122.3
+  },
+  {
+   "elemento": "  balancín doble · realce del brazo 2 (franja del colgador, r ≥ 8)",
+   "y0": 109.8,
+   "y1": 113.3
+  },
+  {
+   "elemento": "  manivela · realce del brazo (fuera del disco, r ≥ 10,5)",
+   "y0": 115.5,
+   "y1": 117.8
+  },
+  {
+   "elemento": "plano 2: biela larga · brazo 1 · manivela (sobre el disco)",
+   "y0": 117.8,
+   "y1": 121.8
+  },
+  {
+   "elemento": "  pasadores de la biela larga: 684ZZ",
+   "y0": 117.8,
+   "y1": 121.8
+  },
+  {
+   "elemento": "  pasadores de la biela larga: cabeza",
+   "y0": 122.3,
+   "y1": 125.3
+  },
+  {
+   "elemento": "plano 3: biela corta",
+   "y0": 122.3,
+   "y1": 126.3
+  },
+  {
+   "elemento": "  nervio de la biela larga",
+   "y0": 121.8,
+   "y1": 127.8
+  },
+  {
+   "elemento": "  pasadores de la biela corta: 684ZZ",
+   "y0": 122.3,
+   "y1": 126.3
+  },
+  {
+   "elemento": "  pasadores de la biela corta: cabeza",
+   "y0": 126.8,
+   "y1": 129.8
+  },
+  {
+   "elemento": "  nervio de la biela corta",
+   "y0": 126.3,
+   "y1": 129.8
+  },
+  {
+   "elemento": "  manivela · separador de 3 arandelas",
+   "y0": 121.8,
+   "y1": 123.3
+  },
+  {
+   "elemento": "  placa 5 · 684 del apoyo de la manivela",
+   "y0": 123.3,
+   "y1": 127.3
+  },
+  {
+   "elemento": "  placa 5 · buje del eje del balancín doble (hacia dentro)",
+   "y0": 122.8,
+   "y1": 126.8
+  },
+  {
+   "elemento": "placa exterior (placa 5)",
+   "y0": 126.8,
+   "y1": 130.8
+  },
+  {
+   "elemento": "  cabeza del eje del balancín doble",
+   "y0": 128.8,
+   "y1": 131.8
+  },
+  {
+   "elemento": "servo de rodilla (carcasa) · su disco motriz",
+   "y0": 80.0,
+   "y1": 117.8
+  }
+ ],
+ "ancho_por_lado": 131.8,
+ "cinematica": {
+  "formulas": [
+   "θ = q1 + q2 + φ (ángulo del brazo 2 y del balancín de la tibia, φ = −11,5°)",
+   "θ1 = θ + β (ángulo de la manivela del servo y del brazo 1; β = 65° delanteras y 65° traseras)",
+   "H = eje de cadera = (100, −30); S = eje del servo = (100, −30 + Z_K)",
+   "K = H + L1·e(q1);  B2 = H + r·e(θ);  T = K + r·e(θ);  B1 = H + r·e(θ1);  M = S + r·e(θ1);  pie = K + L2·e(q1 + q2) (L1 = 90,0, L2 = 95,0, r = 20,0)",
+   "muslo: origen H, ángulo q1 · tibia: origen K, ángulo q1 + q2 · balancín doble: origen H, ángulo θ · manivela: origen S, ángulo θ1",
+   "biela larga: origen B2, ángulo q1 (traslación del muslo) · biela corta: origen B1, ángulo 180° (vertical hacia arriba, de B1 a M)",
+   "ángulo del servo de rodilla = θ1 + constante de calibración (1:1 con q1 + q2)"
+  ],
+  "poses": {
+   "de_pie": {
+    "q1": -39.999,
+    "q2": 77.512,
+    "H": [
+     100.0,
+     -30.0
+    ],
+    "S": [
+     100.0,
+     23.47
+    ],
+    "K": [
+     42.15,
+     -98.945
+    ],
+    "B2": [
+     108.772,
+     -47.974
+    ],
+    "T": [
+     50.922,
+     -116.919
+    ],
+    "B1": [
+     119.997,
+     -29.646
+    ],
+    "M": [
+     119.997,
+     23.824
+    ],
+    "pie": [
+     100.0,
+     -174.3
+    ],
+    "theta": 26.013,
+    "theta1": 91.013
+   },
+   "recta": {
+    "q1": 0.0,
+    "q2": 0.0,
+    "H": [
+     100.0,
+     -30.0
+    ],
+    "S": [
+     100.0,
+     23.47
+    ],
+    "K": [
+     100.0,
+     -120.0
+    ],
+    "B2": [
+     96.013,
+     -49.598
+    ],
+    "T": [
+     96.013,
+     -139.598
+    ],
+    "B1": [
+     116.077,
+     -41.896
+    ],
+    "M": [
+     116.077,
+     11.574
+    ],
+    "pie": [
+     100.0,
+     -215.0
+    ],
+    "theta": -11.5,
+    "theta1": 53.5,
+    "nota": "referencia del CAD (sin choques), pero al otro lado del punto de cambio de la etapa 2 (q2 = 11,5°): el robot no la usa. Para montar en Fusion conviene la pose de pie o juntas con límites."
+   },
+   "echado": {
+    "q1": -77.541,
+    "q2": 145.218,
+    "H": [
+     100.0,
+     -30.0
+    ],
+    "S": [
+     100.0,
+     23.47
+    ],
+    "K": [
+     12.119,
+     -49.417
+    ],
+    "B2": [
+     116.615,
+     -41.133
+    ],
+    "T": [
+     28.735,
+     -60.549
+    ],
+    "B1": [
+     117.111,
+     -19.646
+    ],
+    "M": [
+     117.111,
+     33.824
+    ],
+    "pie": [
+     100.0,
+     -85.5
+    ],
+    "theta": 56.177,
+    "theta1": 121.177
+   }
+  },
+  "trasera": "mismas fórmulas y mismos ángulos que la delantera, con H = (−100, −30) y S = (−100, −30 + Z_K)",
+  "limites": {
+   "sin_choques_q2": [
+    -20.0,
+    147.0
+   ],
+   "transmision_q2": [
+    41.5,
+    161.5
+   ],
+   "transmision_q1_mas_q2": [
+    -23.5,
+    96.5
+   ],
+   "sin_choques_q1_mas_q2": [
+    -16.0,
+    89.0
+   ],
+   "sin_choques_q1_mas_q2_contacto": {
+    "delantera": {
+     "libre": [
+      -16.0,
+      89.0
+     ],
+     "abajo": [
+      "placa5",
+      "cabeza_M"
+     ],
+     "arriba": [
+      "placa5",
+      "cabeza_B1"
+     ],
+     "holgura_en_menos_20": -0.5,
+     "holgura_en_95": -1.09
+    },
+    "trasera": {
+     "libre": [
+      -16.0,
+      89.0
+     ],
+     "abajo": [
+      "placa5",
+      "cabeza_M"
+     ],
+     "arriba": [
+      "placa5",
+      "cabeza_B1"
+     ],
+     "holgura_en_menos_20": -0.5,
+     "holgura_en_95": -1.09
+    }
+   },
+   "software_q1_mas_q2": [
+    -13.5,
+    86.5
+   ],
+   "punto_de_cambio_q2": 11.5,
+   "nota": "sin_choques_q1_mas_q2: barrido de q1 + q2 cada 0,5° con q2 = 60° y 100°, piezas de los grupos fijo, balancin, manivela, biela_corta, biela_larga (margen 0,5 mm). software_q1_mas_q2: 2,5° dentro de ese intervalo y del de transmisión. La pose recta (q2 = 0) está al otro lado del punto de cambio de la etapa 2."
+  },
+  "rangos": {
+   "D": {
+    "q2": [
+     59.4,
+     145.22
+    ],
+    "th": [
+     -3.19,
+     56.18
+    ],
+    "th1": [
+     61.81,
+     121.18
+    ],
+    "n": 640
+   },
+   "T": {
+    "q2": [
+     59.4,
+     145.22
+    ],
+    "th": [
+     -3.19,
+     56.18
+    ],
+    "th1": [
+     61.81,
+     121.18
+    ],
+    "n": 640
+   }
+  }
+ },
+ "trayectorias": {
+  "trote_DI": {
+   "columnas": [
+    "t (s)",
+    "q1 (°)",
+    "q2 (°)"
+   ],
+   "periodo": 0.95,
+   "datos": [
+    [
+     0.0,
+     -53.23,
+     71.092
+    ],
+    [
+     0.0238,
+     -54.114,
+     70.894
+    ],
+    [
+     0.0475,
+     -55.522,
+     72.548
+    ],
+    [
+     0.0713,
+     -57.21,
+     75.941
+    ],
+    [
+     0.095,
+     -58.914,
+     80.524
+    ],
+    [
+     0.1187,
+     -60.296,
+     85.681
+    ],
+    [
+     0.1425,
+     -61.013,
+     90.826
+    ],
+    [
+     0.1663,
+     -60.765,
+     95.438
+    ],
+    [
+     0.19,
+     -59.346,
+     99.077
+    ],
+    [
+     0.2137,
+     -56.694,
+     101.398
+    ],
+    [
+     0.2375,
+     -52.916,
+     102.175
+    ],
+    [
+     0.2612,
+     -48.281,
+     101.331
+    ],
+    [
+     0.285,
+     -43.141,
+     98.95
+    ],
+    [
+     0.3088,
+     -37.86,
+     95.263
+    ],
+    [
+     0.3325,
+     -33.577,
+     91.441
+    ],
+    [
+     0.3563,
+     -28.812,
+     86.336
+    ],
+    [
+     0.38,
+     -24.69,
+     81.15
+    ],
+    [
+     0.4037,
+     -21.473,
+     76.462
+    ],
+    [
+     0.4275,
+     -19.452,
+     72.887
+    ],
+    [
+     0.4512,
+     -18.931,
+     70.991
+    ],
+    [
+     0.475,
+     -20.163,
+     71.141
+    ],
+    [
+     0.4988,
+     -22.388,
+     72.373
+    ],
+    [
+     0.5225,
+     -24.566,
+     73.47
+    ],
+    [
+     0.5463,
+     -26.697,
+     74.431
+    ],
+    [
+     0.57,
+     -28.777,
+     75.259
+    ],
+    [
+     0.5938,
+     -30.807,
+     75.957
+    ],
+    [
+     0.6175,
+     -32.783,
+     76.524
+    ],
+    [
+     0.6412,
+     -34.387,
+     76.899
+    ],
+    [
+     0.665,
+     -36.26,
+     77.231
+    ],
+    [
+     0.6887,
+     -38.072,
+     77.435
+    ],
+    [
+     0.7125,
+     -39.821,
+     77.512
+    ],
+    [
+     0.7362,
+     -41.504,
+     77.461
+    ],
+    [
+     0.76,
+     -43.117,
+     77.284
+    ],
+    [
+     0.7838,
+     -44.659,
+     76.978
+    ],
+    [
+     0.8075,
+     -46.124,
+     76.545
+    ],
+    [
+     0.8313,
+     -47.512,
+     75.983
+    ],
+    [
+     0.855,
+     -48.817,
+     75.291
+    ],
+    [
+     0.8788,
+     -50.037,
+     74.468
+    ],
+    [
+     0.9025,
+     -51.169,
+     73.512
+    ],
+    [
+     0.9263,
+     -52.209,
+     72.421
+    ]
+   ]
+  },
+  "echado_de_pie": {
+   "columnas": [
+    "altura/(L1+L2)",
+    "q1 (°)",
+    "q2 (°)"
+   ],
+   "datos": [
+    [
+     0.3,
+     -77.541,
+     145.218
+    ],
+    [
+     0.324,
+     -75.684,
+     142.312
+    ],
+    [
+     0.348,
+     -73.868,
+     139.383
+    ],
+    [
+     0.372,
+     -72.082,
+     136.427
+    ],
+    [
+     0.396,
+     -70.315,
+     133.44
+    ],
+    [
+     0.42,
+     -68.56,
+     130.421
+    ],
+    [
+     0.444,
+     -66.811,
+     127.366
+    ],
+    [
+     0.468,
+     -65.061,
+     124.27
+    ],
+    [
+     0.492,
+     -63.307,
+     121.13
+    ],
+    [
+     0.516,
+     -61.543,
+     117.941
+    ],
+    [
+     0.54,
+     -59.764,
+     114.698
+    ],
+    [
+     0.564,
+     -57.966,
+     111.396
+    ],
+    [
+     0.588,
+     -56.145,
+     108.027
+    ],
+    [
+     0.612,
+     -54.295,
+     104.586
+    ],
+    [
+     0.636,
+     -52.411,
+     101.062
+    ],
+    [
+     0.66,
+     -50.488,
+     97.448
+    ],
+    [
+     0.684,
+     -48.518,
+     93.731
+    ],
+    [
+     0.708,
+     -46.494,
+     89.897
+    ],
+    [
+     0.732,
+     -44.407,
+     85.93
+    ],
+    [
+     0.756,
+     -42.247,
+     81.811
+    ],
+    [
+     0.78,
+     -39.999,
+     77.512
+    ]
+   ]
+  }
+ },
+ "piezas": [
+  {
+   "id": "servo_cadera",
+   "nombre": "Servo de cadera ST3215",
+   "grupo": "fijo",
+   "clase": "servo",
+   "tipo": "comprada",
+   "material": "servo",
+   "y0": 67.5,
+   "y1": 102.5,
+   "espesor": 35.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -12.36,
+       12.36,
+       -10.11,
+       35.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Cuerpo hacia arriba; disco motriz hacia fuera."
+  },
+  {
+   "id": "disco_cadera",
+   "nombre": "Disco motriz del servo de cadera",
+   "grupo": "fijo",
+   "clase": "disco",
+   "tipo": "comprada",
+   "material": "aluminio",
+   "y0": 102.5,
+   "y1": 105.3,
+   "espesor": 2.8,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "servo_rodilla",
+   "nombre": "Servo de rodilla ST3215 (echado)",
+   "grupo": "fijo",
+   "clase": "servo",
+   "tipo": "comprada",
+   "material": "servo",
+   "y0": 80.0,
+   "y1": 115.0,
+   "espesor": 35.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       10.11,
+       41.11,
+       65.83
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Echado sobre el de cadera, cuerpo hacia el centro del robot, disco motriz hacia fuera."
+  },
+  {
+   "id": "disco_rodilla",
+   "nombre": "Disco motriz del servo de rodilla",
+   "grupo": "fijo",
+   "clase": "disco",
+   "tipo": "comprada",
+   "material": "aluminio",
+   "y0": 115.0,
+   "y1": 117.8,
+   "espesor": 2.8,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       53.47,
+       9.6
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "soporte_base",
+   "nombre": "Soporte · base sobre el servo de cadera",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 67.5,
+   "y1": 115.0,
+   "espesor": 47.5,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       12.36,
+       35.11,
+       38.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "tipo": "ventana",
+     "funcion": "paso del conector del servo de cadera (POR VERIFICAR su posición): atraviesa la base, el realce y el pie de la pared hasta el servo de rodilla",
+     "x_r": [
+      -10.36,
+      10.36
+     ],
+     "y": [
+      71.5,
+      98.5
+     ],
+     "z_r": [
+      34.61,
+      41.11
+     ]
+    }
+   ],
+   "insertos": [],
+   "nota": "Se atornilla a la horquilla de abducción o a la carcasa del servo de cadera: POR VERIFICAR los agujeros del ST3215. 5-6 perímetros."
+  },
+  {
+   "id": "soporte_realce",
+   "nombre": "Soporte · realce bajo el servo de rodilla",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 80.0,
+   "y1": 115.0,
+   "espesor": 35.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       10.11,
+       38.11,
+       41.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Realce de 3,0 mm bajo el servo de rodilla. La ventana del conector de la base lo atraviesa (x_r de −10,36 a 10,36, y de 71,5 a 98,5), así que sobre el conector quedan 6,0 mm libres; el servo apoya en lo que queda del realce: un bloque del lado de su cuerpo y una franja por fuera de la ventana (y ≥ 98,5)."
+  },
+  {
+   "id": "soporte_pared",
+   "nombre": "Soporte · pared interior del servo de rodilla",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 77.0,
+   "y1": 80.0,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       10.11,
+       38.11,
+       53.47
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Llega solo hasta la altura del eje para no recortar el límite de abducción."
+  },
+  {
+   "id": "colgador",
+   "nombre": "Soporte · colgador (apoyo interior del eje del balancín)",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 109.8,
+   "y1": 112.8,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       6.5
+      ]
+     ],
+     "rects": [
+      [
+       -30.0,
+       10.0,
+       34.11,
+       38.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [
+    {
+     "centro": [
+      0.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 3.9,
+     "largo": 3.0,
+     "cara_y": 112.8,
+     "D_ext": 4.2,
+     "profundidad": 3.0,
+     "fondo": 0.0,
+     "nota": "pasante: el colgador mide 3,0 mm. Meterlo con una placa plana de apoyo por detrás y dejarlo enrasado."
+    }
+   ],
+   "nota": "Baja desde la base hasta el eje de cadera entre la placa exterior del muslo y el balancín doble. Va en la misma pieza que la base. Trapecio: raíz de 40 mm bajo la base (x_r de −30 a 10) para que la flexión en su plano no pase de unos 3 MPa con el impacto."
+  },
+  {
+   "id": "colgador_resalte",
+   "nombre": "Colgador · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "fijo",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 112.8,
+   "y1": 113.3,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "puente",
+   "nombre": "Soporte · puente hasta la placa exterior",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 115.0,
+   "y1": 126.8,
+   "espesor": 11.8,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       -14.0,
+       35.11,
+       65.83
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [
+    {
+     "centro": [
+      -30.0,
+      42.11
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 4.0,
+     "cara_y": 126.8,
+     "D_ext": 4.2,
+     "profundidad": 4.5
+    },
+    {
+     "centro": [
+      -19.0,
+      42.11
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 4.0,
+     "cara_y": 126.8,
+     "D_ext": 4.2,
+     "profundidad": 4.5
+    },
+    {
+     "centro": [
+      -24.5,
+      60.47
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 4.0,
+     "cara_y": 126.8,
+     "D_ext": 4.2,
+     "profundidad": 4.5
+    }
+   ],
+   "nota": "Por detrás del eje del servo (x_r ≤ −14): la manivela y la biela corta barren por delante. Hace de pared exterior del servo de rodilla."
+  },
+  {
+   "id": "puente_bajo",
+   "nombre": "Soporte · puente bajo (une puente, colgador y base por detrás)",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 109.8,
+   "y1": 126.8,
+   "espesor": 17.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       -14.0,
+       12.0,
+       38.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [
+    {
+     "centro": [
+      -19.0,
+      24.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 4.0,
+     "cara_y": 126.8,
+     "D_ext": 4.2,
+     "profundidad": 4.5
+    }
+   ],
+   "nota": "Bloque detrás del mecanismo (x_r ≤ −14, z_r ≥ 12; se puede imprimir con relleno): sin él el puente cuelga de la base por una unión de 6 mm de alto (unos 10 MPa con el impacto) y cede; con él, colgador, base, puente y placa 5 forman un marco cerrado y la placa 5 lleva un 4.º tornillo junto al eje del balancín."
+  },
+  {
+   "id": "placa5",
+   "nombre": "Placa exterior (placa 5)",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 126.8,
+   "y1": 130.8,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       53.47,
+       7.5
+      ],
+      [
+       0,
+       0,
+       7.5
+      ]
+     ],
+     "rects": [
+      [
+       -35.11,
+       -14.0,
+       35.11,
+       65.83
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 4.0,
+     "y0": 122.8,
+     "y1": 128.3,
+     "funcion": "hombro del eje fijo del balancín doble (ajustado)"
+    },
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.5,
+     "y0": 128.3,
+     "y1": 131.8,
+     "funcion": "rebaje de la cabeza del eje"
+    },
+    {
+     "centro": [
+      0,
+      53.47
+     ],
+     "D": 9.05,
+     "y0": 123.30000000000001,
+     "y1": 127.30000000000001,
+     "funcion": "apoyo exterior de la manivela (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    },
+    {
+     "centro": [
+      0,
+      53.47
+     ],
+     "D": 6.6,
+     "y0": 122.80000000000001,
+     "y1": 123.30000000000001,
+     "funcion": "labio interior que retiene el 684"
+    },
+    {
+     "centro": [
+      0,
+      53.47
+     ],
+     "D": 9.5,
+     "y0": 127.30000000000001,
+     "y1": 130.8,
+     "funcion": "rebaje de la cabeza del tornillo del apoyo"
+    },
+    {
+     "centro": [
+      -30.0,
+      42.11
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al puente"
+    },
+    {
+     "centro": [
+      -19.0,
+      42.11
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al puente"
+    },
+    {
+     "centro": [
+      -24.5,
+      60.47
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al puente"
+    },
+    {
+     "centro": [
+      -19.0,
+      24.0
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al puente"
+    }
+   ],
+   "insertos": [],
+   "nota": "Pieza aparte: se atornilla al puente con 4 M3 avellanados (uno en el puente bajo, cerca del eje H) y 2 pasadores impresos. Lleva el 684 del apoyo de la manivela y el extremo exterior del eje del balancín doble."
+  },
+  {
+   "id": "placa5_buje_S",
+   "nombre": "Placa 5 · buje del apoyo de la manivela",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 122.8,
+   "y1": 126.8,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       53.47,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "placa5_buje_H",
+   "nombre": "Placa 5 · buje del eje del balancín doble",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 122.8,
+   "y1": 126.8,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "placa5_resalte_H",
+   "nombre": "Placa 5 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "fijo",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 122.3,
+   "y1": 122.8,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "placa5_buje_H_ext",
+   "nombre": "Placa 5 · cabeza del eje que asoma (sin realce impreso)",
+   "grupo": "fijo",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 130.8,
+   "y1": 131.8,
+   "espesor": 1.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Con hombro de 16 la cabeza asoma 1 mm de la cara exterior dentro de su rebaje. No se imprime realce: así la placa 5 apoya su cara exterior plana en la cama. Se deja la envolvente ⌀14 para las comprobaciones."
+  },
+  {
+   "id": "muslo_placa_int",
+   "nombre": "Muslo · placa interior",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 63.0,
+   "y1": 67.0,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       14.0
+      ],
+      [
+       90.0,
+       0,
+       8.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 6.0,
+     "funcion": "paso del tornillo central del disco (POR VERIFICAR su cabeza)"
+    },
+    {
+     "centro": [
+      4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      -4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      -4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (cabeza enrasada)"
+    }
+   ],
+   "insertos": [
+    {
+     "centro": [
+      90.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 6.0,
+     "cara_y": 63.0,
+     "D_ext": 4.2,
+     "profundidad": 6.5
+    }
+   ],
+   "nota": "A 0,5 mm de la carcasa del servo de cadera; apoya en el disco pasivo con el saliente de ⌀18 (los avellanados y el paso central lo atraviesan)."
+  },
+  {
+   "id": "muslo_placa_ext",
+   "nombre": "Muslo · placa exterior",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 105.3,
+   "y1": 109.3,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       14.0
+      ],
+      [
+       90.0,
+       0,
+       8.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 6.0,
+     "funcion": "paso del tornillo central del disco (POR VERIFICAR su cabeza)"
+    },
+    {
+     "centro": [
+      4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      -4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      -4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz (cabeza enrasada)"
+    },
+    {
+     "centro": [
+      4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz (cabeza enrasada)"
+    }
+   ],
+   "insertos": [
+    {
+     "centro": [
+      90.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 6.0,
+     "cara_y": 109.3,
+     "D_ext": 4.2,
+     "profundidad": 6.5
+    }
+   ],
+   "nota": "Los avellanados quedan enrasados: con cabeza saliente chocarían con el colgador."
+  },
+  {
+   "id": "muslo_saliente_int",
+   "nombre": "Muslo · saliente ⌀18 de la placa interior sobre el disco pasivo",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 67.0,
+   "y1": 68.05,
+   "espesor": 1.05,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       9.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 6.0,
+     "funcion": "paso del tornillo central del disco pasivo (POR VERIFICAR su cabeza)"
+    },
+    {
+     "centro": [
+      4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (sigue de la placa)"
+    },
+    {
+     "centro": [
+      -4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (sigue de la placa)"
+    },
+    {
+     "centro": [
+      -4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (sigue de la placa)"
+    },
+    {
+     "centro": [
+      4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco pasivo (sigue de la placa)"
+    }
+   ],
+   "insertos": [],
+   "nota": "De 67,00 a 68,05 (1,05 mm): la cara del disco pasivo queda 0,55 mm dentro de la carcasa. Entra en el hueco de la carcasa alrededor del disco (POR VERIFICAR que mida más de ⌀18 y la cota de la cara del disco en un servo real)."
+  },
+  {
+   "id": "muslo_realce_ext",
+   "nombre": "Muslo · realce exterior junto a la rodilla",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 101.3,
+   "y1": 105.3,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       48.0,
+       0,
+       8.0
+      ],
+      [
+       90.0,
+       0,
+       8.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "La placa pasa de 4 a 8 mm hacia dentro desde s = 40: el rodamiento de rodilla tira de la placa fuera de su plano. Permite un inserto más largo."
+  },
+  {
+   "id": "muslo_realce_int",
+   "nombre": "Muslo · realce interior junto a la rodilla",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 67.0,
+   "y1": 71.0,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       48.0,
+       0,
+       8.0
+      ],
+      [
+       90.0,
+       0,
+       8.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "La placa pasa de 4 a 8 mm hacia dentro desde s = 40: el rodamiento de rodilla tira de la placa fuera de su plano. Permite un inserto más largo."
+  },
+  {
+   "id": "muslo_travesano",
+   "nombre": "Muslo · travesaño trasero",
+   "grupo": "muslo",
+   "clase": "muslo",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 67.0,
+   "y1": 105.3,
+   "espesor": 38.3,
+   "contorno": [
+    {
+     "rects": [
+      [
+       24.0,
+       66.0,
+       -9.0,
+       -3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Une las dos placas por detrás: la tibia se pliega por delante."
+  },
+  {
+   "id": "tibia_brazo_ext",
+   "nombre": "Tibia · brazo exterior con su balancín",
+   "grupo": "tibia",
+   "clase": "tibia",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 109.8,
+   "y1": 117.3,
+   "espesor": 7.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       8.0
+      ],
+      [
+       19.598,
+       -3.987,
+       5.5
+      ]
+     ],
+     "rects": [
+      [
+       0,
+       36.0,
+       -7.0,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 109.8,
+     "y1": 113.8,
+     "funcion": "rodilla (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    },
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.5,
+     "y0": 113.8,
+     "y1": 117.3,
+     "funcion": "rebaje de la cabeza (enrasada)"
+    }
+   ],
+   "insertos": [
+    {
+     "centro": [
+      19.598,
+      -3.987
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 6.0,
+     "cara_y": 117.3,
+     "D_ext": 4.2,
+     "profundidad": 6.5
+    }
+   ],
+   "nota": "Balancín de la tibia integrado: pasador a 20,0 mm y φ = −11,5° de la tibia."
+  },
+  {
+   "id": "tibia_brazo_int",
+   "nombre": "Tibia · brazo interior",
+   "grupo": "tibia",
+   "clase": "tibia",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 58.5,
+   "y1": 62.5,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       8.0
+      ]
+     ],
+     "rects": [
+      [
+       0,
+       36.0,
+       -7.0,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 58.5,
+     "y1": 62.5,
+     "funcion": "rodilla (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    }
+   ],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "tibia_union",
+   "nombre": "Tibia · puente entre brazos y tubo",
+   "grupo": "tibia",
+   "clase": "tibia",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 58.5,
+   "y1": 117.3,
+   "espesor": 58.8,
+   "contorno": [
+    {
+     "rects": [
+      [
+       36.0,
+       42.0,
+       -10.0,
+       10.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "tibia_tubo",
+   "nombre": "Tibia · tubo",
+   "grupo": "tibia",
+   "clase": "tibia",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 75.0,
+   "y1": 95.0,
+   "espesor": 20.0,
+   "contorno": [
+    {
+     "poligono": [
+      [
+       36.0,
+       -10.0
+      ],
+      [
+       86.0,
+       -6.5
+      ],
+      [
+       86.0,
+       6.5
+      ],
+      [
+       36.0,
+       10.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "pie",
+   "nombre": "Pie de TPU ⌀26",
+   "grupo": "tibia",
+   "clase": "pie",
+   "tipo": "impresa",
+   "material": "TPU",
+   "y0": 72.0,
+   "y1": 98.0,
+   "espesor": 26.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       95.0,
+       0,
+       13.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "tibia_resalte_T",
+   "nombre": "Tibia · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "tibia",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 117.3,
+   "y1": 117.8,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       19.598,
+       -3.987,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "cabeza_T",
+   "nombre": "Cabeza del pasador T",
+   "grupo": "tibia",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 122.3,
+   "y1": 125.3,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       19.598,
+       -3.987,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "balancin_buje",
+   "nombre": "Balancín doble · buje",
+   "grupo": "balancin",
+   "clase": "balancin",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 113.3,
+   "y1": 121.8,
+   "espesor": 8.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 113.3,
+     "y1": 117.3,
+     "funcion": "eje del balancín doble (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    },
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 6.6,
+     "y0": 117.3,
+     "y1": 118.3,
+     "funcion": "labio entre rodamientos"
+    },
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 118.3,
+     "y1": 121.8,
+     "funcion": "eje del balancín doble; el 684 asoma 0,5 mm (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    }
+   ],
+   "insertos": [],
+   "nota": "Cara exterior enrasada con el brazo 1 (121,8): la pieza apoya plana en la cama."
+  },
+  {
+   "id": "balancin_brazo2",
+   "nombre": "Balancín doble · plano 1: brazo 2 (a la biela larga) y alma hasta el brazo 1",
+   "grupo": "balancin",
+   "clase": "balancin",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 113.3,
+   "y1": 117.3,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       7.0
+      ],
+      [
+       20.0,
+       0,
+       5.5
+      ],
+      [
+       8.452,
+       18.126,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [
+    {
+     "centro": [
+      20.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 6.0,
+     "cara_y": 117.3,
+     "D_ext": 4.2,
+     "profundidad": 6.5
+    }
+   ],
+   "nota": "El alma une los dos brazos en el plano 1: el par pasa del brazo 1 al 2 a lo largo de las capas, no torciendo el buje entre capas."
+  },
+  {
+   "id": "balancin_realce2",
+   "nombre": "Balancín doble · realce del brazo 2 (hacia dentro)",
+   "grupo": "balancin",
+   "clase": "balancin",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 109.8,
+   "y1": 113.3,
+   "espesor": 3.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       13.0,
+       0,
+       5.0
+      ],
+      [
+       20.0,
+       0,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Brazo 2 de 7,5 mm desde r = 8: esquiva el círculo del colgador (r 6,5)."
+  },
+  {
+   "id": "balancin_brazo1",
+   "nombre": "Balancín doble · brazo 1 (a la biela corta, β = 65°)",
+   "grupo": "balancin",
+   "clase": "balancin",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 117.3,
+   "y1": 121.8,
+   "espesor": 4.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       7.0
+      ],
+      [
+       8.452,
+       18.126,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [
+    {
+     "centro": [
+      8.452,
+      18.126
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 6.0,
+     "cara_y": 121.8,
+     "D_ext": 4.2,
+     "profundidad": 6.5
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "balancin_resalte_B2",
+   "nombre": "Balancín · B2 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "balancin",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 117.3,
+   "y1": 117.8,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       20.0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "balancin_resalte_B1",
+   "nombre": "Balancín · B1 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "balancin",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 121.8,
+   "y1": 122.3,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       8.452,
+       18.126,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "cabeza_B2",
+   "nombre": "Cabeza del pasador B2",
+   "grupo": "balancin",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 122.3,
+   "y1": 125.3,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       20.0,
+       0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "cabeza_B1",
+   "nombre": "Cabeza del pasador B1",
+   "grupo": "balancin",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 126.8,
+   "y1": 129.8,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       8.452,
+       18.126,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "manivela",
+   "nombre": "Manivela del servo de rodilla",
+   "grupo": "manivela",
+   "clase": "manivela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 117.8,
+   "y1": 121.8,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       11.0
+      ],
+      [
+       20.0,
+       0,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz"
+    },
+    {
+     "centro": [
+      -4.95,
+      4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz"
+    },
+    {
+     "centro": [
+      -4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz"
+    },
+    {
+     "centro": [
+      4.95,
+      -4.95
+     ],
+     "D": 3.4,
+     "funcion": "M3 avellanado al disco motriz"
+    },
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 6.0,
+     "y0": 117.8,
+     "y1": 118.8,
+     "funcion": "rebaje para la cabeza del tornillo central del disco (POR VERIFICAR)"
+    }
+   ],
+   "insertos": [
+    {
+     "centro": [
+      20.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 4.0,
+     "largo": 5.0,
+     "cara_y": 121.8,
+     "D_ext": 4.2,
+     "profundidad": 5.5
+    },
+    {
+     "centro": [
+      0.0,
+      0.0
+     ],
+     "rosca": "M3",
+     "agujero_D": 3.9,
+     "largo": 3.0,
+     "cara_y": 121.8,
+     "D_ext": 4.2,
+     "profundidad": 3.0,
+     "fondo": 0.0,
+     "nota": "sin fondo: el agujero desemboca en el rebaje del tornillo central. Meterlo con una placa plana de apoyo por la cara del disco y dejarlo enrasado."
+    }
+   ],
+   "nota": "Cara exterior plana (121,8). El inserto corto del eje recibe el tornillo del apoyo exterior (hombro 6): su rosca debe medir ≤ 3,0 mm para no tocar la cabeza del tornillo central del disco, que tiene que caber en el rebaje de 1,0 mm (POR VERIFICAR). Si la cabeza mide 0,5 mm o menos, REBAJE_CENTRAL = 0,5 deja 0,5 mm de fondo al inserto."
+  },
+  {
+   "id": "manivela_realce",
+   "nombre": "Manivela · realce del brazo (hacia el servo)",
+   "grupo": "manivela",
+   "clase": "manivela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 115.5,
+   "y1": 117.8,
+   "espesor": 2.3,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       15.0,
+       0,
+       4.5
+      ],
+      [
+       20.0,
+       0,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Brazo de 6,3 mm desde r = 10,5, fuera del disco (r 9,6); queda a 0,5 mm de la cara de salida del servo (POR VERIFICAR que sea plana fuera del disco)."
+  },
+  {
+   "id": "manivela_cubo",
+   "nombre": "Manivela · separador del apoyo: 2 arandelas 4×6×0,5 (antes cubo impreso)",
+   "grupo": "manivela",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 121.8,
+   "y1": 122.8,
+   "espesor": 1.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Con la arandela de «manivela_resalte» son 3 arandelas entre la cara de la manivela y el aro interior del 684 de la placa 5."
+  },
+  {
+   "id": "manivela_resalte",
+   "nombre": "Manivela · apoyo · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "manivela",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 122.8,
+   "y1": 123.3,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "manivela_resalte_M",
+   "nombre": "Manivela · M · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)",
+   "grupo": "manivela",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 121.8,
+   "y1": 122.3,
+   "espesor": 0.5,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       20.0,
+       0,
+       3.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "cabeza_M",
+   "nombre": "Cabeza del pasador M",
+   "grupo": "manivela",
+   "clase": "cabeza",
+   "tipo": "comprada",
+   "material": "acero",
+   "y0": 126.8,
+   "y1": 129.8,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       20.0,
+       0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "biela_larga",
+   "nombre": "Biela larga (90)",
+   "grupo": "biela_larga",
+   "clase": "biela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 117.8,
+   "y1": 121.8,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       6.5
+      ]
+     ]
+    },
+    {
+     "circulos": [
+      [
+       90.0,
+       0,
+       6.5
+      ]
+     ]
+    },
+    {
+     "rects": [
+      [
+       0,
+       90.0,
+       -4.0,
+       4.0
+      ]
+     ]
+    },
+    {
+     "poligono": [
+      [
+       16.0,
+       -4.0
+      ],
+      [
+       20.0,
+       -5.0
+      ],
+      [
+       74.0,
+       -5.0
+      ],
+      [
+       78.0,
+       -4.0
+      ],
+      [
+       78.0,
+       4.0
+      ],
+      [
+       74.0,
+       5.0
+      ],
+      [
+       20.0,
+       5.0
+      ],
+      [
+       16.0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 117.8,
+     "y1": 121.8,
+     "funcion": "ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    },
+    {
+     "centro": [
+      90.0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 117.8,
+     "y1": 121.8,
+     "funcion": "ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    }
+   ],
+   "insertos": [],
+   "nota": "Sección en T: placa de 4 mm (ancho 8, 10 entre s = 20 y 74) y nervio de 3 × 6 por fuera. Imprimir plana con la cara interior en la cama (nervio hacia arriba), con el mismo material y orientación que el muslo."
+  },
+  {
+   "id": "biela_larga_nervio",
+   "nombre": "Biela larga · nervio contra el pandeo",
+   "grupo": "biela_larga",
+   "clase": "biela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 121.8,
+   "y1": 127.8,
+   "espesor": 6.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       14.0,
+       80.0,
+       -1.5,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  },
+  {
+   "id": "biela_corta",
+   "nombre": "Biela corta (53,47)",
+   "grupo": "biela_corta",
+   "clase": "biela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 122.3,
+   "y1": 126.3,
+   "espesor": 4.0,
+   "contorno": [
+    {
+     "circulos": [
+      [
+       0,
+       0,
+       6.5
+      ]
+     ]
+    },
+    {
+     "circulos": [
+      [
+       53.47,
+       0,
+       6.5
+      ]
+     ]
+    },
+    {
+     "rects": [
+      [
+       0,
+       53.47,
+       -4.0,
+       4.0
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "D": 9.05,
+     "y0": 122.3,
+     "y1": 126.3,
+     "funcion": "ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    },
+    {
+     "centro": [
+      53.47,
+      0
+     ],
+     "D": 9.05,
+     "y0": 122.3,
+     "y1": 126.3,
+     "funcion": "ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"
+    }
+   ],
+   "insertos": [],
+   "nota": "Sección en T con nervio de 3 × 3,5 por fuera. Imprimir plana (nervio hacia arriba), en la misma tanda que la placa 5 (fija la distancia entre ejes de la etapa 1)."
+  },
+  {
+   "id": "biela_corta_nervio",
+   "nombre": "Biela corta · nervio contra el pandeo",
+   "grupo": "biela_corta",
+   "clase": "biela",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 126.3,
+   "y1": 129.8,
+   "espesor": 3.5,
+   "contorno": [
+    {
+     "rects": [
+      [
+       10.0,
+       43.47,
+       -1.5,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": ""
+  }
+ ],
+ "piezas_traseras_distintas": [
+  {
+   "id": "servo_rodilla",
+   "nombre": "Servo de rodilla ST3215 (echado)",
+   "grupo": "fijo",
+   "clase": "servo",
+   "tipo": "comprada",
+   "material": "servo",
+   "y0": 80.0,
+   "y1": 115.0,
+   "espesor": 35.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -10.11,
+       35.11,
+       41.11,
+       65.83
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Echado sobre el de cadera, cuerpo hacia el centro del robot, disco motriz hacia fuera."
+  },
+  {
+   "id": "soporte_base",
+   "nombre": "Soporte · base sobre el servo de cadera",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 67.5,
+   "y1": 115.0,
+   "espesor": 47.5,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -35.11,
+       35.11,
+       35.11,
+       38.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [
+    {
+     "tipo": "ventana",
+     "funcion": "paso del conector del servo de cadera (POR VERIFICAR su posición): atraviesa la base, el realce y el pie de la pared hasta el servo de rodilla",
+     "x_r": [
+      -10.36,
+      10.36
+     ],
+     "y": [
+      71.5,
+      98.5
+     ],
+     "z_r": [
+      34.61,
+      41.11
+     ]
+    }
+   ],
+   "insertos": [],
+   "nota": "Se atornilla a la horquilla de abducción o a la carcasa del servo de cadera: POR VERIFICAR los agujeros del ST3215. 5-6 perímetros."
+  },
+  {
+   "id": "soporte_realce",
+   "nombre": "Soporte · realce bajo el servo de rodilla",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 80.0,
+   "y1": 115.0,
+   "espesor": 35.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -10.11,
+       35.11,
+       38.11,
+       41.11
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Realce de 3,0 mm bajo el servo de rodilla. La ventana del conector de la base lo atraviesa (x_r de −10,36 a 10,36, y de 71,5 a 98,5), así que sobre el conector quedan 6,0 mm libres; el servo apoya en lo que queda del realce: un bloque del lado de su cuerpo y una franja por fuera de la ventana (y ≥ 98,5)."
+  },
+  {
+   "id": "soporte_pared",
+   "nombre": "Soporte · pared interior del servo de rodilla",
+   "grupo": "fijo",
+   "clase": "soporte",
+   "tipo": "impresa",
+   "material": "PETG",
+   "y0": 77.0,
+   "y1": 80.0,
+   "espesor": 3.0,
+   "contorno": [
+    {
+     "rects": [
+      [
+       -10.11,
+       35.11,
+       38.11,
+       53.47
+      ]
+     ]
+    }
+   ],
+   "agujeros": [],
+   "insertos": [],
+   "nota": "Llega solo hasta la altura del eje para no recortar el límite de abducción."
+  }
+ ],
+ "uniones": [
+  {
+   "id": "U_rodilla_ext",
+   "nombre": "Rodilla, lado exterior",
+   "piezas": [
+    "muslo_placa_ext",
+    "tibia_brazo_ext"
+   ],
+   "eje": "K",
+   "rodamiento": "684ZZ en el brazo exterior de la tibia",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 6.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 largo (6 mm) en la placa exterior del muslo (8 mm con el realce)",
+   "pila": {
+    "resalte": [
+     109.3,
+     109.8
+    ],
+    "rodamiento": [
+     109.8,
+     113.8
+    ],
+    "arandela": [
+     113.8,
+     114.3
+    ],
+    "cabeza": [
+     114.3,
+     117.3
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."
+  },
+  {
+   "id": "U_rodilla_int",
+   "nombre": "Rodilla, lado interior",
+   "piezas": [
+    "muslo_placa_int",
+    "tibia_brazo_int"
+   ],
+   "eje": "K",
+   "rodamiento": "684ZZ en el brazo interior de la tibia",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 6.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 largo (6 mm) en la placa interior del muslo (8 mm con el realce)",
+   "pila": {
+    "resalte": [
+     62.5,
+     63.0
+    ],
+    "rodamiento": [
+     58.5,
+     62.5
+    ],
+    "arandela": [
+     58.0,
+     58.5
+    ],
+    "cabeza": [
+     55.0,
+     58.0
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."
+  },
+  {
+   "id": "U_eje_balancin",
+   "nombre": "Eje fijo del balancín doble (coaxial con la cadera)",
+   "piezas": [
+    "colgador",
+    "balancin_buje",
+    "placa5"
+   ],
+   "eje": "H",
+   "rodamiento": "2 × 684ZZ en el buje del balancín doble",
+   "tornillo": "ISO 7379 ⌀4 × 16 (rosca M3)",
+   "hombro": 16,
+   "rosca_max_mm": 3.0,
+   "arandelas": "5 × 4×6×0,5: contra el colgador, 2 de separador entre rodamientos, contra la placa 5 y bajo la cabeza",
+   "inserto": "M3 corto (3 mm) en el colgador, pasante",
+   "pila": {
+    "resalte_colgador": [
+     112.8,
+     113.3
+    ],
+    "rodamiento_1": [
+     113.3,
+     117.3
+    ],
+    "separador": [
+     117.3,
+     118.3
+    ],
+    "rodamiento_2": [
+     118.3,
+     122.3
+    ],
+    "resalte_placa5": [
+     122.3,
+     122.8
+    ],
+    "taladro_placa5": [
+     122.8,
+     128.3
+    ],
+    "arandela": [
+     128.3,
+     128.8
+    ],
+    "cabeza": [
+     128.8,
+     131.8
+    ]
+   },
+   "nota": "Se mete desde fuera por la placa 5 y rosca en el colgador: el eje queda apoyado en los dos lados. Fijador de roscas medio. Rosca ≤ 3,0 mm: más larga sale del colgador hacia la placa exterior del muslo (que gira a 0,5 mm), justo frente a su paso ⌀6, donde está la cabeza del tornillo central del disco de cadera. El eje está sobredeterminado (el hombro aprieta 16 mm de pila en serie: 10 de metal y 5,5 de la placa 5, que además va atornillada al puente): apretar primero este tornillo con la placa 5 suelta y después sus 4 M3; si queda juego axial, suplementar con arandelas de 0,1–0,2."
+  },
+  {
+   "id": "U_apoyo_manivela",
+   "nombre": "Apoyo exterior de la manivela (segundo apoyo)",
+   "piezas": [
+    "manivela",
+    "placa5"
+   ],
+   "eje": "S",
+   "rodamiento": "684ZZ en la placa 5",
+   "tornillo": "ISO 7379 ⌀4 × 6 (rosca M3)",
+   "hombro": 6.0,
+   "rosca_max_mm": 3.0,
+   "arandelas": "4 × 4×6×0,5: 3 de separador entre la manivela y el aro interior, 1 bajo la cabeza",
+   "inserto": "M3 corto (3 mm) en el eje de la manivela, desde su cara exterior",
+   "pila": {
+    "cubo": [
+     121.8,
+     122.80000000000001
+    ],
+    "resalte": [
+     122.80000000000001,
+     123.30000000000001
+    ],
+    "rodamiento": [
+     123.30000000000001,
+     127.30000000000001
+    ],
+    "arandela": [
+     127.30000000000001,
+     127.80000000000001
+    ],
+    "cabeza": [
+     127.80000000000001,
+     130.8
+    ],
+    "labio": [
+     122.80000000000001,
+     123.30000000000001
+    ]
+   },
+   "nota": "El tornillo gira con la manivela; el aro exterior queda fijo en la placa 5. Rosca ≤ 3,0 mm: no debe tocar la cabeza del tornillo central del disco (POR VERIFICAR su alto)."
+  },
+  {
+   "id": "U_manivela_disco",
+   "nombre": "Manivela al disco motriz del servo de rodilla",
+   "piezas": [
+    "manivela",
+    "disco_rodilla"
+   ],
+   "eje": "S",
+   "tornillo": "4 × M3 avellanado DIN 7991 (largo POR VERIFICAR según la rosca del disco)",
+   "nota": "Deja libre el tornillo central del disco."
+  },
+  {
+   "id": "U_muslo_discos",
+   "nombre": "Placas del muslo a los discos del servo de cadera",
+   "piezas": [
+    "muslo_placa_ext",
+    "muslo_placa_int",
+    "disco_cadera"
+   ],
+   "eje": "H",
+   "tornillo": "4 + 4 × M3 avellanado DIN 7991 (POR VERIFICAR rosca y agujeros del disco pasivo)",
+   "nota": "Cabezas enrasadas: el colgador pasa a 0,5 mm. La placa interior queda a 0,5 mm de la carcasa y apoya en el disco pasivo con su saliente de ⌀18 × 1,05: sus avellanados pasan 1 mm más de plástico que los de la placa exterior."
+  },
+  {
+   "id": "U_B2",
+   "nombre": "Biela larga – brazo 2 del balancín doble",
+   "piezas": [
+    "biela_larga",
+    "balancin_brazo2"
+   ],
+   "eje": "B2",
+   "rodamiento": "684ZZ en la biela",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 6.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 largo (6 mm) en el brazo 2 (7,5 mm de grueso con el realce)",
+   "pila": {
+    "resalte": [
+     117.3,
+     117.8
+    ],
+    "rodamiento": [
+     117.8,
+     121.8
+    ],
+    "arandela": [
+     121.8,
+     122.3
+    ],
+    "cabeza": [
+     122.3,
+     125.3
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."
+  },
+  {
+   "id": "U_T",
+   "nombre": "Biela larga – balancín de la tibia",
+   "piezas": [
+    "biela_larga",
+    "tibia_brazo_ext"
+   ],
+   "eje": "T",
+   "rodamiento": "684ZZ en la biela",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 6.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 largo (6 mm) en el brazo exterior de la tibia",
+   "pila": {
+    "resalte": [
+     117.3,
+     117.8
+    ],
+    "rodamiento": [
+     117.8,
+     121.8
+    ],
+    "arandela": [
+     121.8,
+     122.3
+    ],
+    "cabeza": [
+     122.3,
+     125.3
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."
+  },
+  {
+   "id": "U_B1",
+   "nombre": "Biela corta – brazo 1 del balancín doble",
+   "piezas": [
+    "biela_corta",
+    "balancin_brazo1"
+   ],
+   "eje": "B1",
+   "rodamiento": "684ZZ en la biela",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 6.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 largo (6 mm) en el brazo 1 (8,5 mm con el alma)",
+   "pila": {
+    "resalte": [
+     121.8,
+     122.3
+    ],
+    "rodamiento": [
+     122.3,
+     126.3
+    ],
+    "arandela": [
+     126.3,
+     126.8
+    ],
+    "cabeza": [
+     126.8,
+     129.8
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."
+  },
+  {
+   "id": "U_M",
+   "nombre": "Biela corta – manivela",
+   "piezas": [
+    "biela_corta",
+    "manivela"
+   ],
+   "eje": "M",
+   "rodamiento": "684ZZ en la biela",
+   "tornillo": "ISO 7379 ⌀4 × 5 (rosca M3)",
+   "hombro": 5.0,
+   "rosca_max_mm": 5.5,
+   "arandelas": "2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)",
+   "inserto": "M3 de 5 mm en la manivela (6,3 mm de grueso con el realce)",
+   "pila": {
+    "resalte": [
+     121.8,
+     122.3
+    ],
+    "rodamiento": [
+     122.3,
+     126.3
+    ],
+    "arandela": [
+     126.3,
+     126.8
+    ],
+    "cabeza": [
+     126.8,
+     129.8
+    ]
+   },
+   "nota": "El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes. Rosca ≤ 5,5 mm: detrás está la carcasa del servo de rodilla."
+  },
+  {
+   "id": "U_placa5_puente",
+   "nombre": "Placa 5 al puente del soporte",
+   "piezas": [
+    "placa5",
+    "puente",
+    "puente_bajo"
+   ],
+   "tornillo": "4 × M3×10 avellanado DIN 7991",
+   "inserto": "4 × M3 (4 mm): 3 en el puente y 1 en el puente bajo",
+   "nota": "Más 2 pasadores impresos de ⌀3 para repetir la posición al desmontar."
+  },
+  {
+   "id": "U_soporte",
+   "nombre": "Soporte a la horquilla de abducción / servo de cadera, y servo de rodilla al soporte",
+   "piezas": [
+    "soporte_base",
+    "servo_cadera",
+    "servo_rodilla"
+   ],
+   "tornillo": "POR VERIFICAR: agujeros de montaje del ST3215 (M2 o M3) y forma de la horquilla de abducción"
+  }
+ ],
+ "compras": {
+  "por_pata": [
+   {
+    "articulo": "684ZZ (4×9×4)",
+    "cantidad": 9,
+    "uso": "extremos de biela 4, rodilla 2, eje del balancín doble 2, apoyo de la manivela 1 (C0 NSK 225 N). Los dos de la biela larga (B2 y T) y el exterior de la rodilla (3 por pata) piden C0 ≥ 206 N con 2,5 kg: con un genérico de 181 N no cumplen; para esos, 684 de marca con C0 publicado (NSK 684A ZZ1) o el C0 del vendedor por escrito",
+    "busqueda_aliexpress": "684ZZ bearing 4x9x4 (lote de 10)"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 5, M3, acero 12.9 (rosca ≤ 5,5 mm: cortarla si es más larga)",
+    "cantidad": 6,
+    "uso": "B2, T, B1, M, rodilla ext, rodilla int",
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 5"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 6, M3, acero 12.9 (rosca ≤ 3,0 mm: cortarla si es más larga)",
+    "cantidad": 1,
+    "uso": "apoyo de la manivela",
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 6"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 16, M3, acero 12.9 (rosca ≤ 3,0 mm: cortarla si es más larga)",
+    "cantidad": 1,
+    "uso": "eje del balancín doble",
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 16"
+   },
+   {
+    "articulo": "Arandela 4×6×0,5 acero (shim)",
+    "cantidad": 21,
+    "uso": "bajo cada cabeza de hombro (8), contra el aro interior en vez de resalte impreso (8), separador del balancín doble (2) y separador de la manivela (3)",
+    "busqueda_aliexpress": "shim washer 4x6x0.5 stainless (DIN 988)"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 6 × 4,2",
+    "cantidad": 5,
+    "uso": "B2, T, B1 y rodilla 2: brazos y placas de 7,5–8,5 mm",
+    "busqueda_aliexpress": "M3 heat set insert brass M3x6x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 5 × 4,2",
+    "cantidad": 1,
+    "uso": "M (manivela de 6,3 mm)",
+    "busqueda_aliexpress": "M3 heat set insert brass M3x5x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 4 × 4,2",
+    "cantidad": 4,
+    "uso": "puente 3, puente bajo 1",
+    "busqueda_aliexpress": "M3 heat set insert brass M3x4x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 3 × 4,2",
+    "cantidad": 2,
+    "uso": "colgador y eje de la manivela (los dos sin fondo)",
+    "busqueda_aliexpress": "M3 heat set insert brass M3x3x4.2"
+   },
+   {
+    "articulo": "Tornillo M3 avellanado DIN 7991 (largo POR VERIFICAR, 6-8)",
+    "cantidad": 12,
+    "uso": "muslo a los dos discos (8), manivela al disco (4)",
+    "busqueda_aliexpress": "DIN7991 M3 countersunk hex socket 12.9"
+   },
+   {
+    "articulo": "Tornillo M3×10 avellanado DIN 7991",
+    "cantidad": 4,
+    "uso": "placa 5 al puente (3) y al puente bajo (1)",
+    "busqueda_aliexpress": "DIN7991 M3x10 countersunk"
+   }
+  ],
+  "cuatro_patas": [
+   {
+    "articulo": "684ZZ (4×9×4)",
+    "cantidad": 36,
+    "repuestos": 4,
+    "total": 40,
+    "busqueda_aliexpress": "684ZZ bearing 4x9x4 (lote de 10)"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 5, M3, acero 12.9 (rosca ≤ 5,5 mm: cortarla si es más larga)",
+    "cantidad": 24,
+    "repuestos": 2,
+    "total": 26,
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 5"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 6, M3, acero 12.9 (rosca ≤ 3,0 mm: cortarla si es más larga)",
+    "cantidad": 4,
+    "repuestos": 1,
+    "total": 5,
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 6"
+   },
+   {
+    "articulo": "Tornillo de hombro ISO 7379 ⌀4 × 16, M3, acero 12.9 (rosca ≤ 3,0 mm: cortarla si es más larga)",
+    "cantidad": 4,
+    "repuestos": 1,
+    "total": 5,
+    "busqueda_aliexpress": "ISO7379 shoulder screw 12.9 M3 4mm length 16"
+   },
+   {
+    "articulo": "Arandela 4×6×0,5 acero (shim)",
+    "cantidad": 84,
+    "repuestos": 16,
+    "total": 100,
+    "busqueda_aliexpress": "shim washer 4x6x0.5 stainless (DIN 988)"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 6 × 4,2",
+    "cantidad": 20,
+    "repuestos": 6,
+    "total": 26,
+    "busqueda_aliexpress": "M3 heat set insert brass M3x6x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 5 × 4,2",
+    "cantidad": 4,
+    "repuestos": 2,
+    "total": 6,
+    "busqueda_aliexpress": "M3 heat set insert brass M3x5x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 4 × 4,2",
+    "cantidad": 16,
+    "repuestos": 8,
+    "total": 24,
+    "busqueda_aliexpress": "M3 heat set insert brass M3x4x4.2"
+   },
+   {
+    "articulo": "Inserto térmico M3 × 3 × 4,2",
+    "cantidad": 8,
+    "repuestos": 4,
+    "total": 12,
+    "busqueda_aliexpress": "M3 heat set insert brass M3x3x4.2"
+   },
+   {
+    "articulo": "Tornillo M3 avellanado DIN 7991 (largo POR VERIFICAR, 6-8)",
+    "cantidad": 48,
+    "repuestos": 8,
+    "total": 56,
+    "busqueda_aliexpress": "DIN7991 M3 countersunk hex socket 12.9"
+   },
+   {
+    "articulo": "Tornillo M3×10 avellanado DIN 7991",
+    "cantidad": 16,
+    "repuestos": 2,
+    "total": 18,
+    "busqueda_aliexpress": "DIN7991 M3x10 countersunk"
+   }
+  ],
+  "rosca_max_mm": {
+   "U_rodilla_ext": 6.5,
+   "U_rodilla_int": 6.5,
+   "U_eje_balancin": 3.0,
+   "U_apoyo_manivela": 3.0,
+   "U_B2": 6.5,
+   "U_T": 6.5,
+   "U_B1": 6.5,
+   "U_M": 5.5
+  },
+  "nota": "Precios y medidas del vendedor POR VERIFICAR (cabeza de los ISO 7379 de ⌀4: se supone ⌀8 × 3; se busca acero 12.9, no inoxidable A2: con inox hace falta A2-70 como mínimo, y un «304» sin clase puede ser A2-50, que no aguanta el impacto en la rosca; largo de rosca: la ficha de Elesa da 7 mm, más de lo que cabe en todas las uniones, así que hay que medirla y cortarla a rosca_max_mm). Para todo el robot: 1 frasco de fijador de roscas medio, azul (tipo 243), solo en roscas metal con metal (tornillos en insertos de latón y en el disco del servo), poca cantidad y sin que toque el plástico. Sin retenedor de rodamientos: es anaeróbico, sobre PETG no cura bien y puede agrietarlo; si un 684 queda flojo en su asiento, cianoacrilato o epoxi. Además, unas arandelas 4×6 de 0,1 y 0,2 para suplementar el eje del balancín si queda juego. Además, por pata: soporte y horquilla con su tornillería de montaje (POR VERIFICAR los agujeros del ST3215)."
+ },
+ "comprobaciones": {
+  "choques": {
+   "D": {
+    "pares": 171,
+    "choques": 0,
+    "mas_justas": [
+     {
+      "a": "disco_rodilla",
+      "b": "manivela_realce",
+      "holgura": 0.85,
+      "pose": "trote LF t=71"
+     },
+     {
+      "a": "colgador",
+      "b": "balancin_realce2",
+      "holgura": 1.46,
+      "pose": "paso LF t=110"
+     },
+     {
+      "a": "muslo_placa_ext",
+      "b": "tibia_union",
+      "holgura": 1.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_placa_int",
+      "b": "tibia_union",
+      "holgura": 1.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "puente",
+      "b": "manivela",
+      "holgura": 2.96,
+      "pose": "trote LF t=71"
+     },
+     {
+      "a": "balancin_brazo1",
+      "b": "biela_larga",
+      "holgura": 3.44,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "balancin_buje",
+      "b": "biela_larga",
+      "holgura": 3.44,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_realce_ext",
+      "b": "tibia_union",
+      "holgura": 4.29,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_realce_int",
+      "b": "tibia_union",
+      "holgura": 4.29,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "colgador_resalte",
+      "b": "balancin_realce2",
+      "holgura": 4.97,
+      "pose": "paso LF t=110"
+     },
+     {
+      "a": "placa5",
+      "b": "biela_larga_nervio",
+      "holgura": 5.43,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "placa5",
+      "b": "cabeza_B1",
+      "holgura": 5.58,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "placa5_buje_H",
+      "b": "biela_larga_nervio",
+      "holgura": 5.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "cabeza_T",
+      "b": "biela_larga_nervio",
+      "holgura": 5.98,
+      "pose": "trote LF t=17"
+     }
+    ]
+   },
+   "T": {
+    "pares": 171,
+    "choques": 0,
+    "mas_justas": [
+     {
+      "a": "disco_rodilla",
+      "b": "manivela_realce",
+      "holgura": 0.85,
+      "pose": "paso LH t=75"
+     },
+     {
+      "a": "colgador",
+      "b": "balancin_realce2",
+      "holgura": 1.46,
+      "pose": "paso LH t=3"
+     },
+     {
+      "a": "muslo_placa_ext",
+      "b": "tibia_union",
+      "holgura": 1.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_placa_int",
+      "b": "tibia_union",
+      "holgura": 1.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "puente",
+      "b": "manivela",
+      "holgura": 2.96,
+      "pose": "paso LH t=75"
+     },
+     {
+      "a": "balancin_brazo1",
+      "b": "biela_larga",
+      "holgura": 3.44,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "balancin_buje",
+      "b": "biela_larga",
+      "holgura": 3.44,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_realce_ext",
+      "b": "tibia_union",
+      "holgura": 4.29,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "muslo_realce_int",
+      "b": "tibia_union",
+      "holgura": 4.29,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "colgador_resalte",
+      "b": "balancin_realce2",
+      "holgura": 4.97,
+      "pose": "paso LH t=3"
+     },
+     {
+      "a": "placa5",
+      "b": "biela_larga_nervio",
+      "holgura": 5.43,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "placa5",
+      "b": "cabeza_B1",
+      "holgura": 5.58,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "placa5_buje_H",
+      "b": "biela_larga_nervio",
+      "holgura": 5.93,
+      "pose": "echado-de pie 0"
+     },
+     {
+      "a": "cabeza_B1",
+      "b": "biela_corta_nervio",
+      "holgura": 5.98,
+      "pose": "paso LH t=3"
+     }
+    ]
+   }
+  },
+  "recta": [],
+  "abduccion": {
+   "delantera_actual": {
+    "grados": 26.4,
+    "pieza": "servo_rodilla",
+    "region": "falda"
+   },
+   "delantera_recortada": {
+    "grados": 38.1,
+    "pieza": "servo_rodilla",
+    "region": "tapa"
+   },
+   "trasera_actual": {
+    "grados": 26.4,
+    "pieza": "servo_rodilla",
+    "region": "falda"
+   },
+   "trasera_recortada": {
+    "grados": 38.1,
+    "pieza": "servo_rodilla",
+    "region": "tapa"
+   }
+  },
+  "abduccion_sin_elevar": {
+   "actual": {
+    "grados": 28.0,
+    "pieza": "servo_rodilla",
+    "region": "falda"
+   },
+   "recortada": {
+    "grados": 41.6,
+    "pieza": "soporte_base",
+    "region": "cuna"
+   }
+  },
+  "sensibilidad": {
+   "D": {
+    "filas": [
+     {
+      "e": 0.1,
+      "max": 1.6689,
+      "no_calibrable": 1.3073,
+      "residuo_correccion": 0.0936,
+      "sen1": 0.8463,
+      "sen2": 0.6993,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.1,
+       "l_l": -0.1,
+       "r_m": 0.1,
+       "r_b1": -0.1,
+       "r_b2": 0.1,
+       "r_t": -0.1
+      }
+     },
+     {
+      "e": 0.2,
+      "max": 3.4318,
+      "no_calibrable": 2.6959,
+      "residuo_correccion": 0.2053,
+      "sen1": 0.8366,
+      "sen2": 0.6736,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.2,
+       "l_l": -0.2,
+       "r_m": 0.2,
+       "r_b1": -0.2,
+       "r_b2": 0.2,
+       "r_t": -0.2
+      }
+     },
+     {
+      "e": 0.3,
+      "max": 5.303,
+      "no_calibrable": 4.1795,
+      "residuo_correccion": 0.3401,
+      "sen1": 0.8263,
+      "sen2": 0.6454,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.3,
+       "l_l": -0.3,
+       "r_m": 0.3,
+       "r_b1": -0.3,
+       "r_b2": 0.3,
+       "r_t": -0.3
+      }
+     }
+    ],
+    "extra": {
+     "0.1": {
+      "excentricidad": 0.4552,
+      "eje_servo": 0.3356,
+      "muslo": 0.3979
+     },
+     "0.2": {
+      "excentricidad": 0.9151,
+      "eje_servo": 0.6726,
+      "muslo": 0.7989
+     },
+     "0.3": {
+      "excentricidad": 1.3797,
+      "eje_servo": 1.011,
+      "muslo": 1.2032
+     }
+    },
+    "una_cota_0_1mm": {
+     "biela corta": {
+      "max": 0.3341,
+      "no_calibrable": 0.0476
+     },
+     "biela larga": {
+      "max": 0.3949,
+      "no_calibrable": 0.081
+     },
+     "manivela": {
+      "max": 0.1739,
+      "no_calibrable": 0.1686
+     },
+     "brazo 1": {
+      "max": 0.1719,
+      "no_calibrable": 0.1671
+     },
+     "brazo 2": {
+      "max": 0.275,
+      "no_calibrable": 0.4023
+     },
+     "balancín tibia": {
+      "max": 0.2715,
+      "no_calibrable": 0.3985
+     },
+     "Z_K del soporte": {
+      "max": 0.3356,
+      "no_calibrable": 0.049
+     },
+     "muslo": {
+      "max": 0.3979,
+      "no_calibrable": 0.0847
+     }
+    }
+   },
+   "T": {
+    "filas": [
+     {
+      "e": 0.1,
+      "max": 1.6689,
+      "no_calibrable": 1.3073,
+      "residuo_correccion": 0.0958,
+      "sen1": 0.8463,
+      "sen2": 0.6993,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.1,
+       "l_l": -0.1,
+       "r_m": 0.1,
+       "r_b1": -0.1,
+       "r_b2": 0.1,
+       "r_t": -0.1
+      }
+     },
+     {
+      "e": 0.2,
+      "max": 3.4318,
+      "no_calibrable": 2.6959,
+      "residuo_correccion": 0.2099,
+      "sen1": 0.8366,
+      "sen2": 0.6736,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.2,
+       "l_l": -0.2,
+       "r_m": 0.2,
+       "r_b1": -0.2,
+       "r_b2": 0.2,
+       "r_t": -0.2
+      }
+     },
+     {
+      "e": 0.3,
+      "max": 5.303,
+      "no_calibrable": 4.1795,
+      "residuo_correccion": 0.3475,
+      "sen1": 0.8263,
+      "sen2": 0.6454,
+      "invalidas": 0,
+      "peor": {
+       "l_c": -0.3,
+       "l_l": -0.3,
+       "r_m": 0.3,
+       "r_b1": -0.3,
+       "r_b2": 0.3,
+       "r_t": -0.3
+      }
+     }
+    ],
+    "extra": {
+     "0.1": {
+      "excentricidad": 0.4552,
+      "eje_servo": 0.3356,
+      "muslo": 0.3979
+     },
+     "0.2": {
+      "excentricidad": 0.9151,
+      "eje_servo": 0.6726,
+      "muslo": 0.7989
+     },
+     "0.3": {
+      "excentricidad": 1.3797,
+      "eje_servo": 1.011,
+      "muslo": 1.2032
+     }
+    },
+    "una_cota_0_1mm": {
+     "biela corta": {
+      "max": 0.3341,
+      "no_calibrable": 0.0476
+     },
+     "biela larga": {
+      "max": 0.3949,
+      "no_calibrable": 0.081
+     },
+     "manivela": {
+      "max": 0.1739,
+      "no_calibrable": 0.1686
+     },
+     "brazo 1": {
+      "max": 0.1719,
+      "no_calibrable": 0.1671
+     },
+     "brazo 2": {
+      "max": 0.275,
+      "no_calibrable": 0.4023
+     },
+     "balancín tibia": {
+      "max": 0.2715,
+      "no_calibrable": 0.3985
+     },
+     "Z_K del soporte": {
+      "max": 0.3356,
+      "no_calibrable": 0.049
+     },
+     "muslo": {
+      "max": 0.3979,
+      "no_calibrable": 0.0847
+     }
+    }
+   },
+   "nota_correccion": "residuo_correccion: ajuste por mínimos cuadrados de Δq2 = c0 + c1·θ + c2·θ² + c3·q2 + c4·q2² sobre las 640 poses, con el error del modelo conocido exactamente (sin error de medida ni holguras). En la práctica lo limitan la precisión con que se mida q2 (0,1–0,3° con galgas o inclinómetro) y la holgura de las uniones; con 5 coeficientes conviene medir 8–10 poses repartidas en θ y en q2."
+  },
+  "cargas": {
+   "nota": "Fuerzas en N en el plano sagital, máximas en todas las poses con el pie apoyado (trote de lazo propio, paso estático, echado ↔ de pie con 1/4 del peso). Robot de 2,5 kg, reparto de pesos de marchas/ajuste_marchas.py. impacto = 3 × estática (no medido); bloqueo = servo de rodilla a 2.94 N·m en la peor pose. Tensiones en MPa. Resistencias del PETG impreso y C0 de los rodamientos genéricos: POR VERIFICAR.",
+   "repartos": {
+    "aT": 1.156,
+    "aP": 0.478,
+    "sL": 0.9,
+    "sC": 1.8,
+    "p1": 0.281,
+    "p2": 0.632,
+    "rep5": 0.888
+   },
+   "posiciones_y": {
+    "y_L": 119.8,
+    "y_C": 124.3,
+    "y_Ke": 111.8,
+    "y_Ki": 60.5,
+    "y_pie": 85.0,
+    "c1": 115.3,
+    "c2": 120.3,
+    "yc": 111.3,
+    "yp": 125.55,
+    "yd": 116.4,
+    "ya": 125.3
+   },
+   "por_tipo": {
+    "delantera": {
+     "par_rodilla_max_Nm": 0.726,
+     "uniones": {
+      "biela_larga": {
+       "nombre": "Pasadores B2 y T (biela larga)",
+       "estatica": 40.1,
+       "impacto": 120.4,
+       "pose": "trote LF t=146",
+       "bloqueo": 203.4
+      },
+      "biela_corta": {
+       "nombre": "Pasadores B1 y M (biela corta)",
+       "estatica": 36.6,
+       "impacto": 109.9,
+       "pose": "trote LF t=150",
+       "bloqueo": 171.8
+      },
+      "rodilla_ext": {
+       "nombre": "Rodilla, rodamiento exterior",
+       "estatica": 42.6,
+       "impacto": 127.7,
+       "pose": "echado-de pie 0",
+       "bloqueo": 235.1
+      },
+      "rodilla_int": {
+       "nombre": "Rodilla, rodamiento interior",
+       "estatica": 11.7,
+       "impacto": 35.1,
+       "pose": "trote RF t=62",
+       "bloqueo": null
+      },
+      "buje_1": {
+       "nombre": "Balancín doble, rodamiento n.º 1",
+       "estatica": 32.8,
+       "impacto": 98.4,
+       "pose": "trote RF t=27",
+       "bloqueo": 146.3
+      },
+      "buje_2": {
+       "nombre": "Balancín doble, rodamiento n.º 2",
+       "estatica": 59.3,
+       "impacto": 177.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 323.6
+      },
+      "placa5_S": {
+       "nombre": "Apoyo de la manivela (684 en la placa 5)",
+       "estatica": 32.5,
+       "impacto": 97.5,
+       "pose": "trote LF t=150",
+       "bloqueo": 152.5
+      },
+      "disco_S": {
+       "nombre": "Disco del servo de rodilla (radial)",
+       "estatica": 4.1,
+       "impacto": 12.3,
+       "pose": "trote LF t=150",
+       "bloqueo": null
+      },
+      "eje_H": {
+       "nombre": "Eje del balancín doble (total)",
+       "estatica": 43.3,
+       "impacto": 129.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 236.2
+      },
+      "colgador": {
+       "nombre": "Colgador (inserto del eje)",
+       "estatica": 14.7,
+       "impacto": 44.1,
+       "pose": "echado-de pie 0",
+       "bloqueo": 80.2
+      },
+      "placa5_H": {
+       "nombre": "Placa 5 (taladro del eje)",
+       "estatica": 32.3,
+       "impacto": 96.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 176.3
+      },
+      "tornillo_disco": {
+       "nombre": "Cada M3 de la manivela al disco (cortante)",
+       "estatica": 27.0,
+       "impacto": 80.9,
+       "pose": "trote LF t=156",
+       "bloqueo": null
+      }
+     },
+     "brazos": [
+      {
+       "id": "brazo2",
+       "nombre": "Brazo 2 del balancín doble (B2)",
+       "F_estatica": 40.12,
+       "F_impacto": 120.37,
+       "con_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 3.45,
+        "sigma_impacto": 10.36,
+        "pose": "trote RF t=34"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 6.78,
+        "sigma_impacto": 20.33,
+        "pose": "trote LF t=149"
+       },
+       "sigma_raiz_impacto": 14.0,
+       "sigma_raiz_alma_impacto": 1.65,
+       "raiz_alma_corte": 13.95,
+       "raiz_alma_cuerda": 25.73,
+       "sigma_raiz_criterio": 1.65,
+       "raiz_cumple": true,
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 16.72,
+       "presion_inserto_impacto_4mm": 34.03,
+       "sigma_rosca_impacto": 225.37
+      },
+      {
+       "id": "balancin_tibia",
+       "nombre": "Balancín de la tibia (T)",
+       "F_estatica": 40.12,
+       "F_impacto": 120.37,
+       "con_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 3.45,
+        "sigma_impacto": 10.36,
+        "pose": "trote RF t=34"
+       },
+       "sin_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 3.45,
+        "sigma_impacto": 10.36,
+        "pose": "trote RF t=34"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 16.72,
+       "presion_inserto_impacto_4mm": 34.03,
+       "sigma_rosca_impacto": 225.37
+      },
+      {
+       "id": "brazo1",
+       "nombre": "Brazo 1 del balancín doble (B1)",
+       "F_estatica": 36.62,
+       "F_impacto": 109.87,
+       "con_realce": {
+        "espesor": 8.5,
+        "e_y": 6.75,
+        "sigma_estatica": 3.05,
+        "sigma_impacto": 9.14,
+        "pose": "trote LF t=154"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 6.3,
+        "sigma_impacto": 18.89,
+        "pose": "trote RF t=33"
+       },
+       "sigma_raiz_impacto": 12.77,
+       "sigma_raiz_alma_impacto": 1.5,
+       "raiz_alma_corte": 13.95,
+       "raiz_alma_cuerda": 25.75,
+       "sigma_raiz_criterio": 1.5,
+       "raiz_cumple": true,
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 15.26,
+       "presion_inserto_impacto_4mm": 31.06,
+       "sigma_rosca_impacto": 205.7
+      },
+      {
+       "id": "manivela",
+       "nombre": "Manivela del servo (M)",
+       "F_estatica": 36.62,
+       "F_impacto": 109.87,
+       "con_realce": {
+        "espesor": 6.3,
+        "e_y": 5.65,
+        "sigma_estatica": 3.82,
+        "sigma_impacto": 11.45,
+        "pose": "trote LF t=153"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 6.3,
+        "sigma_impacto": 18.89,
+        "pose": "trote RF t=33"
+       },
+       "sigma_raiz_impacto": 5.83,
+       "sigma_raiz_criterio": 5.83,
+       "raiz_cumple": true,
+       "inserto_largo": 5.0,
+       "presion_inserto_impacto": 20.93,
+       "presion_inserto_impacto_4mm": 31.06,
+       "sigma_rosca_impacto": 205.7
+      },
+      {
+       "id": "muslo_ext",
+       "nombre": "Placa exterior del muslo en la rodilla",
+       "F_estatica": 42.55,
+       "F_impacto": 127.66,
+       "con_realce": {
+        "espesor": 8.0,
+        "e_y": 6.5,
+        "sigma_estatica": 1.62,
+        "sigma_impacto": 4.87,
+        "pose": "echado-de pie 0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 4.49,
+        "sigma_impacto": 13.47,
+        "pose": "echado-de pie 0"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 17.73,
+       "presion_inserto_impacto_4mm": 36.09,
+       "sigma_rosca_impacto": 239.02
+      },
+      {
+       "id": "muslo_int",
+       "nombre": "Placa interior del muslo en la rodilla",
+       "F_estatica": 11.71,
+       "F_impacto": 35.13,
+       "con_realce": {
+        "espesor": 8.0,
+        "e_y": 6.5,
+        "sigma_estatica": 0.47,
+        "sigma_impacto": 1.4,
+        "pose": "trote RF t=82"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 1.24,
+        "sigma_impacto": 3.72,
+        "pose": "trote LF t=182"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 4.88,
+       "presion_inserto_impacto_4mm": 9.93,
+       "sigma_rosca_impacto": 65.78
+      }
+     ],
+     "colgador": {
+      "Fx_estatica": 14.69,
+      "Fz_estatica": 11.83,
+      "sigma_impacto_trapecio": 2.62,
+      "sigma_impacto_recto_14": 16.63
+     },
+     "puente": {
+      "Fz_estatica": 21.18,
+      "Fx_estatica": 21.71,
+      "brazo": 10.43,
+      "alto_sin": 6.0,
+      "alto_con": 53.83,
+      "sigma_impacto_sin": 6.75,
+      "sigma_impacto_con": 0.23
+     },
+     "momento_eje_H_estatico_Nmm": 169.6
+    },
+    "trasera": {
+     "par_rodilla_max_Nm": 1.125,
+     "uniones": {
+      "biela_larga": {
+       "nombre": "Pasadores B2 y T (biela larga)",
+       "estatica": 65.1,
+       "impacto": 195.3,
+       "pose": "trote LH t=0",
+       "bloqueo": 203.4
+      },
+      "biela_corta": {
+       "nombre": "Pasadores B1 y M (biela corta)",
+       "estatica": 58.1,
+       "impacto": 174.2,
+       "pose": "trote LH t=0",
+       "bloqueo": 171.8
+      },
+      "rodilla_ext": {
+       "nombre": "Rodilla, rodamiento exterior",
+       "estatica": 68.5,
+       "impacto": 205.4,
+       "pose": "trote LH t=0",
+       "bloqueo": 235.1
+      },
+      "rodilla_int": {
+       "nombre": "Rodilla, rodamiento interior",
+       "estatica": 17.8,
+       "impacto": 53.5,
+       "pose": "trote LH t=0",
+       "bloqueo": null
+      },
+      "buje_1": {
+       "nombre": "Balancín doble, rodamiento n.º 1",
+       "estatica": 52.6,
+       "impacto": 157.8,
+       "pose": "trote LH t=0",
+       "bloqueo": 146.3
+      },
+      "buje_2": {
+       "nombre": "Balancín doble, rodamiento n.º 2",
+       "estatica": 59.3,
+       "impacto": 177.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 323.6
+      },
+      "placa5_S": {
+       "nombre": "Apoyo de la manivela (684 en la placa 5)",
+       "estatica": 51.5,
+       "impacto": 154.6,
+       "pose": "trote LH t=0",
+       "bloqueo": 152.5
+      },
+      "disco_S": {
+       "nombre": "Disco del servo de rodilla (radial)",
+       "estatica": 6.5,
+       "impacto": 19.6,
+       "pose": "trote LH t=0",
+       "bloqueo": null
+      },
+      "eje_H": {
+       "nombre": "Eje del balancín doble (total)",
+       "estatica": 43.3,
+       "impacto": 129.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 236.2
+      },
+      "colgador": {
+       "nombre": "Colgador (inserto del eje)",
+       "estatica": 21.6,
+       "impacto": 64.7,
+       "pose": "trote LH t=0",
+       "bloqueo": 80.2
+      },
+      "placa5_H": {
+       "nombre": "Placa 5 (taladro del eje)",
+       "estatica": 32.3,
+       "impacto": 96.9,
+       "pose": "echado-de pie 0",
+       "bloqueo": 176.3
+      },
+      "tornillo_disco": {
+       "nombre": "Cada M3 de la manivela al disco (cortante)",
+       "estatica": 41.8,
+       "impacto": 125.4,
+       "pose": "trote LH t=0",
+       "bloqueo": null
+      }
+     },
+     "brazos": [
+      {
+       "id": "brazo2",
+       "nombre": "Brazo 2 del balancín doble (B2)",
+       "F_estatica": 65.09,
+       "F_impacto": 195.27,
+       "con_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 5.48,
+        "sigma_impacto": 16.44,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 10.92,
+        "sigma_impacto": 32.75,
+        "pose": "trote LH t=0"
+       },
+       "sigma_raiz_impacto": 22.71,
+       "sigma_raiz_alma_impacto": 2.67,
+       "raiz_alma_corte": 13.95,
+       "raiz_alma_cuerda": 25.73,
+       "sigma_raiz_criterio": 2.67,
+       "raiz_cumple": true,
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 27.12,
+       "presion_inserto_impacto_4mm": 55.21,
+       "sigma_rosca_impacto": 365.61
+      },
+      {
+       "id": "balancin_tibia",
+       "nombre": "Balancín de la tibia (T)",
+       "F_estatica": 65.09,
+       "F_impacto": 195.27,
+       "con_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 5.48,
+        "sigma_impacto": 16.44,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 7.5,
+        "e_y": 6.25,
+        "sigma_estatica": 5.48,
+        "sigma_impacto": 16.44,
+        "pose": "trote LH t=0"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 27.12,
+       "presion_inserto_impacto_4mm": 55.21,
+       "sigma_rosca_impacto": 365.61
+      },
+      {
+       "id": "brazo1",
+       "nombre": "Brazo 1 del balancín doble (B1)",
+       "F_estatica": 58.07,
+       "F_impacto": 174.21,
+       "con_realce": {
+        "espesor": 8.5,
+        "e_y": 6.75,
+        "sigma_estatica": 4.76,
+        "sigma_impacto": 14.29,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 9.94,
+        "sigma_impacto": 29.82,
+        "pose": "trote LH t=0"
+       },
+       "sigma_raiz_impacto": 20.26,
+       "sigma_raiz_alma_impacto": 2.38,
+       "raiz_alma_corte": 13.95,
+       "raiz_alma_cuerda": 25.75,
+       "sigma_raiz_criterio": 2.38,
+       "raiz_cumple": true,
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 24.2,
+       "presion_inserto_impacto_4mm": 49.26,
+       "sigma_rosca_impacto": 326.18
+      },
+      {
+       "id": "manivela",
+       "nombre": "Manivela del servo (M)",
+       "F_estatica": 58.07,
+       "F_impacto": 174.21,
+       "con_realce": {
+        "espesor": 6.3,
+        "e_y": 5.65,
+        "sigma_estatica": 5.99,
+        "sigma_impacto": 17.98,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 9.94,
+        "sigma_impacto": 29.82,
+        "pose": "trote LH t=0"
+       },
+       "sigma_raiz_impacto": 9.24,
+       "sigma_raiz_criterio": 9.24,
+       "raiz_cumple": true,
+       "inserto_largo": 5.0,
+       "presion_inserto_impacto": 33.18,
+       "presion_inserto_impacto_4mm": 49.26,
+       "sigma_rosca_impacto": 326.18
+      },
+      {
+       "id": "muslo_ext",
+       "nombre": "Placa exterior del muslo en la rodilla",
+       "F_estatica": 68.45,
+       "F_impacto": 205.36,
+       "con_realce": {
+        "espesor": 8.0,
+        "e_y": 6.5,
+        "sigma_estatica": 2.61,
+        "sigma_impacto": 7.82,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 7.22,
+        "sigma_impacto": 21.66,
+        "pose": "trote LH t=0"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 28.52,
+       "presion_inserto_impacto_4mm": 58.06,
+       "sigma_rosca_impacto": 384.51
+      },
+      {
+       "id": "muslo_int",
+       "nombre": "Placa interior del muslo en la rodilla",
+       "F_estatica": 17.84,
+       "F_impacto": 53.53,
+       "con_realce": {
+        "espesor": 8.0,
+        "e_y": 6.5,
+        "sigma_estatica": 0.68,
+        "sigma_impacto": 2.05,
+        "pose": "trote LH t=0"
+       },
+       "sin_realce": {
+        "espesor": 4.0,
+        "e_y": 4.5,
+        "sigma_estatica": 1.88,
+        "sigma_impacto": 5.65,
+        "pose": "trote LH t=0"
+       },
+       "inserto_largo": 6.0,
+       "presion_inserto_impacto": 7.44,
+       "presion_inserto_impacto_4mm": 15.14,
+       "sigma_rosca_impacto": 100.23
+      }
+     ],
+     "colgador": {
+      "Fx_estatica": 14.69,
+      "Fz_estatica": 19.52,
+      "sigma_impacto_trapecio": 2.96,
+      "sigma_impacto_recto_14": 17.18
+     },
+     "puente": {
+      "Fz_estatica": 34.95,
+      "Fx_estatica": 21.71,
+      "brazo": 10.43,
+      "alto_sin": 6.0,
+      "alto_con": 53.83,
+      "sigma_impacto_sin": 10.15,
+      "sigma_impacto_con": 0.28
+     },
+     "momento_eje_H_estatico_Nmm": 169.6
+    }
+   },
+   "envolvente": {
+    "biela_larga": {
+     "nombre": "Pasadores B2 y T (biela larga)",
+     "estatica": 65.1,
+     "impacto": 195.3,
+     "pose": "trote LH t=0",
+     "bloqueo": 203.4
+    },
+    "biela_corta": {
+     "nombre": "Pasadores B1 y M (biela corta)",
+     "estatica": 58.1,
+     "impacto": 174.2,
+     "pose": "trote LH t=0",
+     "bloqueo": 171.8
+    },
+    "rodilla_ext": {
+     "nombre": "Rodilla, rodamiento exterior",
+     "estatica": 68.5,
+     "impacto": 205.4,
+     "pose": "trote LH t=0",
+     "bloqueo": 235.1
+    },
+    "rodilla_int": {
+     "nombre": "Rodilla, rodamiento interior",
+     "estatica": 17.8,
+     "impacto": 53.5,
+     "pose": "trote LH t=0",
+     "bloqueo": null
+    },
+    "buje_1": {
+     "nombre": "Balancín doble, rodamiento n.º 1",
+     "estatica": 52.6,
+     "impacto": 157.8,
+     "pose": "trote LH t=0",
+     "bloqueo": 146.3
+    },
+    "buje_2": {
+     "nombre": "Balancín doble, rodamiento n.º 2",
+     "estatica": 59.3,
+     "impacto": 177.9,
+     "pose": "echado-de pie 0",
+     "bloqueo": 323.6
+    },
+    "placa5_S": {
+     "nombre": "Apoyo de la manivela (684 en la placa 5)",
+     "estatica": 51.5,
+     "impacto": 154.6,
+     "pose": "trote LH t=0",
+     "bloqueo": 152.5
+    },
+    "disco_S": {
+     "nombre": "Disco del servo de rodilla (radial)",
+     "estatica": 6.5,
+     "impacto": 19.6,
+     "pose": "trote LH t=0",
+     "bloqueo": null
+    },
+    "eje_H": {
+     "nombre": "Eje del balancín doble (total)",
+     "estatica": 43.3,
+     "impacto": 129.9,
+     "pose": "echado-de pie 0",
+     "bloqueo": 236.2
+    },
+    "colgador": {
+     "nombre": "Colgador (inserto del eje)",
+     "estatica": 21.6,
+     "impacto": 64.7,
+     "pose": "trote LH t=0",
+     "bloqueo": 80.2
+    },
+    "placa5_H": {
+     "nombre": "Placa 5 (taladro del eje)",
+     "estatica": 32.3,
+     "impacto": 96.9,
+     "pose": "echado-de pie 0",
+     "bloqueo": 176.3
+    },
+    "tornillo_disco": {
+     "nombre": "Cada M3 de la manivela al disco (cortante)",
+     "estatica": 41.8,
+     "impacto": 125.4,
+     "pose": "trote LH t=0",
+     "bloqueo": null
+    }
+   },
+   "rodamientos": [
+    {
+     "clave": "biela_larga",
+     "union": "Pasadores B2 y T (biela larga)",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 65.09,
+     "P_impacto": 195.27,
+     "s0": 1.15,
+     "cumple": true,
+     "P_bloqueo": 203.39,
+     "C0_requerido": 195.27,
+     "s0_bloqueo": 1.11,
+     "masa_limite": 2.88,
+     "s0_con_MR84ZZ": 0.71,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 0.93,
+     "cumple_C0_generico": false,
+     "masa_limite_C0_generico": 2.32
+    },
+    {
+     "clave": "biela_corta",
+     "union": "Pasadores B1 y M (biela corta)",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 58.07,
+     "P_impacto": 174.21,
+     "s0": 1.29,
+     "cumple": true,
+     "P_bloqueo": 171.82,
+     "C0_requerido": 174.21,
+     "s0_bloqueo": 1.31,
+     "masa_limite": 3.23,
+     "s0_con_MR84ZZ": 0.8,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 1.04,
+     "cumple_C0_generico": true,
+     "masa_limite_C0_generico": 2.6
+    },
+    {
+     "clave": "rodilla_ext",
+     "union": "Rodilla, rodamiento exterior",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 68.45,
+     "P_impacto": 205.36,
+     "s0": 1.1,
+     "cumple": true,
+     "P_bloqueo": 235.11,
+     "C0_requerido": 205.36,
+     "s0_bloqueo": 0.96,
+     "masa_limite": 2.74,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 0.88,
+     "cumple_C0_generico": false,
+     "masa_limite_C0_generico": 2.2
+    },
+    {
+     "clave": "rodilla_int",
+     "union": "Rodilla, rodamiento interior",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 17.84,
+     "P_impacto": 53.53,
+     "s0": 4.2,
+     "cumple": true,
+     "P_bloqueo": null,
+     "C0_requerido": 53.53,
+     "s0_bloqueo": null,
+     "masa_limite": 10.51,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 3.38,
+     "cumple_C0_generico": true,
+     "masa_limite_C0_generico": 8.45
+    },
+    {
+     "clave": "buje_1",
+     "union": "Balancín doble, rodamiento n.º 1",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 52.6,
+     "P_impacto": 157.81,
+     "s0": 1.43,
+     "cumple": true,
+     "P_bloqueo": 146.3,
+     "C0_requerido": 157.81,
+     "s0_bloqueo": 1.54,
+     "masa_limite": 3.56,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 1.15,
+     "cumple_C0_generico": true,
+     "masa_limite_C0_generico": 2.87
+    },
+    {
+     "clave": "buje_2",
+     "union": "Balancín doble, rodamiento n.º 2",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 59.31,
+     "P_impacto": 177.93,
+     "s0": 1.26,
+     "cumple": true,
+     "P_bloqueo": 323.62,
+     "C0_requerido": 177.93,
+     "s0_bloqueo": 0.7,
+     "masa_limite": 3.16,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 1.02,
+     "cumple_C0_generico": true,
+     "masa_limite_C0_generico": 2.54
+    },
+    {
+     "clave": "placa5_S",
+     "union": "Apoyo de la manivela (684 en la placa 5)",
+     "rodamiento": "684ZZ",
+     "C0": 225.0,
+     "Cr": 705.0,
+     "P_estatica": 51.54,
+     "P_impacto": 154.63,
+     "s0": 1.46,
+     "cumple": true,
+     "P_bloqueo": 152.51,
+     "C0_requerido": 154.63,
+     "s0_bloqueo": 1.48,
+     "masa_limite": 3.64,
+     "C0_generico": 181.0,
+     "s0_C0_generico": 1.17,
+     "cumple_C0_generico": true,
+     "masa_limite_C0_generico": 2.93
+    }
+   ],
+   "pandeo": {
+    "larga": {
+     "L": 90.0,
+     "P_fuera": 712.6,
+     "P_plano": 789.3,
+     "P_fuera_placa": 104.0,
+     "P_plano_placa": 415.9,
+     "P_impacto": 195.3,
+     "factor": 3.6,
+     "area_centro": 58.0,
+     "excentricidad": 1.6,
+     "sigma_impacto": 9.8,
+     "ancho_centro": 10.0,
+     "nervio_centro": [
+      3.0,
+      6.0
+     ],
+     "nervio_s": [
+      14.0,
+      80.0
+     ],
+     "metodo": "autovalor de la barra articulada de sección variable (diferencias finitas, n = 800)"
+    },
+    "corta": {
+     "L": 53.5,
+     "P_fuera": 897.3,
+     "P_plano": 1228.1,
+     "P_fuera_placa": 294.6,
+     "P_plano_placa": 1178.3,
+     "P_impacto": 174.2,
+     "factor": 5.2,
+     "area_centro": 42.5,
+     "excentricidad": 0.9,
+     "sigma_impacto": 9.7,
+     "ancho_centro": 8.0,
+     "nervio_centro": [
+      3.0,
+      3.5
+     ],
+     "nervio_s": [
+      10.0,
+      43.5
+     ],
+     "metodo": "autovalor de la barra articulada de sección variable (diferencias finitas, n = 800)"
+    },
+    "bloqueo_larga": 203.4,
+    "bloqueo_corta": 171.8,
+    "E_min_larga": {
+     "impacto": 1644.2,
+     "bloqueo": 1712.6
+    },
+    "E_min_corta": {
+     "impacto": 1164.9,
+     "bloqueo": 1148.8
+    }
+   },
+   "buje": {
+    "par_impacto": 3.38,
+    "tau_tubo": 7.59,
+    "presion_asiento": 4.94
+   },
+   "eje_H": {
+    "M_impacto": 508.9,
+    "sigma_impacto": 81.0
+   },
+   "tornillos_manivela": {
+    "cortante_estatica": 41.8,
+    "cortante_impacto": 125.4,
+    "tension_cortante_impacto": 24.9,
+    "aplastamiento_impreso_impacto": 10.5,
+    "par_impacto": 3.4
+   },
+   "friccion": {
+    "rodamientos": [
+     {
+      "union": "B2",
+      "carga_estatica": 65.0896
+     },
+     {
+      "union": "T",
+      "carga_estatica": 65.0896
+     },
+     {
+      "union": "B1",
+      "carga_estatica": 58.0696
+     },
+     {
+      "union": "M",
+      "carga_estatica": 58.0696
+     },
+     {
+      "union": "rodilla, exterior",
+      "carga_estatica": 68.454
+     },
+     {
+      "union": "rodilla, interior",
+      "carga_estatica": 17.8443
+     },
+     {
+      "union": "eje del balancín, 684 n.º 1",
+      "carga_estatica": 52.6039
+     },
+     {
+      "union": "eje del balancín, 684 n.º 2",
+      "carga_estatica": 59.3095
+     },
+     {
+      "union": "apoyo de la manivela",
+      "carga_estatica": 51.5449
+     }
+    ],
+    "suma_cargas": 496.0749,
+    "par_rodilla_max": 1.1251,
+    "por_tipo": {
+     "rodamientos de bolas": {
+      "mu": 0.0015,
+      "radio_mm": 1.5,
+      "par_Nm": 0.0011,
+      "fraccion": 0.001
+     },
+     "rótulas de plástico": {
+      "mu": 0.15,
+      "radio_mm": 2.4,
+      "par_Nm": 0.1786,
+      "fraccion": 0.1587
+     },
+     "tornillo en agujero impreso": {
+      "mu": 0.3,
+      "radio_mm": 1.5,
+      "par_Nm": 0.2232,
+      "fraccion": 0.1984
+     }
+    },
+    "nota": "Par de fricción = Σ μ·F·r con las cargas estáticas máximas de los 9 rodamientos a la vez (cota superior), dividido por el par de rodilla máximo. Coeficientes de rodilla_biela.py (TIPOS): orden de magnitud, no medidos."
+   },
+   "masa_limite": {
+    "criterios": [
+     {
+      "criterio": "Rosca M3 del tornillo de hombro (Placa exterior del muslo en la rodilla), A2-50",
+      "valor": 384.51,
+      "limite": 210.0,
+      "unidad": "MPa",
+      "masa_kg": 1.37
+     },
+     {
+      "criterio": "Rodilla, rodamiento exterior: impacto frente a C0 = 225 N (NSK)",
+      "valor": 205.36,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 2.74
+     },
+     {
+      "criterio": "Manivela del servo (M): flexión fuera del plano",
+      "valor": 17.98,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 2.78
+     },
+     {
+      "criterio": "Pasadores B2 y T (biela larga): impacto frente a C0 = 225 N (NSK)",
+      "valor": 195.27,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 2.88
+     },
+     {
+      "criterio": "Rosca M3 del tornillo de hombro (Placa exterior del muslo en la rodilla), A2-70",
+      "valor": 384.51,
+      "limite": 450.0,
+      "unidad": "MPa",
+      "masa_kg": 2.93
+     },
+     {
+      "criterio": "Manivela del servo (M): presión del inserto",
+      "valor": 33.18,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 3.01
+     },
+     {
+      "criterio": "Pandeo de la biela larga: 3 × impacto frente a P_cr (E = 2,0 GPa)",
+      "valor": 585.81,
+      "limite": 712.58,
+      "unidad": "N",
+      "masa_kg": 3.04
+     },
+     {
+      "criterio": "Brazo 2 del balancín doble (B2): flexión fuera del plano",
+      "valor": 16.44,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 3.04
+     },
+     {
+      "criterio": "Balancín de la tibia (T): flexión fuera del plano",
+      "valor": 16.44,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 3.04
+     },
+     {
+      "criterio": "Balancín doble, rodamiento n.º 2: impacto frente a C0 = 225 N (NSK)",
+      "valor": 177.93,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 3.16
+     },
+     {
+      "criterio": "Pasadores B1 y M (biela corta): impacto frente a C0 = 225 N (NSK)",
+      "valor": 174.21,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 3.23
+     },
+     {
+      "criterio": "Brazo 1 del balancín doble (B1): flexión fuera del plano",
+      "valor": 14.29,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 3.5
+     },
+     {
+      "criterio": "Placa exterior del muslo en la rodilla: presión del inserto",
+      "valor": 28.52,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 3.51
+     },
+     {
+      "criterio": "Balancín doble, rodamiento n.º 1: impacto frente a C0 = 225 N (NSK)",
+      "valor": 157.81,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 3.56
+     },
+     {
+      "criterio": "Apoyo de la manivela (684 en la placa 5): impacto frente a C0 = 225 N (NSK)",
+      "valor": 154.63,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 3.64
+     },
+     {
+      "criterio": "Brazo 2 del balancín doble (B2): presión del inserto",
+      "valor": 27.12,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 3.69
+     },
+     {
+      "criterio": "Balancín de la tibia (T): presión del inserto",
+      "valor": 27.12,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 3.69
+     },
+     {
+      "criterio": "Brazo 1 del balancín doble (B1): presión del inserto",
+      "valor": 24.2,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 4.13
+     },
+     {
+      "criterio": "Pandeo de la biela corta: 3 × impacto frente a P_cr (E = 2,0 GPa)",
+      "valor": 522.63,
+      "limite": 897.33,
+      "unidad": "N",
+      "masa_kg": 4.29
+     },
+     {
+      "criterio": "Manivela del servo (M): raíz en el plano",
+      "valor": 9.24,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 5.41
+     },
+     {
+      "criterio": "Placa exterior del muslo en la rodilla: flexión fuera del plano",
+      "valor": 7.82,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 6.39
+     },
+     {
+      "criterio": "Rosca M3 del tornillo de hombro (Placa exterior del muslo en la rodilla), 12.9",
+      "valor": 384.51,
+      "limite": 1080.0,
+      "unidad": "MPa",
+      "masa_kg": 7.02
+     },
+     {
+      "criterio": "Rodilla, rodamiento interior: impacto frente a C0 = 225 N (NSK)",
+      "valor": 53.53,
+      "limite": 225.0,
+      "unidad": "N",
+      "masa_kg": 10.51
+     },
+     {
+      "criterio": "Placa interior del muslo en la rodilla: presión del inserto",
+      "valor": 7.44,
+      "limite": 40.0,
+      "unidad": "MPa",
+      "masa_kg": 13.45
+     },
+     {
+      "criterio": "Brazo 2 del balancín doble (B2): raíz en el plano",
+      "valor": 2.67,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 18.69
+     },
+     {
+      "criterio": "Brazo 1 del balancín doble (B1): raíz en el plano",
+      "valor": 2.38,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 20.98
+     },
+     {
+      "criterio": "Placa interior del muslo en la rodilla: flexión fuera del plano",
+      "valor": 2.05,
+      "limite": 20.0,
+      "unidad": "MPa",
+      "masa_kg": 24.35
+     }
+    ],
+    "masa_max_kg": 2.74,
+    "manda": "Rodilla, rodamiento exterior: impacto frente a C0 = 225 N (NSK)",
+    "masa_max_A2_70_kg": 2.74,
+    "masa_max_C0_generico_kg": 2.2,
+    "nota": "Calculado con 2,5 kg y escalado: las cargas son proporcionales a la masa. masa_max_kg vale con 684 de C0 = 225 N y tornillos de hombro de acero 12.9; masa_max_A2_70_kg, con hombros de inox A2-70; masa_max_C0_generico_kg, con 684 de C0 = 181 N. Criterios: s0 ≥ 1,0, P_cr ≥ 3 × impacto, 20 MPa en lo impreso, 40 MPa en los insertos, límite elástico en la rosca. Por encima de masa_max_kg hay que subir el C0 de los rodamientos o el radio r y volver a calcular con la masa nueva."
+   }
+  }
+ }
+}

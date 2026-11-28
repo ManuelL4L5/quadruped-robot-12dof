@@ -1,0 +1,20 @@
+{
+  "DI": {
+    "subida": 800,
+    "bajada": 150
+  },
+  "DD": {
+    "subida": 800,
+    "bajada": 150
+  },
+  "TI": {
+    "subida": 800,
+    "bajada": 150
+  },
+  "TD": {
+    "subida": 820,
+    "bajada": 150
+  },
+  "_nota": "mV en la entrada del ADC; contacto = 1 al pasar 'subida' y vuelve a 0 bajo 'bajada'",
+  "_guardado": "2026-11-18 19:20:10"
+}

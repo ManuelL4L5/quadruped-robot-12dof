@@ -1,0 +1,8 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Manuel Salazar",
+    "description": "Cajas de reserva de la electrónica del cuerpo del cuadrúpedo, versión 5 (nodo en la cubierta, medidas reales)",
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

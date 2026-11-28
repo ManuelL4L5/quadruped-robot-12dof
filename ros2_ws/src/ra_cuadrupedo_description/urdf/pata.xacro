@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!--
+  Una pata del cuadrupedo = horquilla (abduccion) -> muslo (cadera) -> tibia (rodilla) -> pie (fijo).
+
+  Convencion de angulos, la misma del diseno (esqueleto.py, mecanismo_d.py, marchas)
+    abd      giro alrededor de x; positivo = pie hacia FUERA en las cuatro patas
+    cadera   giro alrededor de -y; positivo = pie hacia ADELANTE (q1, medido desde la vertical)
+    rodilla  giro alrededor de -y, relativo al muslo; positivo = rodilla hacia ATRAS (q2)
+    cero     pata recta hacia abajo (fuera del rango de la rodilla, el robot nunca pasa por ahi)
+
+  La rodilla real la mueve el mecanismo D desde la cadera (dos paralelogramos 1:1). El URDF no
+  admite cadenas cerradas, asi que aqui la rodilla es una articulacion directa muslo-tibia y la
+  relacion con el servo va en el control (scripts/rodilla_d.py). Las piezas del mecanismo estan
+  sumadas a la masa de la horquilla (manivela, biela corta, balancin) y del muslo (biela larga).
+
+  Parametros = p (di, dd, ti, td), sx (+1 delantera, -1 trasera), sy (+1 izquierda, -1 derecha),
+  horq (masas de la horquilla delantera o trasera, de config/robot.yaml).
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Inercia completa leida de robot.yaml; sy = -1 la refleja para las patas derechas -->
+  <xacro:macro name="inercia_completa" params="d sy">
+    <inertial>
+      <origin xyz="${d['cm'][0]} ${sy*d['cm'][1]} ${d['cm'][2]}" rpy="0 0 0"/>
+      <mass value="${d['m']}"/>
+      <inertia ixx="${d['I']['ixx']}" ixy="${sy*d['I']['ixy']}" ixz="${d['I']['ixz']}"
+               iyy="${d['I']['iyy']}" iyz="${sy*d['I']['iyz']}" izz="${d['I']['izz']}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="pata" params="p sx sy horq">
+
+    <!-- ===== Horquilla = todo lo que gira con la abduccion ===== -->
+    <link name="${p}_horquilla">
+      <xacro:inercia_completa d="${horq}" sy="${sy}"/>
+      <!-- servo de cadera, cuerpo hacia arriba desde el eje de cadera -->
+      <visual>
+        <origin xyz="0 ${sy*G['wl']} -0.0175" rpy="0 0 0"/>
+        <geometry><box size="${S['ancho']} ${S['alto']} ${S['largo']}"/></geometry>
+        <material name="servo"/>
+      </visual>
+      <collision>
+        <origin xyz="0 ${sy*G['wl']} -0.0175" rpy="0 0 0"/>
+        <geometry><box size="${S['ancho']} ${S['alto']} ${S['largo']}"/></geometry>
+      </collision>
+      <!-- servo de rodilla (mecanismo D), echado sobre el de cadera, eje 53,47 mm por encima -->
+      <visual>
+        <origin xyz="${-sx*0.0125} ${sy*0.0525} 0.02347" rpy="0 0 0"/>
+        <geometry><box size="${S['largo']} ${S['alto']} ${S['ancho']}"/></geometry>
+        <material name="servo"/>
+      </visual>
+      <collision>
+        <origin xyz="${-sx*0.0125} ${sy*0.0525} 0.02347" rpy="0 0 0"/>
+        <geometry><box size="${S['largo']} ${S['alto']} ${S['ancho']}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${p}_abd_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${p}_horquilla"/>
+      <origin xyz="${sx*G['dx']} ${sy*G['wr']} 0" rpy="0 0 0"/>
+      <axis xyz="${sy} 0 0"/>
+      <limit lower="${L['abd'][0]}" upper="${L['abd'][1]}" effort="${S['par']}" velocity="${S['velocidad']}"/>
+      <dynamics damping="${GZ['amortiguamiento']}" friction="0.0"/>
+    </joint>
+
+    <!-- ===== Muslo, gira con la cadera ===== -->
+    <link name="${p}_muslo">
+      <xacro:inercia_completa d="${M['muslo']}" sy="${sy}"/>
+      <visual>
+        <origin xyz="0 0 ${-G['L1']/2}" rpy="0 0 0"/>
+        <geometry><box size="0.014 0.022 ${G['L1'] + 0.012}"/></geometry>
+        <material name="pata"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${-G['L1']/2}" rpy="0 0 0"/>
+        <geometry><box size="0.014 0.022 ${G['L1']}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${p}_cadera_joint" type="revolute">
+      <parent link="${p}_horquilla"/>
+      <child link="${p}_muslo"/>
+      <origin xyz="0 ${sy*G['wl']} ${-G['dz']}" rpy="0 0 0"/>
+      <axis xyz="0 -1 0"/>
+      <limit lower="${L['cadera'][0]}" upper="${L['cadera'][1]}" effort="${S['par']}" velocity="${S['velocidad']}"/>
+      <dynamics damping="${GZ['amortiguamiento']}" friction="0.0"/>
+    </joint>
+
+    <!-- ===== Tibia, gira con la rodilla ===== -->
+    <link name="${p}_tibia">
+      <xacro:inercia_completa d="${M['tibia']}" sy="${sy}"/>
+      <visual>
+        <origin xyz="0 0 ${-G['L2']/2}" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.008" length="${G['L2']}"/></geometry>
+        <material name="pata"/>
+      </visual>
+      <!-- la colision termina antes del pie, el suelo solo debe tocar el pie (sensor de contacto) -->
+      <collision>
+        <origin xyz="0 0 ${-(G['L2'] - 0.022)/2}" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.008" length="${G['L2'] - 0.022}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${p}_rodilla_joint" type="revolute">
+      <parent link="${p}_muslo"/>
+      <child link="${p}_tibia"/>
+      <origin xyz="0 0 ${-G['L1']}" rpy="0 0 0"/>
+      <axis xyz="0 -1 0"/>
+      <limit lower="${L['rodilla'][0]}" upper="${L['rodilla'][1]}" effort="${S['par']}" velocity="${S['velocidad']}"/>
+      <dynamics damping="${GZ['amortiguamiento']}" friction="0.0"/>
+    </joint>
+
+    <!-- ===== Pie = cupula de TPU, eslabon fijo aparte para el sensor de contacto ===== -->
+    <link name="${p}_pie">
+      <xacro:inercia_esfera m="${M['pie']['m']}" r="${G['r_pie']}"
+                            xyz="${M['pie']['cm'][0]} ${M['pie']['cm'][1]} ${M['pie']['cm'][2]}"/>
+      <visual>
+        <geometry><sphere radius="${G['r_pie']}"/></geometry>
+        <material name="pie"/>
+      </visual>
+      <collision>
+        <geometry><sphere radius="${G['r_pie']}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${p}_pie_joint" type="fixed">
+      <parent link="${p}_tibia"/>
+      <child link="${p}_pie"/>
+      <origin xyz="0 0 ${-G['L2']}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- ===== Gazebo = colores, contacto del pie y sensor de contacto ===== -->
+    <xacro:if value="$(arg gazebo)">
+      <gazebo reference="${p}_horquilla"><material>Gazebo/DarkGrey</material></gazebo>
+      <gazebo reference="${p}_muslo"><material>Gazebo/Orange</material></gazebo>
+      <gazebo reference="${p}_tibia"><material>Gazebo/Orange</material></gazebo>
+      <gazebo reference="${p}_abd_joint"><implicitSpringDamper>true</implicitSpringDamper></gazebo>
+      <gazebo reference="${p}_cadera_joint"><implicitSpringDamper>true</implicitSpringDamper></gazebo>
+      <gazebo reference="${p}_rodilla_joint"><implicitSpringDamper>true</implicitSpringDamper></gazebo>
+      <!-- sin esto Gazebo fusiona el pie con la tibia y la colision cambia de nombre -->
+      <gazebo reference="${p}_pie_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+      <gazebo reference="${p}_pie">
+        <material>Gazebo/Black</material>
+        <mu1>${GZ['pie_mu']}</mu1>
+        <mu2>${GZ['pie_mu']}</mu2>
+        <kp>${GZ['pie_kp']}</kp>
+        <kd>${GZ['pie_kd']}</kd>
+        <minDepth>${GZ['pie_min_depth']}</minDepth>
+        <maxVel>0.01</maxVel>
+        <sensor name="${p}_contacto" type="contact">
+          <always_on>true</always_on>
+          <update_rate>100</update_rate>
+          <contact>
+            <collision>${p}_pie_collision</collision>
+          </contact>
+          <plugin name="${p}_bumper" filename="libgazebo_ros_bumper.so">
+            <ros>
+              <namespace>/pies</namespace>
+              <remapping>bumper_states:=${p}/contactos</remapping>
+            </ros>
+            <frame_name>${p}_pie</frame_name>
+          </plugin>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+
+  </xacro:macro>
+</robot>

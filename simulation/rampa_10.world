@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!-- Mundo con una rampa de 10° para probar la nivelación con la IMU (fase 3). Misma física que
+     plano.world. La rampa es una tabla fija inclinada 10° alrededor de y (baja hacia +x), con la
+     superficie a z = 0,351 m en x = 0. Para el robot:
+       con wsl/gazebo_inclinado.launch.py, ya apoyado y paralelo a la rampa:
+       de frente a la pendiente (cabeceo):  x:=0.033 z:=0.539 pitch:=0.1745
+       de costado (alabeo):                 x:=0.033 z:=0.539 roll:=0.1745 yaw:=1.5708
+       (soltado derecho desde z:=0.57, de costado se volcaba al caer, 18-11)            -->
+<sdf version="1.6">
+  <world name="rampa_10">
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>world</type>
+          <iters>150</iters>
+          <sor>1.3</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100.0</contact_max_correcting_vel>
+          <contact_surface_layer>0.0005</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.8 0.85 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light type="directional" name="sol">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+    </light>
+    <model name="suelo">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rampa">
+      <static>true</static>
+      <pose>0 0 0.30 0 0.174533 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 1.2 0.1</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 1.2 0.1</size></box></geometry>
+          <material><ambient>0.45 0.55 0.65 1</ambient><diffuse>0.5 0.6 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

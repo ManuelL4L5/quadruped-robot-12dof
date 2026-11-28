@@ -1,0 +1,23 @@
+﻿# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Arduino / ESP32 builds
+*.bin
+*.elf
+*.map
+
+# Logs, videos and archives
+*.csv
+*.mp4
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

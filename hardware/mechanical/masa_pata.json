@@ -1,0 +1,392 @@
+{
+ "meta": {
+  "titulo": "Masa de las piezas impresas de una pata (mecanismo D)",
+  "generado_por": "mecanica/masa_pata.py",
+  "lee": "mecanica/mecanismo_d.json",
+  "unidades": "g, cm³, mm²",
+  "alcance": "Desde el disco del servo de abducción hacia fuera, solo lo impreso que tiene geometría en el JSON, más el pie y el extremo de la tibia. NO incluye la horquilla de abducción (no está en el JSON), servos, rodamientos, insertos, tornillería ni los 2 pasadores de posición ⌀3."
+ },
+ "modelo_fdm": {
+  "densidad_g_cm3": {
+   "PETG": 1.27,
+   "PLA": 1.25,
+   "TPU": 1.21
+  },
+  "capa_mm": 0.2,
+  "linea_mm": [
+   0.42,
+   0.45
+  ],
+  "perimetros": [
+   5,
+   6
+  ],
+  "banda_perimetros_mm": {
+   "recomendada": 2.485,
+   "minima": 1.928,
+   "pie": 1.671
+  },
+  "capas_arriba_abajo": 5,
+  "grosor_arriba_abajo_mm": 1.0,
+  "voxel_mm": 0.1,
+  "voxel_soporte_mm": 0.2,
+  "plano_mm": 0.02,
+  "nota": "masa = densidad × volumen macizo × factor; masa_min con 5 perímetros de 0,42 y el relleno más bajo; masa_max = maciza. Con PLA (1,25) todo baja un 1,6 %."
+ },
+ "piezas": [
+  {
+   "id": "soporte",
+   "nombre": "Soporte (base, realce, pared, colgador, puente y puente bajo)",
+   "material": "PETG",
+   "partes": [
+    "soporte_base",
+    "soporte_realce",
+    "soporte_pared",
+    "colgador",
+    "puente",
+    "puente_bajo"
+   ],
+   "area_planta_mm2": 2409.9,
+   "volumen_envolvente_cm3": 32.025,
+   "volumen_macizo_cm3": 28.765,
+   "huecos_cm3": 3.26,
+   "factor_fdm": 0.798,
+   "factor_fdm_min": 0.759,
+   "fraccion_nucleo": 0.337,
+   "masa_g": 29.15,
+   "masa_min_g": 27.73,
+   "masa_max_g": 36.53,
+   "ajustes": "de canto, cara trasera (x_r = −35,11) en la cama; 6 perímetros, gyroid 40 % (html: Soporte)",
+   "fuente": "mecanismo_d.json (sub-cuerpos soporte_base, soporte_realce, soporte_pared, colgador, puente, puente_bajo); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "media",
+   "notas": "Sin la unión a la horquilla o al servo de cadera ni los agujeros del ST3215 (POR VERIFICAR en el JSON): lo que se añada para eso sube la masa."
+  },
+  {
+   "id": "placa5",
+   "nombre": "Placa exterior (placa 5) con sus bujes",
+   "material": "PETG",
+   "partes": [
+    "placa5",
+    "placa5_buje_S",
+    "placa5_buje_H"
+   ],
+   "area_planta_mm2": 2364.0,
+   "volumen_envolvente_cm3": 10.687,
+   "volumen_macizo_cm3": 9.716,
+   "huecos_cm3": 0.972,
+   "factor_fdm": 0.865,
+   "factor_fdm_min": 0.828,
+   "fraccion_nucleo": 0.3,
+   "masa_g": 10.67,
+   "masa_min_g": 10.21,
+   "masa_max_g": 12.34,
+   "ajustes": "cara exterior (130,8) en la cama; 6 perímetros, gyroid 50–60 % (html: Placa 5)",
+   "fuente": "mecanismo_d.json (sub-cuerpos placa5, placa5_buje_S, placa5_buje_H); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "manivela",
+   "nombre": "Manivela del servo de rodilla",
+   "material": "PETG",
+   "partes": [
+    "manivela",
+    "manivela_realce"
+   ],
+   "area_planta_mm2": 580.1,
+   "volumen_envolvente_cm3": 2.62,
+   "volumen_macizo_cm3": 2.284,
+   "huecos_cm3": 0.336,
+   "factor_fdm": 1.0,
+   "factor_fdm_min": 1.0,
+   "fraccion_nucleo": 0.123,
+   "masa_g": 2.9,
+   "masa_min_g": 2.9,
+   "masa_max_g": 2.9,
+   "ajustes": "cara exterior (121,8) en la cama; relleno 100 % (html: Manivela)",
+   "fuente": "mecanismo_d.json (sub-cuerpos manivela, manivela_realce); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "balancin",
+   "nombre": "Balancín doble (buje, brazo 2 con alma, realce, brazo 1)",
+   "material": "PETG",
+   "partes": [
+    "balancin_buje",
+    "balancin_brazo2",
+    "balancin_realce2",
+    "balancin_brazo1"
+   ],
+   "area_planta_mm2": 664.0,
+   "volumen_envolvente_cm3": 4.906,
+   "volumen_macizo_cm3": 4.226,
+   "huecos_cm3": 0.68,
+   "factor_fdm": 1.0,
+   "factor_fdm_min": 1.0,
+   "fraccion_nucleo": 0.235,
+   "masa_g": 5.37,
+   "masa_min_g": 5.37,
+   "masa_max_g": 5.37,
+   "ajustes": "cara exterior (121,8) en la cama; 6 perímetros, relleno 100 % (html: Balancín doble)",
+   "fuente": "mecanismo_d.json (sub-cuerpos balancin_buje, balancin_brazo2, balancin_realce2, balancin_brazo1); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "biela_larga",
+   "nombre": "Biela larga en T",
+   "material": "PETG",
+   "partes": [
+    "biela_larga",
+    "biela_larga_nervio"
+   ],
+   "area_planta_mm2": 1004.4,
+   "volumen_envolvente_cm3": 5.206,
+   "volumen_macizo_cm3": 4.691,
+   "huecos_cm3": 0.515,
+   "factor_fdm": 1.0,
+   "factor_fdm_min": 1.0,
+   "fraccion_nucleo": 0.188,
+   "masa_g": 5.96,
+   "masa_min_g": 5.96,
+   "masa_max_g": 5.96,
+   "ajustes": "cara interior (117,8) en la cama, nervio arriba; relleno 100 % (html: Biela larga)",
+   "fuente": "mecanismo_d.json (sub-cuerpos biela_larga, biela_larga_nervio); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "biela_corta",
+   "nombre": "Biela corta en T",
+   "material": "PETG",
+   "partes": [
+    "biela_corta",
+    "biela_corta_nervio"
+   ],
+   "area_planta_mm2": 596.2,
+   "volumen_envolvente_cm3": 2.736,
+   "volumen_macizo_cm3": 2.222,
+   "huecos_cm3": 0.515,
+   "factor_fdm": 1.0,
+   "factor_fdm_min": 1.0,
+   "fraccion_nucleo": 0.152,
+   "masa_g": 2.82,
+   "masa_min_g": 2.82,
+   "masa_max_g": 2.82,
+   "ajustes": "plana, nervio arriba; relleno 100 % (html: Biela corta)",
+   "fuente": "mecanismo_d.json (sub-cuerpos biela_corta, biela_corta_nervio); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "muslo_placa_int",
+   "nombre": "Muslo · placa interior (con saliente y realce)",
+   "material": "PETG",
+   "partes": [
+    "muslo_placa_int",
+    "muslo_saliente_int",
+    "muslo_realce_int"
+   ],
+   "area_planta_mm2": 2392.8,
+   "volumen_envolvente_cm3": 13.331,
+   "volumen_macizo_cm3": 12.865,
+   "huecos_cm3": 0.466,
+   "factor_fdm": 0.842,
+   "factor_fdm_min": 0.819,
+   "fraccion_nucleo": 0.396,
+   "masa_g": 13.75,
+   "masa_min_g": 13.37,
+   "masa_max_g": 16.34,
+   "ajustes": "cara de fuera (63,0) en la cama; 6 perímetros, relleno 60 % (html: Placas del muslo)",
+   "fuente": "mecanismo_d.json (sub-cuerpos muslo_placa_int, muslo_saliente_int, muslo_realce_int); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "muslo_placa_ext",
+   "nombre": "Muslo · placa exterior (con realce)",
+   "material": "PETG",
+   "partes": [
+    "muslo_placa_ext",
+    "muslo_realce_ext"
+   ],
+   "area_planta_mm2": 2392.8,
+   "volumen_envolvente_cm3": 13.064,
+   "volumen_macizo_cm3": 12.666,
+   "huecos_cm3": 0.398,
+   "factor_fdm": 0.84,
+   "factor_fdm_min": 0.818,
+   "fraccion_nucleo": 0.399,
+   "masa_g": 13.52,
+   "masa_min_g": 13.15,
+   "masa_max_g": 16.09,
+   "ajustes": "cara de fuera (109,3) en la cama; 6 perímetros, relleno 60 % (html: Placas del muslo)",
+   "fuente": "mecanismo_d.json (sub-cuerpos muslo_placa_ext, muslo_realce_ext); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "alta",
+   "notas": ""
+  },
+  {
+   "id": "muslo_travesano",
+   "nombre": "Muslo · travesaño trasero (sin lo que ocupan los realces)",
+   "material": "PETG",
+   "partes": [
+    "muslo_travesano"
+   ],
+   "area_planta_mm2": 252.0,
+   "volumen_envolvente_cm3": 8.718,
+   "volumen_macizo_cm3": 8.718,
+   "huecos_cm3": 0.0,
+   "factor_fdm": 0.71,
+   "factor_fdm_min": 0.609,
+   "fraccion_nucleo": 0.483,
+   "masa_g": 7.86,
+   "masa_min_g": 6.74,
+   "masa_max_g": 11.07,
+   "ajustes": "SUPUESTO (html: unión a las placas por decidir): tumbado sobre su cara de 42 × 38,3, 6 perímetros, relleno 25–40 %",
+   "fuente": "mecanismo_d.json (sub-cuerpos muslo_travesano); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "media",
+   "notas": "Bloque de 42 × 6 × 38,3 menos lo que ocupan los realces de las placas; sin pestañas ni tornillos de unión."
+  },
+  {
+   "id": "tibia",
+   "nombre": "Tibia (brazos con su balancín, puente y tubo)",
+   "material": "PETG",
+   "partes": [
+    "tibia_brazo_ext",
+    "tibia_brazo_int",
+    "tibia_union",
+    "tibia_tubo"
+   ],
+   "area_planta_mm2": 1505.5,
+   "volumen_envolvente_cm3": 28.854,
+   "volumen_macizo_cm3": 28.01,
+   "huecos_cm3": 0.844,
+   "factor_fdm": 0.737,
+   "factor_fdm_min": 0.608,
+   "fraccion_nucleo": 0.438,
+   "masa_g": 26.23,
+   "masa_min_g": 21.63,
+   "masa_max_g": 35.57,
+   "ajustes": "cara exterior del brazo exterior (117,3) en la cama, 6 perímetros (html: Tibia); relleno SUPUESTO 25–40 %",
+   "fuente": "mecanismo_d.json (sub-cuerpos tibia_brazo_ext, tibia_brazo_int, tibia_union, tibia_tubo); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "media",
+   "notas": "Puente (6 × 20 × 58,8) y tubo (trapecio 20 → 13 × 50, 20 de grueso) son bloques macizos y esquemáticos en el JSON; pie_contacto.py dibuja la tibia hueca con paredes de 3 mm. El tubo es cerca de la mitad del volumen de la tibia."
+  },
+  {
+   "id": "pie",
+   "nombre": "Pie de TPU (cúpula R13 + espiga ⌀14 × 8)",
+   "material": "TPU",
+   "partes": [
+    "pie (solo envolvente en el JSON)"
+   ],
+   "area_planta_mm2": 530.9,
+   "volumen_envolvente_cm3": 5.833,
+   "volumen_macizo_cm3": 5.758,
+   "huecos_cm3": 0.075,
+   "factor_fdm": 0.581,
+   "factor_fdm_min": 0.498,
+   "fraccion_nucleo": 0.598,
+   "masa_g": 4.05,
+   "masa_min_g": 3.47,
+   "masa_max_g": 6.97,
+   "ajustes": "SUPUESTO (el html no da ajustes del pie): 4 perímetros, 5 capas, relleno 25–30 %",
+   "fuente": "mecanica/pie_contacto.py (R, D_ESP, H_ESP, ojal); el JSON solo da la envolvente ⌀26",
+   "confianza": "media",
+   "notas": "El JSON lo da como cilindro envolvente ⌀26 × 26 (13,80 cm³) y Fusion como esfera ⌀26 (9,20 cm³): ninguno es la pieza real."
+  },
+  {
+   "id": "tibia_extremo",
+   "nombre": "Tibia · extremo con el alojamiento del pie (SUPUESTO)",
+   "material": "PETG",
+   "partes": [
+    "(no está en el JSON)"
+   ],
+   "area_planta_mm2": 160.0,
+   "volumen_envolvente_cm3": 3.2,
+   "volumen_macizo_cm3": 2.036,
+   "huecos_cm3": 1.164,
+   "factor_fdm": 0.949,
+   "factor_fdm_min": 0.884,
+   "fraccion_nucleo": 0.085,
+   "masa_g": 2.45,
+   "masa_min_g": 2.29,
+   "masa_max_g": 2.59,
+   "ajustes": "como la tibia; bloque de s = 86 a 94, 20 × 20, menos el alojamiento ⌀14,3 × 7,25",
+   "fuente": "SUPUESTO a partir de mecanica/pie_contacto.py (LUZ, ANCHO_TIBIA, PARED, D_ESP + 0,3, Z_TECHO)",
+   "confianza": "baja",
+   "notas": "El tubo del JSON acaba en s = 86 con 13 de ancho; la tibia real llega a s = 94 y el alojamiento de ⌀14,3 pide ensancharla. Forma sin decidir."
+  }
+ ],
+ "piezas_traseras_distintas": [
+  {
+   "id": "soporte_trasera",
+   "nombre": "Soporte (base, realce, pared, colgador, puente y puente bajo), pata trasera (base hasta x_r = +35,11)",
+   "material": "PETG",
+   "partes": [
+    "soporte_base",
+    "soporte_realce",
+    "soporte_pared",
+    "colgador",
+    "puente",
+    "puente_bajo"
+   ],
+   "area_planta_mm2": 2802.5,
+   "volumen_envolvente_cm3": 35.266,
+   "volumen_macizo_cm3": 32.004,
+   "huecos_cm3": 3.261,
+   "factor_fdm": 0.824,
+   "factor_fdm_min": 0.789,
+   "fraccion_nucleo": 0.293,
+   "masa_g": 33.51,
+   "masa_min_g": 32.06,
+   "masa_max_g": 40.65,
+   "ajustes": "de canto, cara trasera (x_r = −35,11) en la cama; 6 perímetros, gyroid 40 % (html: Soporte)",
+   "fuente": "mecanismo_d.json (sub-cuerpos soporte_base, soporte_realce, soporte_pared, colgador, puente, puente_bajo); ajustes: mecanismo_d.html, tabla «Piezas impresas»",
+   "confianza": "media",
+   "notas": "Sin la unión a la horquilla o al servo de cadera ni los agujeros del ST3215 (POR VERIFICAR en el JSON): lo que se añada para eso sube la masa."
+  }
+ ],
+ "totales": {
+  "pata_delantera": {
+   "masa_g": 124.7,
+   "masa_min_g": 115.6,
+   "masa_max_g": 154.6,
+   "volumen_macizo_cm3": 121.96
+  },
+  "pata_trasera": {
+   "masa_g": 129.1,
+   "masa_min_g": 120.0,
+   "masa_max_g": 158.7,
+   "volumen_macizo_cm3": 125.2
+  },
+  "solo_json_delantera": {
+   "masa_g": 118.2,
+   "masa_min_g": 109.9,
+   "masa_max_g": 145.0,
+   "volumen_macizo_cm3": 114.16
+  },
+  "mecanismo_delantera": {
+   "masa_g": 56.9,
+   "masa_min_g": 55.0,
+   "masa_max_g": 65.9,
+   "volumen_macizo_cm3": 51.9
+  },
+  "cuatro_patas": {
+   "masa_g": 507.6,
+   "masa_min_g": 471.2,
+   "masa_max_g": 626.6
+  }
+ },
+ "supuestas_hasta_ahora_g": {
+  "muslo": 33.75,
+  "tibia": 27.941176470588236,
+  "pie": 5.0,
+  "biela_larga": 5.625,
+  "biela_corta": 5.0,
+  "balancin_doble": 6.0,
+  "manivela": 4.0,
+  "soporte": 15.0,
+  "fuente": "mecanica/largo_90_95.py (M_MUSLO, M_TIBIA, M_PIE, M_BIELA, M_BALANCIN_DOBLE, M_MANIVELA, M_SOPORTE), muslo, tibia y biela larga escalados a 90/95"
+ }
+}

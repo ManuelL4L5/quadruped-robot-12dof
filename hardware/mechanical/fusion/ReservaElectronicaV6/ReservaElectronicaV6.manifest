@@ -1,0 +1,8 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Manuel Salazar",
+    "description": "Cajas de reserva de la electrónica del cuerpo del cuadrúpedo, versión 6 (soporte de clic del BEC, sin VBAT_SENSE ni F3)",
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

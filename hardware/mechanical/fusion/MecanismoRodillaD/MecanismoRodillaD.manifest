@@ -1,0 +1,8 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Manuel Salazar",
+    "description": "Mecanismo D de la rodilla (pata DI): piezas impresas, servos, rodamientos y tornillería en la pose elegida",
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

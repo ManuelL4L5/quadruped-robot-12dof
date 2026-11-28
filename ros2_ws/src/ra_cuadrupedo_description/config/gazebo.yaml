@@ -1,0 +1,5 @@
+# Parametros del nodo de Gazebo (gazebo_ros_init).
+# Sin esto /clock sale a 10 Hz y todo nodo con use_sim_time avanza a saltos de 0,1 s.
+gazebo:
+  ros__parameters:
+    publish_rate: 1000.0

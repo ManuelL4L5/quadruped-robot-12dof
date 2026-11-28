@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!--
+  Todo lo que solo usa Gazebo = ros2_control, la IMU y los colores del cuerpo.
+  Los sensores de contacto de los pies estan en pata.xacro.
+
+  Las 12 articulaciones se mandan por esfuerzo y el joint_trajectory_controller cierra un PID de
+  posicion (ganancias en config/controladores.yaml). Para el usuario es control de posicion, igual
+  que los ST3215, que son servos de posicion. Se arranca en la postura de pie (initial_value).
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="articulacion_ros2_control" params="nombre inicial">
+    <joint name="${nombre}">
+      <command_interface name="effort">
+        <param name="min">${-S['par']}</param>
+        <param name="max">${S['par']}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">${inicial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="pata_ros2_control" params="p">
+    <xacro:articulacion_ros2_control nombre="${p}_abd_joint" inicial="${P['poses']['de_pie'][0]}"/>
+    <xacro:articulacion_ros2_control nombre="${p}_cadera_joint" inicial="${P['poses']['de_pie'][1]}"/>
+    <xacro:articulacion_ros2_control nombre="${p}_rodilla_joint" inicial="${P['poses']['de_pie'][2]}"/>
+  </xacro:macro>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <xacro:pata_ros2_control p="di"/>
+    <xacro:pata_ros2_control p="dd"/>
+    <xacro:pata_ros2_control p="ti"/>
+    <xacro:pata_ros2_control p="td"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find ra_cuadrupedo_description)/config/controladores.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="bateria"><material>Gazebo/Green</material></gazebo>
+
+  <!-- Posicion y velocidad reales del cuerpo en /odom/ground_truth (nav_msgs/Odometry), sin ruido.
+       Solo existe en la simulacion = sirve para comprobar el control, no para usarlo en el. -->
+  <gazebo>
+    <plugin name="verdad_de_terreno" filename="libgazebo_ros_p3d.so">
+      <ros>
+        <remapping>odom:=odom/ground_truth</remapping>
+      </ros>
+      <body_name>base_link</body_name>
+      <frame_name>world</frame_name>
+      <update_rate>100</update_rate>
+      <gaussian_noise>0.0</gaussian_noise>
+    </plugin>
+  </gazebo>
+
+  <!-- IMU en /imu/data (sensor_msgs/Imu), marco imu_link -->
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200</update_rate>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <namespace>/imu</namespace>
+          <remapping>~/out:=data</remapping>
+        </ros>
+        <frame_name>imu_link</frame_name>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

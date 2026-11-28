@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Macros de inercia de solidos simples (masa en kg, medidas en m). El centro de masas va en xyz. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Caja de lados x, y, z -->
+  <xacro:macro name="inercia_caja" params="m x y z xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12.0}" ixy="0" ixz="0"
+               iyy="${m*(x*x+z*z)/12.0}" iyz="0"
+               izz="${m*(x*x+y*y)/12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Cilindro de radio r y largo l, con su eje en z (girar con rpy si va en otra direccion) -->
+  <xacro:macro name="inercia_cilindro" params="m r l xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+l*l)/12.0}" ixy="0" ixz="0"
+               iyy="${m*(3*r*r+l*l)/12.0}" iyz="0"
+               izz="${m*r*r/2.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Esfera maciza de radio r -->
+  <xacro:macro name="inercia_esfera" params="m r xyz:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${2*m*r*r/5.0}" ixy="0" ixz="0" iyy="${2*m*r*r/5.0}" iyz="0" izz="${2*m*r*r/5.0}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

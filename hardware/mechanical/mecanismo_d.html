@@ -1,0 +1,1517 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecanismo de rodilla D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Un visor grande de la pata DI con despiece; debajo, fabricación, compra, medidas, montaje y comprobaciones.
+   Mismo sistema visual que opciones_rodilla.html (paleta, tipos, controles), para que las páginas del proyecto se lean como una sola. */
+:root{
+  --bg:#eef1f5; --panel:#ffffff; --ink:#15202c; --muted:#586575; --faint:#8f9aa8; --line:#d4dae2; --grid:#e8ecf1;
+  --chip:#e3e8ee; --chip-on:#15202c; --chip-on-ink:#ffffff; --focus:#2f5f9e; --accent:#c2327a;
+  --scene:#e4e9ef; --scene-grid:#c3ccd7; --scene-grid2:#d6dde5; --et-bg:rgba(255,255,255,.9);
+  --opt-a:#b8433f; --opt-c:#2f8550; --opt-d:#6450c0; --warn:#d6336c; --warn-bg:#fde7ef;
+  --ok:#2f8550; --sombra:rgba(16,28,44,.16);
+  --c-biela:#b47a14; --c-man:#3a3f45; --c-sop:#2f8a77; --c-muslo:#7a8798; --c-tibia:#3d6fb3;
+  --f-e1:rgba(215,154,43,.15); --f-e2:rgba(61,111,179,.11);
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+    --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+    --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --et-bg:rgba(21,28,36,.9);
+    --opt-a:#e0756f; --opt-c:#5cbf80; --opt-d:#a597f2; --warn:#f0709d; --warn-bg:#3a1826;
+    --ok:#5cbf80; --sombra:rgba(0,0,0,.55);
+    --c-biela:#e2aa45; --c-man:#b9c3ce; --c-sop:#5cc2ac; --c-muslo:#9aa6b4; --c-tibia:#79a4e0;
+    --f-e1:rgba(226,170,69,.16); --f-e2:rgba(121,164,224,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --panel:#151c24; --ink:#e4e9ef; --muted:#9aa6b4; --faint:#667382; --line:#27313c; --grid:#1d2630;
+  --chip:#1e2731; --chip-on:#e4e9ef; --chip-on-ink:#0e1319; --focus:#8aaee2; --accent:#ef6aa9;
+  --scene:#121922; --scene-grid:#2a3542; --scene-grid2:#1c2530; --et-bg:rgba(21,28,36,.9);
+  --opt-a:#e0756f; --opt-c:#5cbf80; --opt-d:#a597f2; --warn:#f0709d; --warn-bg:#3a1826;
+  --ok:#5cbf80; --sombra:rgba(0,0,0,.55);
+  --c-biela:#e2aa45; --c-man:#b9c3ce; --c-sop:#5cc2ac; --c-muslo:#9aa6b4; --c-tibia:#79a4e0;
+  --f-e1:rgba(226,170,69,.16); --f-e2:rgba(121,164,224,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:24px 56px;display:grid;gap:16px}
+header{display:grid;gap:6px;min-width:0}
+.antetitulo{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+header h1{font-size:clamp(23px,2.7vw,31px);font-weight:700;letter-spacing:-.012em;line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:88ch}
+header p.clave{color:var(--ink)}
+a{color:var(--focus);text-underline-offset:2px}
+.indice{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 0;padding:0;list-style:none;font:500 12.5px/1.7 var(--mono)}
+.indice a{text-decoration:none}
+.indice a:hover{text-decoration:underline}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.grupo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grupo>span,.grupo>label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 13px/1 var(--sans);padding:7px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.boton{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px/1 var(--sans);padding:8px 12px;border-radius:8px;cursor:pointer;min-width:96px}
+.boton[aria-pressed="false"]{color:var(--muted);border-style:dashed}
+.rango{display:flex;align-items:center;gap:8px}
+.rango input[type="range"]{width:clamp(120px,18vw,190px);accent-color:var(--accent);margin:0}
+.rango output{font:500 12.5px/1 var(--mono);min-width:4.5ch;text-align:right;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.visor{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vista{position:relative;width:100%;height:520px;background:var(--scene);touch-action:none}
+.vista canvas{display:block;width:100%;height:100%}
+#capa{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.titulo{position:absolute;left:0;top:0;display:grid;gap:3px;padding:10px 12px;max-width:calc(100% - 8px)}
+.titulo b{font:700 14px/1.2 var(--sans);display:flex;align-items:center;gap:8px}
+.titulo b i{font:600 12px/1 var(--mono);font-style:normal;color:var(--panel);border-radius:5px;padding:4px 6px}
+.titulo span{font:400 12px/1.35 var(--sans);color:var(--muted);max-width:52ch}
+.titulo .aviso{color:var(--warn);font-weight:600}
+.et{position:absolute;left:0;top:0;font:500 11.5px/1.2 var(--sans);color:var(--ink);background:var(--et-bg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;white-space:nowrap}
+.et::before{content:"";position:absolute;left:-4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--ink)}
+.et.cota{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ficha{position:absolute;left:0;top:0;width:max-content;max-width:min(300px,calc(100% - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px 10px;box-shadow:0 8px 22px var(--sombra);display:grid;gap:5px;pointer-events:none;z-index:3;font-size:12.5px;line-height:1.4}
+.ficha b{font:700 13.5px/1.25 var(--sans)}
+.ficha .tipo{font:500 11px/1.35 var(--mono);color:var(--muted)}
+.ficha ul{margin:0;padding-left:15px;display:grid;gap:2px}
+.ficha .h{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+#sin-webgl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--muted)}
+.visor figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:9px 14px 12px;font-size:12.5px;color:var(--muted)}
+#lectura{font:500 12.5px/1.4 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font:400 12px/1.4 var(--mono)}
+.leyenda span{display:inline-flex;align-items:center;gap:5px}
+.leyenda b{display:inline-block;width:12px;height:12px;border-radius:3px}
+.bloque{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.bloque h2{font-size:16.5px;margin:0;font-weight:700;text-wrap:balance}
+.bloque h3{font-size:14.5px;margin:6px 0 0;font-weight:700}
+.bloque p{margin:0;font-size:14px;max-width:100ch}
+.tabla{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;font-size:13.5px;min-width:520px;width:100%}
+table.ancha{min-width:1040px}
+table.media{min-width:860px}
+table.corta{min-width:420px}
+th{font:500 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:7px 14px 7px 0;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;vertical-align:top}
+td.n{font-family:var(--mono);font-size:13px;white-space:nowrap}
+td .sub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+td b{font-weight:600}
+.pv{display:inline-block;font:600 10.5px/1.35 var(--mono);color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:1px 5px;white-space:nowrap}
+code{font-family:var(--mono);font-size:.9em;background:var(--grid);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.total b{font:700 18px/1.2 var(--sans)}
+.dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+.pila{display:grid;gap:10px;min-width:0;align-content:start}
+.diagrama{margin:0;display:grid;gap:6px;justify-items:center;min-width:0}
+.diagrama svg{width:100%;max-width:330px;height:auto;display:block}
+.diagrama figcaption{font-size:12.5px;color:var(--muted);max-width:60ch}
+.diagrama text{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.diagrama text.m{fill:var(--muted)}
+.diagrama line,.diagrama polyline{fill:none;stroke-linecap:round}
+.sv-f1{fill:var(--f-e1);stroke:none}
+.sv-f2{fill:var(--f-e2);stroke:none}
+.sv-sop{stroke:var(--c-sop);stroke-width:2.5;stroke-dasharray:5 4}
+.sv-muslo{stroke:var(--c-muslo);stroke-width:7}
+.sv-tibia{stroke:var(--c-tibia);stroke-width:6}
+.sv-bt{stroke:var(--c-tibia);stroke-width:3.5}
+.sv-brazo{stroke:var(--c-man);stroke-width:3.5}
+.sv-biela{stroke:var(--c-biela);stroke-width:4}
+.sv-eje{fill:var(--ink);stroke:none}
+.sv-art{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+ul.lista{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px;max-width:110ch}
+ol.pasos{margin:0;padding-left:26px;display:grid;gap:8px;font-size:14px;max-width:106ch}
+ol.pasos li{padding-left:4px}
+ol.pasos li::marker{font:600 12.5px var(--mono);color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h3{font-size:15px;margin:0;font-weight:700;text-wrap:balance}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:13.5px;border-top:1px solid var(--grid);padding-top:10px}
+dt{color:var(--muted);min-width:0}
+dd{margin:0;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.nota{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.nota p{margin:0;max-width:110ch}
+.nota b{color:var(--ink)}
+.alerta{border:1px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.alerta b{color:var(--warn)}
+.alerta p{margin:0;max-width:110ch}
+.mal{color:var(--warn);font-weight:600}
+td.actual,th.actual{background:var(--grid);padding-left:8px}
+@media (max-width:980px){.tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.dos{grid-template-columns:1fr}}
+@media (max-width:640px){.tarjetas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto;transition:none !important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="antetitulo">Cuadrúpedo · Robótica Avanzada · opción D</p>
+    <h1>Mecanismo de rodilla D</h1>
+    <p>Primer diseño detallado de la pata delantera izquierda con el servo de rodilla echado sobre el de cadera, para el muslo de 90 mm y la tibia de 95 mm. Son dos paralelogramos seguidos, con brazos de 20 mm, que llevan el giro del servo a la rodilla 1:1, con 9 rodamientos 684ZZ y tornillos de hombro en todas las uniones. Toda la geometría sale de <code>mecanica/mecanismo_d.json</code>. La pata derecha es el espejo en y; las traseras llevan el mismo mecanismo y solo cambian el servo de rodilla, que apunta al centro del robot, y la base del soporte.</p>
+    <p class="clave">Las bielas no se miden probando. La biela larga mide lo mismo que el muslo entre ejes (90,00 mm) y la corta lo mismo que la distancia entre el eje de cadera y el del servo de rodilla (53,47 mm). Lo que se imprime primero es una probeta, para elegir el ajuste de los rodamientos y los insertos y medir la escala de la impresora.</p>
+    <ul class="indice" aria-label="Secciones">
+      <li><a href="#largo">Con la pata de 90/95</a></li>
+      <li><a href="#cambios">Qué cambió</a></li>
+      <li><a href="#piezas">Piezas impresas</a></li>
+      <li><a href="#tornilleria">Tornillería y rodamientos</a></li>
+      <li><a href="#bielas">Medidas de las bielas</a></li>
+      <li><a href="#montaje">Montaje</a></li>
+      <li><a href="#fusion">Verlo en Fusion 360</a></li>
+      <li><a href="#calibracion">Calibración del cero</a></li>
+      <li><a href="#comprobaciones">Comprobaciones</a></li>
+      <li><a href="#supuestos">Por verificar</a></li>
+    </ul>
+  </header>
+
+  <section class="ctrl" aria-label="Controles del visor">
+    <div class="grupo"><span>Movimiento</span>
+      <div class="seg" role="group" aria-label="Movimiento">
+        <button id="m-trote" type="button" data-modo="trote">Trote</button>
+        <button id="m-levantarse" type="button" data-modo="levantarse">Echarse y levantarse</button>
+        <button id="m-pie" type="button" data-modo="pie">Quieta de pie</button>
+        <button id="m-recta" type="button" data-modo="recta">Pose recta</button>
+      </div>
+    </div>
+    <div class="grupo"><span>Vista</span>
+      <div class="seg" role="group" aria-label="Vista">
+        <button id="v-iso" type="button" data-vista="iso">3/4</button>
+        <button id="v-lado" type="button" data-vista="lado">Lado</button>
+        <button id="v-frente" type="button" data-vista="frente">Frente</button>
+        <button id="v-arriba" type="button" data-vista="arriba">Arriba</button>
+      </div>
+    </div>
+    <div class="grupo"><span>Velocidad</span>
+      <div class="seg" role="group" aria-label="Velocidad">
+        <button id="s-025" type="button" data-vel="0.25">×0,25</button>
+        <button id="s-05" type="button" data-vel="0.5">×0,5</button>
+        <button id="s-1" type="button" data-vel="1">×1</button>
+      </div>
+    </div>
+    <div class="grupo rango">
+      <label for="despiece">Despiece</label>
+      <input id="despiece" type="range" min="0" max="100" step="1" value="0" aria-describedby="despiece-valor">
+      <output id="despiece-valor" for="despiece">0 %</output>
+      <button id="b-despiece" class="boton" type="button">Separar</button>
+    </div>
+    <div class="grupo">
+      <button id="b-play" class="boton" type="button" aria-pressed="true">Pausa</button>
+      <button id="b-etiq" class="boton" type="button" aria-pressed="true">Etiquetas</button>
+    </div>
+  </section>
+
+  <figure class="visor">
+    <div id="vista" class="vista">
+      <div id="capa">
+        <div id="titulo" class="titulo">
+          <b><i style="background:var(--opt-d)">D</i>Pata delantera izquierda</b>
+          <span id="titulo-sub">Trote de lazo propio, 0,95 s por ciclo.</span>
+        </div>
+      </div>
+      <div id="ficha" class="ficha" role="status" aria-live="polite" hidden></div>
+      <p id="sin-webgl" hidden></p>
+    </div>
+    <figcaption>
+      <span id="lectura">Cadera −53° · rodilla 71° · servo de rodilla θ1 = 71°</span>
+      <span class="leyenda" aria-label="Colores">
+        <span><b style="background:#c2327a"></b>servo de rodilla</span>
+        <span><b style="background:#2e333b"></b>servo de cadera</span>
+        <span><b style="background:#d79a2b"></b>bielas</span>
+        <span><b style="background:#3a3f45"></b>manivela y balancín doble</span>
+        <span><b style="background:#3f9e8a"></b>soporte y placa 5</span>
+        <span><b style="background:#9aa6b4"></b>muslo</span>
+        <span><b style="background:#3d6fb3"></b>tibia</span>
+        <span><b style="background:#b7bfc8"></b>rodamientos y tornillos</span>
+        <span><b style="background:#8f73b3"></b>abducción</span>
+      </span>
+      <span>Arrastra para girar; rueda o pellizca para acercar. Pasa el cursor sobre una pieza, o tócala, para ver su ficha.</span>
+    </figcaption>
+  </figure>
+
+  <section id="largo" class="bloque">
+    <h2>Con la pata de 90/95</h2>
+    <p>El muslo y la tibia se alargaron 10 mm cada uno en el CAD: L1 = 90 mm de la cadera a la rodilla y L2 = 95 mm de la rodilla al centro del pie. El resto del esqueleto no cambia: altura de pie al 78 % de L1 + L2, rodilla hacia atrás, mismo cuerpo y misma huella (200 × 170 mm). La pose de pie es casi la misma (q1 = −40,0°, q2 = 77,5°), así que las alturas y los pares crecen en proporción al largo, un 12 %.</p>
+    <p><b>Cumple, con un cambio: el radio de la manivela, los brazos y el balancín pasa de 18 a 20 mm.</b> Solo alargando, el rodamiento exterior de la rodilla quedaba en s0 = 0,98 (230 N de impacto frente a C0 = 225 N). Con r = 20 el mismo par de rodilla se transmite con un 10 % menos de fuerza en las bielas, y los 9 rodamientos quedan en s0 ≥ 1,10 con el impacto y el C0 de NSK (225 N). Eso vale con un robot de hasta 2,74 kg y con 684 de C0 ≥ 206 N (ver los avisos de abajo). Siguen siendo paralelogramos 1:1: no cambian la cinemática, los senos de transmisión, la pila en y ni el ancho por lado (131,8 mm), y el margen sin choques de q1 + q2 se amplía 4,5° por cada lado.</p>
+    <p>Lo demás que cambia: la biela larga mide 90,00 entre centros, con el nervio de s = 14 a 80 y el ensanche de 20 a 74, a la misma distancia de T que antes. Con el nervio de antes (de 14 a 70), la biela de 90 pandearía a 472 N, factor 2,4, por debajo de 3. El travesaño del muslo va de s = 24 a 66. Las marchas se escalan × 1,121 (185/165), como en <code>marchas/ajuste_marchas.py</code>: el trote de lazo propio pasa a 17,9 cm/s. La lista de compra no cambia: los mismos tornillos de hombro, insertos y arandelas, y 9 rodamientos 684ZZ por pata.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Mecanismo D</th><th>80/85 · r = 18</th><th>90/95 · r = 18 (solo alargar)</th><th class="actual">90/95 · r = 20 (actual)</th></tr></thead>
+        <tbody>
+          <tr><td>Biela larga / biela corta, entre centros</td><td class="n">80,00 / 53,47</td><td class="n">90,00 / 53,47</td><td class="n actual">90,00 / 53,47</td></tr>
+          <tr><td>De pie: q1 / q2</td><td class="n">−40,15° / 77,52°</td><td class="n">−40,00° / 77,51°</td><td class="n actual">−40,00° / 77,51°</td></tr>
+          <tr><td>Echado: pie bajo la cadera / q2</td><td class="n">49,5 mm / 145,3°</td><td class="n">55,5 mm / 145,2°</td><td class="n actual">55,5 mm / 145,2°</td></tr>
+          <tr><td>Par de rodilla máx. en marcha (× 3, impacto)</td><td class="n">0,98 N·m (2,95)</td><td class="n">1,13 N·m (3,38)</td><td class="n actual">1,13 N·m (3,38)</td></tr>
+          <tr><td>Impacto: biela larga / rodilla exterior</td><td class="n">190 / 199 N</td><td class="n">217 / 230 N</td><td class="n actual">195 / 205 N</td></tr>
+          <tr><td>s0 mínimo con C0 = 225 N (NSK)<span class="sub">rodilla exterior</span></td><td class="n">1,13</td><td class="n"><span class="mal">0,98 ✗</span></td><td class="n actual">1,10</td></tr>
+          <tr><td>s0 con C0 = 181 N (genérico): biela larga · rodilla exterior<span class="sub">uniones con s0 &lt; 1</span></td><td class="n">0,95 · 0,91<span class="sub">2</span></td><td class="n">0,83 · 0,79<span class="sub">4</span></td><td class="n actual">0,93 · 0,88<span class="sub">2</span></td></tr>
+          <tr><td>Pandeo de la biela larga: factor sobre el impacto (servo bloqueado)</td><td class="n">4,2 (3,5)</td><td class="n">3,3 (3,2)</td><td class="n actual">3,6 (3,5)</td></tr>
+          <tr><td>Manivela fuera del plano (límite 20 MPa)</td><td class="n">17,5 MPa</td><td class="n">20,0 MPa</td><td class="n actual">18,0 MPa</td></tr>
+          <tr><td>Rosca M3 de los hombros, máximo (A2-70: 450 MPa)</td><td class="n">373 MPa</td><td class="n">431 MPa</td><td class="n actual">385 MPa</td></tr>
+          <tr><td>q1 + q2 sin choques<span class="sub">límites en software</span></td><td class="n">−11,5…84,5°<span class="sub">−9…82°</span></td><td class="n">−11,5…84,5°<span class="sub">−9…82°</span></td><td class="n actual">−16,0…89,0°<span class="sub">−13,5…86,5°</span></td></tr>
+          <tr><td>Error de rodilla con ±0,1 mm (calibrando el cero)</td><td class="n">1,85° (1,45°)</td><td class="n">1,86° (1,46°)</td><td class="n actual">1,67° (1,31°)</td></tr>
+          <tr><td>Holgura muslo – puente de la tibia, echado</td><td class="n">1,61 mm</td><td class="n">1,93 mm</td><td class="n actual">1,93 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">80/85 y la columna actual salen de <code>mecanismo_d.json</code> (antes y después); «solo alargar», de la salida de <code>mecanismo_d.py</code> con L1 = 90 y r = 18. Robot de 2,5 kg, pata trasera, impacto = 3 × estático. No cambian en ninguna de las tres: ancho por lado 131,8 mm, abducción 26,4° / 38,1°, sen de transmisión mín. 0,86 / 0,72, 0 choques en 640 poses y holgura mínima de 0,85 mm (disco – realce de la manivela).</p>
+
+    <h3>La pata entera</h3>
+    <p>Calculado con <code>mecanica/largo_90_95.py</code> (resultados en <code>largo_90_95.json</code>), que repite las cuentas de <code>esqueleto.py</code>, <code>ajuste_marchas.py</code> y <code>rodilla_biela.py</code> con los dos largos. La regla del esqueleto (rodilla de pie ≤ 20–30 % del bloqueo de 2,94 N·m) se sigue cumpliendo con 2,5 kg; con 3,0 kg queda en el borde.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Pata entera</th><th>80/85</th><th class="actual">90/95</th></tr></thead>
+        <tbody>
+          <tr><td>Cadera sobre el centro del pie, de pie (78 %)</td><td class="n">128,7 mm</td><td class="n actual">144,3 mm</td></tr>
+          <tr><td>Rodilla de pie, 2,5 kg (% del bloqueo)</td><td class="n">0,63 N·m (22 %)</td><td class="n actual">0,71 N·m (24 %)</td></tr>
+          <tr><td>Rodilla de pie, 3,0 kg</td><td class="n">0,76 N·m (26 %)</td><td class="n actual">0,85 N·m (29 %)</td></tr>
+          <tr><td>Rodilla, máx. en apoyo con zancada de 100, 2,5 / 3,0 kg</td><td class="n">0,84 / 1,00 N·m</td><td class="n actual">0,92 / 1,11 N·m</td></tr>
+          <tr><td>Cadera, máx. en apoyo, 2,5 / 3,0 kg</td><td class="n">0,61 / 0,74 N·m</td><td class="n actual">igual con zancada de 100<span class="sub">0,69 / 0,82 N·m con 112</span></td></tr>
+          <tr><td>Trote: lazo propio / firmware</td><td class="n">16,0 / 11,0 cm/s</td><td class="n actual">17,9 / 12,3 cm/s</td></tr>
+          <tr><td>Paso estático: lazo propio (0,5/0,4) / firmware (1,4/1,0)</td><td class="n">4,3 / 1,6 cm/s</td><td class="n actual">4,9 / 1,8 cm/s</td></tr>
+          <tr><td>Trote de lazo propio: pico de velocidad de la cadera · de aceleración de la rodilla<span class="sub">% de 4,7 rad/s y 80 rad/s²</span></td><td class="n">3,86 rad/s (82 %) · 64,8 rad/s² (81 %)</td><td class="n actual">3,85 rad/s (82 %) · 64,8 rad/s² (81 %)</td></tr>
+          <tr><td>Trote de lazo propio: par estático de rodilla, 2,5 / 3,0 kg</td><td class="n">0,99 / 1,18 N·m</td><td class="n actual">1,13 / 1,35 N·m</td></tr>
+          <tr><td>Pata D: inercia respecto a la cadera · cabeceo al trotar</td><td class="n">4,8 × 10⁻⁴ kg·m² · 0,038 N·m</td><td class="n actual">6,5 × 10⁻⁴ kg·m² · 0,052 N·m</td></tr>
+          <tr><td>Luz bajo el cuerpo, de pie</td><td class="n">154,2 mm</td><td class="n actual">169,8 mm</td></tr>
+          <tr><td>Vuelco estático lateral / longitudinal</td><td class="n">25,7° / 29,5°</td><td class="n actual">23,8° / 27,5°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Los picos de velocidad y aceleración articular no suben: con los mismos ángulos la pata más larga da pasos más largos, así que el robot va un 12 % más rápido con el mismo pico. Lo que crece es la inercia de la pata y el cabeceo (+36–37 % en D, con masas supuestas y escaladas por largo), pero el par inercial de la cadera sigue siendo pequeño: unos 0,04 N·m en D con 57 rad/s². La rodilla de A sigue doblando hasta 115,5° y D se sigue echando al 30 % (pie a 55,5 mm).</p>
+    <div class="alerta" role="note">
+      <p><b>Fusion, altura de cadera.</b> En un diseño creado con <code>EsqueletoCuadrupedo</code> antes del 9 de octubre, <code>h_cadera</code> es un valor fijo de 129 mm, no una expresión, y el script no cambia los parámetros que ya existen (desde el 9 de octubre lo crea como expresión, solo en los diseños nuevos). Si en el CAD solo cambiaste <code>L1_muslo</code> y <code>L2_tibia</code>, la pata de pie queda al 70 % y, con 3 kg, la rodilla de pie pide 0,97 N·m (33 % del bloqueo, fuera de la regla). Ponlo a 144,3 o a <code>0.78 * (L1_muslo + L2_tibia)</code>, y revisa la zancada (100 o 112).</p>
+      <p><b>Masa del robot.</b> Todo está calculado con 2,5 kg, y las cargas crecen en proporción a la masa. El mecanismo cumple hasta <b>2,74 kg</b>: ahí el rodamiento exterior de la rodilla llega a s0 = 1 con el C0 de NSK. Le siguen la manivela (2,78 kg, 20 MPa), los rodamientos de la biela larga (2,88 kg), la rosca de los hombros si son de inox A2-70 (2,93 kg) y el pandeo de la biela larga (3,04 kg). <code>esqueleto.py</code> apunta a 3,0 kg y la masa real no está medida <span class="pv">por verificar</span>. Si el robot pasa de unos 2,7 kg, hacen falta rodamientos de más C0 o un r mayor, y volver a calcular con <code>MASA_ROBOT</code> = la masa medida (<code>comprobaciones.cargas.masa_limite</code> del JSON).</p>
+      <p><b>Fusion, parámetros D_*.</b> <code>MecanismoRodillaD</code> no sobrescribe los <code>D_*</code> que ya existan, salvo <code>D_L1</code> y <code>D_L2</code>, que siguen a <code>L1_muslo</code> y <code>L2_tibia</code>. Si el diseño tiene un <code>D_RC</code> = 18 de la versión anterior, el script lo pasa solo a 20 una vez y lo deja marcado; bórralo solo si quieres empezar de cero.</p>
+      <p><b>Par de impacto.</b> El impacto supuesto en la rodilla, 3 × 1,13 = 3,38 N·m, pasa de los 2,94 N·m de bloqueo del ST3215. El factor 3, el módulo del PETG y sus resistencias no están medidos <span class="pv">por verificar</span>.</p>
+      <p><b>Con 3,0 kg</b> la rodilla de pie llega al 29 % del bloqueo y el trote de lazo propio pide 1,35 N·m estáticos, el 90 % del par consistente medido (1,5 N·m). Con 3,5 kg sale de la regla (34 %).</p>
+      <p><b>Rodamientos genéricos.</b> Con 2,5 kg, el rodamiento exterior de la rodilla pide C0 ≥ 206 N y los dos de la biela larga (B2 y T), C0 ≥ 196 N: 3 por pata, 12 en el robot. Con el C0 = 181 N de un 684ZZ genérico, la biela larga queda en s0 = 0,93 y la rodilla exterior en 0,88 (con 80/85 eran 0,95 y 0,91): no cumplen. Para esas uniones hay que comprar 684 de marca con C0 publicado (NSK 684A ZZ1, C0 = 225 N, de nsk.com) o tener el C0 del vendedor por escrito <span class="pv">por verificar</span>. Los otros 6 de cada pata cumplen con 181 N.</p>
+      <p><b>Rigidez.</b> Con la misma sección, la flecha en voladizo crece con L³: la tibia flectaría un 40 % más, (95/85)³, y el muslo un 42 % más; la tensión en la raíz, un 12 % <span class="pv">estimación</span>.</p>
+      <p><b>Ya en 90/95 (9 de octubre):</b> <code>esqueleto.py</code> y <code>esqueleto_params.json</code>, <code>rodilla_biela.py</code>, <code>opciones_rodilla.html</code>, <code>marchas.html</code> y el documento del esqueleto en la bóveda, y también el despiece, el script de Fusion del esqueleto y las demás figuras que dependían del largo. El cable del sensor del pie, que recorre muslo y tibia, necesita unos 20 mm más.</p>
+    </div>
+  </section>
+
+  <section id="cambios" class="bloque">
+    <h2>Qué cambió desde la comparación de opciones</h2>
+    <p>Estos cambios se hicieron con las patas de 80/85. Las cifras que dependen del largo ya están puestas para 90/95 y r = 20; el paso de 80/85 a 90/95 está en <a href="#largo">Con la pata de 90/95</a>.</p>
+    <ul class="lista">
+      <li><b>Ancho por lado: 131,8 mm</b>, no 122. La estimación anterior no contaba las cabezas de los tornillos ni el colgador. Hoy es 109,3 mm (+22,5); C era 155,1.</li>
+      <li><b>Colgador nuevo.</b> Una placa del soporte de 3 mm baja entre el muslo y el balancín doble, así el eje del balancín se apoya por los dos lados. En voladizo desde la placa 5 metía 0,40 N·m fuera del plano de una placa impresa de 4 mm.</li>
+      <li><b>Servo de rodilla 3 mm más alto</b>, para dejar 6 mm al conector del servo de cadera: Z_K = 53,47 mm. La abducción hacia fuera queda en 26,4° con la tapa actual y 38,1° recortándola. Si el conector no está ahí <span class="pv">por verificar</span>, Z_K vuelve a 50,47 y la abducción a 28,0° y 41,6°.</li>
+      <li><b>9 rodamientos 684ZZ en las 8 uniones</b> (el eje del balancín lleva 2). El MR84ZZ queda por debajo del impacto supuesto en las bielas (s0 = 0,71). Las bielas pasan a sección en T por pandeo.</li>
+      <li><b>Brazos de la tibia rectos 36 mm</b> (antes 22): con 22 el puente de la tibia tocaba el muslo al echarse.</li>
+      <li><b>Patas traseras</b> con el mismo mecanismo y β = 65°. Solo cambian el servo de rodilla, que apunta a +x, su pared y la base. Con el espejo de la etapa 1 (β = −115°) el brazo 1 cruzaba la biela larga al echarse.</li>
+    </ul>
+    <h3>Correcciones de la revisión (9 de octubre)</h3>
+    <ul class="lista">
+      <li><b>Pandeo de la biela larga.</b> Con 80/85, el cálculo anterior (cociente de Rayleigh) daba 1078 N, pero los extremos sin nervio mandan: la carga crítica exacta era 445 N, factor 2,35 sobre el impacto. El nervio pasó a ir de s = 14 a L1 − 10 (antes 22 a 62); con L1 = 90, de 14 a 80: <b>713 N, factor 3,6</b>; 3,5 con el servo bloqueado.</li>
+      <li><b>Límites de la rodilla en software: q1 + q2 de −13,5° a 86,5°</b> (antes −20° a 95°, que solo miraba la transmisión). Por debajo de −16,0° la placa 5 toca la cabeza del pasador M, y por encima de 89,0°, la de B1. Con r = 18 eran −9° a 82°.</li>
+      <li><b>Placa interior del muslo.</b> La cara del disco pasivo queda 0,55 mm dentro de la carcasa. La placa se aparta a 0,5 mm de la carcasa (y 63,0–67,0) y llega al disco con un saliente de ⌀18 × 1,05.</li>
+      <li><b>Ventana del conector</b> pasante por la base, el realce y el pie de la pared: deja de verdad 6 mm libres sobre el conector del servo de cadera.</li>
+      <li><b>Inserto de 5 mm en M</b> (33 MPa con el impacto; con el de 4 mm serían 49). Todos los insertos son M3 × L × 4,2.</li>
+      <li><b>Rosca máxima de cada tornillo de hombro</b> en la tabla de compra: 3 mm en el eje del balancín y en el apoyo de la manivela, 5,5 en M y 6,5 en el resto.</li>
+    </ul>
+  </section>
+
+  <section id="piezas" class="bloque">
+    <h2>Piezas impresas</h2>
+    <p><b>Ajustes comunes.</b> PETG en todo lo que toca un servo (llega a 71 °C). Capa de 0,2 y línea de 0,45; 6 perímetros (5 como mínimo) y 5 capas arriba y abajo. Compensación XY y de agujeros en 0 hasta que la probeta diga otra cosa; pata de elefante en 0,1–0,15. Ventilador apagado en las 3 primeras capas y al 30–50 % después. Temperaturas según el filamento, típico 235–245 °C de boquilla y 75–80 °C de cama <span class="pv">por verificar</span>. Costura lejos de los asientos. Los insertos térmicos van después de imprimir y antes de meter los rodamientos. Todos los asientos de 684ZZ se dibujan a ⌀9,05 (9 + AJUSTE_ASIENTO).</p>
+    <div class="tabla">
+      <table class="media">
+        <thead><tr><th>Pieza</th><th>Por pata / 4 patas</th><th>Material</th><th>Espesor</th><th>Cotas clave</th><th>Orientación y ajustes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Manivela del servo de rodilla</b></td><td class="n">1 / 4</td><td>PETG</td><td>4 mm; 6,3 con el realce</td><td>S → M = 20,00. Cubo ⌀22. 4 avellanados ⌀3,4 (cabeza ⌀6,3) en ⌀14. Inserto M3 de 5 mm en M y corto en el eje (3 mm, sin fondo: desemboca en el rebaje). Rebaje ⌀6 × 1 para el tornillo central del disco <span class="pv">por verificar</span>.</td><td>Cara exterior plana (y = 121,8) en la cama, sin soportes. Relleno 100 %.</td></tr>
+          <tr><td><b>Balancín doble</b></td><td class="n">1 / 4</td><td>PETG</td><td>brazo 2: 7,5 mm; brazo 1 y buje: 8,5 mm</td><td>H → B2 = H → B1 = 20,00, β = 65°. Buje ⌀14 con dos asientos 684 y labio ⌀6,6 × 1 entre ellos. Insertos M3 de 6 mm en B2 y B1.</td><td>Cara exterior (121,8) en la cama. Soportes solo bajo el alma y el brazo 2. Relleno 100 %, 6 perímetros.</td></tr>
+          <tr><td><b>Biela larga</b> (en T)</td><td class="n">1 / 4</td><td>PETG</td><td>4 mm + nervio 3 × 6</td><td><b>90,00 entre centros.</b> Ojos ⌀13 con asiento 684. Ancho 8; 10 entre s = 20 y 74. Nervio de s = 14 a 80 (B2 en s = 0).</td><td>Cara interior (117,8) en la cama, nervio arriba, sin soportes. Relleno 100 %. En la misma tanda y orientación que las placas del muslo.</td></tr>
+          <tr><td><b>Biela corta</b> (en T)</td><td class="n">1 / 4</td><td>PETG</td><td>4 mm + nervio 3 × 3,5</td><td><b>53,47 entre centros.</b> Ojos ⌀13 con asiento 684. Ancho 8. Nervio de s = 10 a 43,47.</td><td>Plana, nervio arriba, sin soportes. Relleno 100 %. En la misma tanda y orientación que la placa 5 y el soporte.</td></tr>
+          <tr><td><b>Placa exterior (placa 5)</b></td><td class="n">1 / 4</td><td>PETG</td><td>4 mm + bujes de 4 hacia dentro</td><td>H → S = 53,47. En S: asiento 684, labio ⌀6,6 y rebaje ⌀9,5. En H: taladro ⌀4,0 ajustado y rebaje ⌀9,5. 4 avellanados M3 al puente.</td><td>Cara exterior (130,8) en la cama, bujes arriba, sin soportes. 6 perímetros, gyroid al 50–60 %.</td></tr>
+          <tr><td><b>Soporte</b> (base, realce, pared, colgador, puente y puente bajo)</td><td class="n">1 / 4</td><td>PETG</td><td>base y colgador 3 mm; puente 11,8; puente bajo 17</td><td>H → S = 53,47. Base de x_r −35,11 a 12,36. Colgador en trapecio con raíz de 40. Ventana para el conector (x_r ±10,36, y 71,5–98,5) que atraviesa la base, el realce y el pie de la pared <span class="pv">por verificar su posición</span>. Insertos: 1 corto pasante en el colgador; 3 + 1 de 4 mm en la cara 126,8.</td><td>De canto, cara trasera (x_r = −35,1) en la cama. 6 perímetros, gyroid al 40 %. Soportes en árbol bajo el colgador, el puente bajo y la punta de H; ventana con techo en punta a 45°. Traseras: base hasta x_r = +35,11.</td></tr>
+          <tr><td><b>Placas del muslo</b> (interior y exterior)</td><td class="n">2 / 8</td><td>PETG</td><td>4 mm; 8 junto a la rodilla</td><td><b>H → K = 90,00.</b> Cabeza R14 y rodilla R8. 4 avellanados M3 en ⌀14 y paso ⌀6 central. Inserto M3 de 6 mm en K. La interior (y 63,0–67,0) lleva un saliente de ⌀18 × 1,05 que apoya en el disco pasivo; queda a 0,5 mm de la carcasa.</td><td>Cada una con su cara de fuera (109,3 o 63,0) en la cama y el realce y el saliente arriba. 6 perímetros, relleno 60 %. En la misma tanda que la biela larga.</td></tr>
+          <tr><td><b>Travesaño del muslo</b></td><td class="n">1 / 4</td><td>PETG</td><td>38,3 mm de ancho</td><td>Une las placas por detrás, de s = 24 a 66 (la tibia se pliega por delante).</td><td>Unión a las placas <span class="pv">por decidir</span>.</td></tr>
+          <tr><td><b>Tibia</b> (brazos, balancín, puente y tubo)</td><td class="n">1 / 4</td><td>PETG</td><td>brazo exterior 7,5; interior 4; tubo 20</td><td>K → T = 20,00 a φ = −11,5° de la tibia. Brazos rectos 36. Asiento 684 en cada brazo; rebaje ⌀9,5 en el exterior. Inserto M3 de 6 mm en T.</td><td>Cara exterior del brazo exterior (117,3) en la cama, 6 perímetros. El brazo interior necesita soporte, o se parte la tibia por el puente <span class="pv">por decidir</span>.</td></tr>
+          <tr><td><b>Pie</b></td><td class="n">1 / 4</td><td>TPU</td><td>⌀26</td><td>Centro a L2 = 95 de la rodilla.</td><td>No cambia con el mecanismo D.</td></tr>
+          <tr><td><b>Pasadores de posición</b></td><td class="n">2 / 8</td><td>PETG</td><td>⌀3</td><td>Repiten la posición de la placa 5 sobre el puente al desmontar.</td><td>Posición libre.</td></tr>
+          <tr><td><b>Probeta de ajuste</b> <code>impresion/prueba_rodamientos.stl</code></td><td class="n">— / 1</td><td>PETG</td><td>4 mm</td><td>15 agujeros: 684 de ⌀8,9 a 9,35 cada 0,05 e insertos de ⌀3,8 a 4,2. Dos bielas de prueba a 90,00 y 53,47 y una tira de ojos de biela con asientos de ⌀9,0, 9,1 y 9,2.</td><td>Plana, tal como sale del STL, con el mismo perfil y carrete que las piezas. Dejarla enfriar 1 h antes de medir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tornilleria" class="bloque">
+    <h2>Tornillería y rodamientos</h2>
+    <p>Cantidades de <code>mecanismo_d.json</code> (<code>compras</code>), por pata y para las 4 patas con repuestos; no cambian con la pata de 90/95. Cada anuncio se abrió en es.aliexpress.com el 9 de octubre de 2026 y se hizo clic en sus variantes. Los precios son el <b>precio normal</b> en soles, no el de nuevo comprador. Todos tienen envío gratis, con llegada entre el 18 y el 28 de octubre.</p>
+    <div class="tabla">
+      <table class="ancha">
+        <thead><tr><th>Artículo</th><th>Uso</th><th>Por pata</th><th>4 patas + repuestos</th><th>Dónde (AliExpress)</th><th>Variante a elegir</th><th>Precio</th><th>Envío</th><th>Alternativa</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Rodamiento 684ZZ</b><span class="sub">4 × 9 × 4 mm, blindaje metálico</span></td>
+            <td>Extremos de biela 4, rodilla 2, balancín doble 2, apoyo de la manivela 1</td>
+            <td class="n">9</td><td class="n">36 + 4 = 40</td>
+            <td><a href="https://es.aliexpress.com/item/1005008470841462.html" target="_blank" rel="noopener">1005008470841462</a><span class="sub">tienda oficial APE (98,6 %) · 1000+ vendidos · 4,9★</span></td>
+            <td>684ZZ + «ABEC-7 (30PCS)» y 684ZZ + «ABEC-9 (10PCS)»<span class="sub">no elegir 684-2RS: los sellos de goma rozan más</span></td>
+            <td>S/ 48,82 + 20,91<span class="sub">con «ABEC-9 (30PCS)», S/ 57,58</span></td>
+            <td>gratis</td>
+            <td>B2, T y la rodilla exterior (12 de los 36) piden C0 ≥ 206 N y un genérico da unos 181 N: <b>de marca</b> (NSK, SKF, NTN o FAG) en una tienda de rodamientos de Lima. Si no hay, el anuncio «NSK» de la misma tienda, <a href="https://es.aliexpress.com/item/1005007743140282.html" target="_blank" rel="noopener">1005007743140282</a>, a S/ 33,84 los 10 <span class="pv">originalidad por verificar</span></td>
+          </tr>
+          <tr>
+            <td><b>Tornillo de hombro ⌀4 × 5</b><span class="sub">ISO 7379, rosca M3, inox 304</span></td>
+            <td>B2, T, B1, M y rodilla (2)</td>
+            <td class="n">6</td><td class="n">24 + 2 = 26</td>
+            <td rowspan="3"><a href="https://es.aliexpress.com/item/1005007145726828.html" target="_blank" rel="noopener">1005007145726828</a><span class="sub">ZONSANTA ZONSTA Store (98,1 %) · 5000+ vendidos · 4,8★</span></td>
+            <td>«D4x M3 (10pcs)», largo 5mm, cantidad 3</td>
+            <td>S/ 3 × 8,19</td>
+            <td>gratis</td>
+            <td rowspan="3">Pedir la clase al vendedor antes de comprar: A2-70 como mínimo (un 304 de clase A2-50 no aguanta el impacto). En acero 12.9: <a href="https://es.aliexpress.com/item/1005013332487816.html" target="_blank" rel="noopener">1005013332487816</a>, M3 × 4/5/6/8, sin 16 mm, envío S/ 23,11 <span class="pv">⌀ del hombro por verificar</span></td>
+          </tr>
+          <tr>
+            <td><b>Tornillo de hombro ⌀4 × 6</b><span class="sub">rosca M3 de 3 mm o menos</span></td>
+            <td>Apoyo exterior de la manivela</td>
+            <td class="n">1</td><td class="n">4 + 1 = 5</td>
+            <td>«D4x M3 (10pcs)», largo 6mm, cantidad 1</td>
+            <td>S/ 8,37</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Tornillo de hombro ⌀4 × 16</b><span class="sub">rosca M3 de 3 mm o menos</span></td>
+            <td>Eje fijo del balancín doble</td>
+            <td class="n">1</td><td class="n">4 + 1 = 5</td>
+            <td>«D4x M3 (10pcs)», largo 16mm, cantidad 1</td>
+            <td>S/ 9,93</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Arandela 4 × 6 × 0,5</b><span class="sub">DIN 988, inox</span></td>
+            <td>Bajo cada cabeza (8), contra cada aro interior (8), separador del balancín (2) y de la manivela (3)</td>
+            <td class="n">21</td><td class="n">84 + 16 = 100</td>
+            <td rowspan="2"><a href="https://es.aliexpress.com/item/1005002046188859.html" target="_blank" rel="noopener">1005002046188859</a><span class="sub">HZYUEGOU Official Store (98,7 %) · 10 000+ vendidos · 4,9★</span></td>
+            <td>«50pcs M4x6xThick» + «thick 0.5mm», cantidad 2<span class="sub">tiene que ser ⌀6 exterior: una 4 × 8 roza el aro exterior y frena el rodamiento</span></td>
+            <td>S/ 2 × 6,69</td><td>gratis</td><td>—</td>
+          </tr>
+          <tr>
+            <td><b>Arandelas 4 × 6 de 0,2 y 0,1</b><span class="sub">opcional</span></td>
+            <td>Suplementar el eje del balancín si queda juego axial</td>
+            <td class="n">—</td><td class="n">1 pack de cada</td>
+            <td>«thick 0.2mm» y «thick 0.1mm»</td>
+            <td>S/ 6,44 + 7,23</td><td>gratis</td><td>—</td>
+          </tr>
+          <tr>
+            <td><b>Inserto térmico M3 × 6 × 4,2</b><span class="sub">latón</span></td>
+            <td>B2, T, B1 y rodilla (2)</td>
+            <td class="n">5</td><td class="n">20 + 6 = 26</td>
+            <td rowspan="4"><a href="https://es.aliexpress.com/item/1005003582355741.html" target="_blank" rel="noopener">1005003582355741</a><span class="sub">tienda oficial HUI JI (98,9 %) · 50 000+ vendidos · 4,9★</span></td>
+            <td>«M3(OD4.2mm)» + «Length 6mm 30pcs»</td>
+            <td>S/ 9,69</td><td>gratis</td>
+            <td rowspan="4">El agujero lo decide la probeta.</td>
+          </tr>
+          <tr>
+            <td><b>Inserto térmico M3 × 5 × 4,2</b></td>
+            <td>M (manivela de 6,3 mm)</td>
+            <td class="n">1</td><td class="n">4 + 2 = 6</td>
+            <td>«M3(OD4.2mm)» + «5mm 50pcs»</td>
+            <td>S/ 10,97</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Inserto térmico M3 × 4 × 4,2</b></td>
+            <td>Puente (3) y puente bajo (1)</td>
+            <td class="n">4</td><td class="n">16 + 8 = 24</td>
+            <td>«M3(OD4.2mm)» + «4mm 50pcs»</td>
+            <td>S/ 9,78</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Inserto térmico M3 × 3 × 4,2</b></td>
+            <td>Colgador y eje de la manivela (los dos sin fondo)</td>
+            <td class="n">2</td><td class="n">8 + 4 = 12</td>
+            <td>«M3(OD4.2mm)» + «3mm 50pcs»</td>
+            <td>S/ 9,20</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Tornillo M3 avellanado DIN 7991</b><span class="sub">grado 10.9; largo 6 u 8 <span class="pv">por verificar</span> según la rosca del disco</span></td>
+            <td>Muslo a los dos discos (8) y manivela al disco (4)</td>
+            <td class="n">12</td><td class="n">48 + 8 = 56</td>
+            <td rowspan="2"><a href="https://es.aliexpress.com/item/32968616563.html" target="_blank" rel="noopener">32968616563</a><span class="sub">HZYUEGOU SCREWHOME Store (98,7 %) · 10 000+ vendidos · 4,9★</span></td>
+            <td>«M3 (50 piezas)» + 6 mm y «M3 (50 piezas)» + 8mm<span class="sub">se piden los dos largos porque la rosca del disco no está medida (los de la placa interior pasan 1 mm más de plástico)</span></td>
+            <td>S/ 6,55 + 6,48</td><td>gratis</td>
+            <td rowspan="2">La cabeza tiene que quedar enrasada: una de botón choca con el colgador y la placa 5.</td>
+          </tr>
+          <tr>
+            <td><b>Tornillo M3 × 10 avellanado DIN 7991</b></td>
+            <td>Placa 5 al puente (3) y al puente bajo (1)</td>
+            <td class="n">4</td><td class="n">16 + 2 = 18</td>
+            <td>«M3 (50 piezas)» + 10 mm</td>
+            <td>S/ 7,01</td><td>gratis</td>
+          </tr>
+          <tr>
+            <td><b>Fijador de roscas medio, azul</b><span class="sub">tipo 243</span></td>
+            <td>Solo roscas de metal con metal: tornillos de hombro en los insertos de latón y avellanados en el disco del servo</td>
+            <td class="n">—</td><td class="n">1 frasco pequeño</td>
+            <td>Ferretería local</td>
+            <td>Loctite 243 o cualquier «medio, azul, desmontable»</td>
+            <td><span class="pv">por verificar</span></td><td>—</td><td>No usar el rojo (271/262): es permanente.</td>
+          </tr>
+          <tr>
+            <td><b>Cianoacrilato o epoxi</b><span class="sub">solo si hace falta</span></td>
+            <td>Un 684ZZ que quede flojo en su asiento de PETG</td>
+            <td class="n">—</td><td class="n">lo que haya en casa</td>
+            <td>Ferretería local</td>
+            <td>—</td>
+            <td>—</td><td>—</td><td>No hace falta retenedor de rodamientos: ver la nota de abajo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="total">
+      <span>Total en AliExpress</span><b>S/ 186–208</b>
+      <span>Precio normal del 9 de octubre, envío gratis. S/ 186: rodamientos ABEC-7 de 30 y sin las arandelas de 0,2 y 0,1. S/ 208: rodamientos ABEC-9 y con esas arandelas. No incluye el fijador ni los 12 rodamientos de marca. Las páginas dicen «1 pieza como máximo por cliente», que parece ir con el precio de nuevo comprador; si el carrito no deja más, se pide cada variante por separado.</span>
+    </div>
+    <div class="nota">
+      <p><b>Sin retenedor de rodamientos.</b> El retenedor (Loctite 641 o 603) es un adhesivo anaeróbico: cura entre dos superficies de metal y sin aire. Sobre PETG cura mal y algunos plásticos se agrietan con él. Los 684ZZ van a presión con el ajuste que salga de la probeta; si alguno queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin que llegue a los blindajes ni a las bolas.</p>
+      <p><b>Fijador de roscas medio, solo metal con metal.</b> El azul (tipo 243) evita que la vibración afloje un tornillo y se desmonta con una llave normal. Va en los tornillos de hombro que entran en insertos de latón y en los avellanados que entran en el disco del servo. Una gota pequeña en la punta de la rosca y sin que toque el plástico.</p>
+      <p><b>Ya no hace falta el MR84ZZ.</b> La búsqueda encontró el <a href="https://es.aliexpress.com/item/1005009361962422.html" target="_blank" rel="noopener">1005009361962422</a> (visto como tarjeta), pero la etapa de cargas pasó todas las uniones al 684ZZ. La probeta ya no tiene fila de MR84.</p>
+      <p><b>Acero 12.9, no inox.</b> Los anuncios de tornillos de hombro de la búsqueda anterior son de inox 304. El diseño pide acero 12.9: con inox A2-70 la rosca M3 queda justa con el impacto (385 MPa frente a 450 de límite elástico, margen 1,17). Un «304» sin clase de resistencia puede ser A2-50 o estar recocido (210 MPa según ISO 3506-1): entonces la rosca fluye con el impacto supuesto de 3 ×. Si se compran de inox, hay que pedir la clase al vendedor (A2-70 como mínimo) y limitar el par del servo. La cabeza se supone de ⌀8 × 3; la ficha de Elesa-Ganter ISO 7379-4-M3 da ⌀7 × 3 con hexágono de 2 mm <span class="pv">por verificar</span>, y los rebajes de ⌀9,5 aceptan las dos.</p>
+      <p><b>Mide la rosca al recibirlos y córtala.</b> La ficha de Elesa-Ganter da 7 mm de rosca <span class="pv">por verificar</span>, más de lo que cabe en cualquier unión. La rosca máxima es el hondo del agujero de su inserto (<code>compras.rosca_max_mm</code>): <b>3,0 mm</b> en el eje del balancín (el inserto del colgador es pasante; más larga, la punta sale hacia la placa exterior del muslo, que gira a 0,5 mm, justo frente a su paso ⌀6, donde está la cabeza del tornillo central del disco de cadera); <b>3,0 mm</b> en el apoyo de la manivela (no debe tocar la cabeza del tornillo central del disco de rodilla); <b>5,5 mm</b> en M (detrás está la carcasa del servo de rodilla); <b>6,5 mm</b> en B2, T, B1 y la rodilla. Lo más simple: cortar las ⌀4 × 6 y ⌀4 × 16 a 3 mm y las ⌀4 × 5 a 5,5 mm, con un disco de corte o la cortatornillos de un pelacables, y repasar la punta con una lima.</p>
+    </div>
+  </section>
+
+  <section id="bielas" class="bloque">
+    <h2>Cómo sacar las medidas de las bielas</h2>
+    <div class="dos">
+      <div class="pila">
+        <h3>La regla del paralelogramo</h3>
+        <p>Cada etapa es un paralelogramo: dos ejes fijos, dos brazos iguales y una biela. La biela mide entre centros lo mismo que la distancia entre los dos ejes que une, y los dos brazos miden lo mismo. Así el lado de salida gira exactamente lo que gira el de entrada, en todo el recorrido.</p>
+        <ul class="lista">
+          <li><b>Etapa 1.</b> Ejes H (cadera) y S (servo de rodilla), separados Z_K = 53,47 → <b>biela corta = 53,47</b>. Manivela = brazo 1 = 20,00.</li>
+          <li><b>Etapa 2.</b> Ejes H y K (rodilla), separados L1 = 90,00 → <b>biela larga = 90,00</b>. Brazo 2 = balancín de la tibia = 20,00.</li>
+          <li>Los ángulos fijos β = 65° (entre los brazos del balancín doble) y φ = −11,5° (entre el balancín y la tibia) solo ponen el cero: el servo gira θ1 = q1 + q2 + 53,5°.</li>
+        </ul>
+        <h3>Entonces, ¿se imprimen primero las bielas?</h3>
+        <p>No hace falta buscar los largos probando: salen de esta regla y de <code>mecanismo_d.py</code>. Lo que conviene imprimir antes es la probeta de ajuste, con el mismo carrete y perfil que las piezas. Con ella se elige el diámetro de los asientos y de los insertos y se mide la escala XY con dos bielas de prueba. Después se cambian <code>AJUSTE_ASIENTO</code> e <code>INSERTO_M3</code> en <code>mecanismo_d.py</code> y se regenera todo.</p>
+      </div>
+      <figure class="diagrama">
+        <svg viewBox="0 0 300 432" role="img" aria-labelledby="dg-t dg-d">
+          <title id="dg-t">Los dos paralelogramos de la pata de pie, a escala</title>
+          <desc id="dg-d">Etapa 1: H, S, M y B1, con la biela corta paralela a la línea H–S. Etapa 2: H, B2, T y K, con la biela larga paralela al muslo.</desc>
+          <polygon class="sv-f1" points="175,170 175,36.3 225,35.4 225,169.1"/>
+          <polygon class="sv-f2" points="175,170 196.9,214.9 52.3,387.3 30.4,342.4"/>
+          <line class="sv-sop" x1="175" y1="170" x2="175" y2="36.3"/>
+          <line class="sv-muslo" x1="175" y1="170" x2="30.4" y2="342.4"/>
+          <line class="sv-tibia" x1="30.4" y1="342.4" x2="82.1" y2="409.8"/>
+          <line class="sv-bt" x1="30.4" y1="342.4" x2="52.3" y2="387.3"/>
+          <line class="sv-brazo" x1="175" y1="36.3" x2="225" y2="35.4"/>
+          <line class="sv-brazo" x1="175" y1="170" x2="225" y2="169.1"/>
+          <line class="sv-brazo" x1="175" y1="170" x2="196.9" y2="214.9"/>
+          <line class="sv-biela" x1="225" y1="169.1" x2="225" y2="35.4"/>
+          <line class="sv-biela" x1="196.9" y1="214.9" x2="52.3" y2="387.3"/>
+          <circle class="sv-eje" cx="175" cy="170" r="4.5"/>
+          <circle class="sv-eje" cx="175" cy="36.3" r="4.5"/>
+          <circle class="sv-art" cx="30.4" cy="342.4" r="4"/>
+          <circle class="sv-art" cx="225" cy="35.4" r="3.5"/>
+          <circle class="sv-art" cx="225" cy="169.1" r="3.5"/>
+          <circle class="sv-art" cx="196.9" cy="214.9" r="3.5"/>
+          <circle class="sv-art" cx="52.3" cy="387.3" r="3.5"/>
+          <text x="164" y="166" text-anchor="end">H</text>
+          <text x="164" y="40" text-anchor="end">S</text>
+          <text x="19.4" y="337.5" text-anchor="end">K</text>
+          <text x="234" y="38.8">M</text>
+          <text x="234" y="180.8">B1</text>
+          <text x="205.3" y="223.4">B2</text>
+          <text x="43.6" y="401.9" text-anchor="end">T</text>
+          <text x="167" y="98.2" text-anchor="end">soporte H→S</text>
+          <text x="167" y="112.2" text-anchor="end" class="m">53,47</text>
+          <text x="234" y="97.8">biela</text>
+          <text x="234" y="110.8">corta</text>
+          <text x="234" y="124.8" class="m">53,47</text>
+          <text x="96.2" y="247.7" text-anchor="end">muslo H→K</text>
+          <text x="96.2" y="261.7" text-anchor="end" class="m">90,00</text>
+          <text x="134.4" y="312.1">biela larga</text>
+          <text x="134.4" y="326.1" class="m">90,00</text>
+          <text x="200" y="26.9" text-anchor="middle" class="m">20</text>
+          <text x="200" y="162" text-anchor="middle" class="m">20</text>
+          <text x="180.2" y="205.2" text-anchor="end" class="m">20</text>
+          <text x="34.5" y="374.7" text-anchor="end" class="m">20</text>
+          <text x="88.5" y="423.4">tibia</text>
+        </svg>
+        <figcaption>De pie (q1 = −40,0°, q2 = 77,5°), a escala. En ámbar claro la etapa 1 y en azul claro la etapa 2: los lados opuestos de cada una miden lo mismo. Puntos llenos: ejes fijos.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Cuánto importa un error de impresión</h3>
+    <p>Sensibilidad calculada con el cuatro barras exacto: el servo manda el ángulo ideal y se mide cuánto se aparta la rodilla. La resolución del ST3215 es 0,088°.</p>
+    <div class="dos">
+      <div class="tabla">
+        <table class="corta">
+          <thead><tr><th>Error en todas las cotas</th><th>Error máx.</th><th>Calibrando el cero</th><th>5 coeficientes, en el modelo*</th><th>sen mín. (etapa 1 / 2)</th></tr></thead>
+          <tbody>
+            <tr><td class="n">±0,1 mm</td><td class="n">1,67°</td><td class="n">1,31°</td><td class="n">0,09°</td><td class="n">0,85 / 0,70</td></tr>
+            <tr><td class="n">±0,2 mm</td><td class="n">3,43°</td><td class="n">2,70°</td><td class="n">0,21°</td><td class="n">0,84 / 0,67</td></tr>
+            <tr><td class="n">±0,3 mm</td><td class="n">5,30°</td><td class="n">4,18°</td><td class="n">0,34°</td><td class="n">0,83 / 0,65</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tabla">
+        <table class="corta">
+          <thead><tr><th>Una sola cota +0,1 mm</th><th>Error máx.</th><th>No calibrable</th></tr></thead>
+          <tbody>
+            <tr><td>Biela corta (53,47)</td><td class="n">0,33°</td><td class="n">0,05°</td></tr>
+            <tr><td>Biela larga (90,00)</td><td class="n">0,39°</td><td class="n">0,08°</td></tr>
+            <tr><td>Z_K del soporte</td><td class="n">0,34°</td><td class="n">0,05°</td></tr>
+            <tr><td>Muslo H → K</td><td class="n">0,40°</td><td class="n">0,08°</td></tr>
+            <tr><td>Manivela (20)</td><td class="n">0,17°</td><td class="n">0,17°</td></tr>
+            <tr><td>Brazo 1 (20)</td><td class="n">0,17°</td><td class="n">0,17°</td></tr>
+            <tr><td>Brazo 2 (20)</td><td class="n">0,27°</td><td class="n">0,40°</td></tr>
+            <tr><td>Balancín de la tibia (20)</td><td class="n">0,27°</td><td class="n">0,40°</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="nota">* Ajuste por mínimos cuadrados sobre las 640 poses con el error del modelo conocido exactamente, sin error de medida ni holguras: es una cota de lo que se puede llegar a corregir, no lo que se consigue midiendo unas pocas poses (ver <a href="#calibracion">Calibración</a>).</p>
+    <p>Lo que más pesa en lo que no se calibra es la <b>diferencia de radio entre brazos emparejados</b> (brazo 2 con el balancín de la tibia, manivela con brazo 1): rompe el 1:1. La diferencia entre una biela y su bancada (biela larga con muslo, biela corta con Z_K) sale casi toda como un desfase que se quita al calibrar el cero. Un eje del balancín descentrado 0,1 mm da 0,46°. Por eso se imprime por parejas, en la misma tanda y orientación:</p>
+    <ul class="lista">
+      <li>la biela larga con las placas del muslo;</li>
+      <li>la biela corta con la placa 5 y el soporte;</li>
+      <li>el balancín doble con la tibia y la manivela, todas planas con la cara exterior en la cama.</li>
+    </ul>
+
+    <h3>La probeta de ajuste</h3>
+    <p><code>impresion/prueba_rodamientos.stl</code> (unos 27 cm³ y 103 × 123 mm en la cama; la genera <code>generar_prueba_rodamientos.py</code> leyendo el JSON). Es una placa de 70 × 66 × 4 mm con 15 agujeros pasantes. Cada uno lleva su ⌀ en relieve debajo y un cuadradito marca la esquina de arriba a la izquierda. Filas de arriba y del medio: asientos 684 de ⌀8,9 a 9,35, cada 0,05 (arriba los intermedios: 8,95, 9,05…). Fila de abajo: insertos M3, de ⌀3,8 a 4,2. Al lado van dos bielas de prueba de 13 × 4 mm con asientos 684 de ⌀9,05 a 90,00 y 53,47 entre centros, y una tira de tres ojos de biela con asientos de ⌀9,0, 9,1 y 9,2. Si ya imprimiste la de 80/85, los asientos, los insertos y la escala siguen valiendo: solo cambia el largo de la biela de prueba larga (80 en vez de 90).</p>
+    <p>En la placa, entre asientos vecinos quedan 4,7–5,1 mm de pared, y 2,35–2,55 hasta el borde de la celda: más que los 2 mm del ojo de biela (⌀13 sobre ⌀9,05). Un asiento de la placa es más rígido que uno de biela, así que el ⌀ que se elija en la placa se confirma en la tira de ojos, que tiene la pared de la biela.</p>
+    <ol class="pasos">
+      <li><b>Asiento.</b> Mete un 684 en cada agujero de ⌀8,9 a 9,35 con el tornillo de banco y una arandela o casquillo que empuje solo el aro exterior. Entra por la cara de arriba y después prueba por la de la cama, que tiene pata de elefante. El ⌀ bueno es el más chico en el que el rodamiento entra con presión firme sin blanquear el plástico, no se sale al empujarlo con el dedo ni con la placa boca abajo, y gira libre y sin aspereza sobre un pasador de ⌀4. Si dos seguidos sirven, quédate con el mayor: el PETG fluye con el tiempo. <b>Confírmalo en la tira de ojos</b>: el ojo más cercano al elegido tiene que dar el mismo resultado; si en el ojo entra más flojo, baja 0,05. Pon <code>AJUSTE_ASIENTO = ⌀ elegido − 9,0</code>.</li>
+      <li><b>Inserto.</b> Mete un inserto M3 en cada agujero de ⌀3,8 a 4,2 con el soldador a 220–240 °C, recto y hasta quedar enrasado. El bueno deja entrar el inserto sin forzarlo, no levanta un rodete grande, queda perpendicular y, ya frío, no gira ni sale con un M3 apretado a mano firme. Ponlo en <code>INSERTO_M3['agujero']</code> y en el largo; el corto suele ir 0,1 menos.</li>
+      <li><b>Distancia entre centros.</b> Mide cada biela de prueba tres veces y promedia (ver abajo). El error relativo es e = (medida − nominal) / nominal; el objetivo es ±0,1 mm sobre 90, unos 0,39° de rodilla antes de calibrar. Si las dos bielas dan el mismo error relativo, es la contracción XY: corrígela en el laminador (el nombre del ajuste en Creality Print está <span class="pv">por verificar</span>) y vuelve a imprimir la de 90. Si dan el mismo error en mm, es la posición de los agujeros o la pata de elefante, no la escala.</li>
+      <li><b>Si sobra tiempo, la pila de un pasador.</b> Un 684 en una biela de prueba, dos arandelas 4 × 6 × 0,5 y el tornillo de hombro ⌀4 × 5 en un inserto de la placa. Apretado, el rodamiento tiene que girar libre: eso confirma que las arandelas tocan solo el aro interior.</li>
+    </ol>
+    <h3>Cómo medir con el pie de rey</h3>
+    <ul class="lista">
+      <li><b>Con rodamientos (recomendado).</b> Mete los 684 en las dos bielas de prueba y un pasador de ⌀4 en cada uno (sirve el tornillo de hombro). Mide con las puntas de exteriores por fuera de los dos pasadores y resta el ⌀ del pasador, medido (unos 4,00).</li>
+      <li><b>Sin rodamientos.</b> Con las puntas de interiores, mide del borde exterior de un asiento al borde exterior del otro y resta un ⌀ de asiento: mide los dos ⌀ y resta la media.</li>
+    </ul>
+  </section>
+
+  <section id="montaje" class="bloque">
+    <h2>Montaje paso a paso</h2>
+    <p>Es el despiece del visor al revés. Los tornillos que entran en latón o en el disco del servo llevan una gota de fijador medio (azul, tipo 243), sin que toque el plástico. Con capa de 0,2 mm, los espesores que no son múltiplo de 0,2 (1,05, 3,5, 5,5, 6,3, 7,5 y 8,5 mm) salen a la capa más cercana: mide la placa 5 en el eje del balancín (5,5 mm entre las dos caras del taladro) y el colgador, que son los que fijan la pila de ese eje.</p>
+    <ol class="pasos">
+      <li><b>Antes de empezar.</b> Quita los soportes y revisa los asientos con el ⌀ que salió de la probeta; si alguno aprieta de más, repásalo con un escariador de 9 mm. Mete primero todos los insertos térmicos, porque el calor afloja los asientos cercanos: colgador (corto), puente (3 de 4 mm), puente bajo (1 de 4 mm), balancín (B2 de 6 mm desde la cara 117,3 y B1 de 6 mm desde 121,8), manivela (M de 5 mm y S corto, los dos desde la cara exterior), tibia (T de 6 mm) y el de rodilla de cada placa del muslo (6 mm). <b>Los dos cortos no tienen fondo</b>: el del colgador atraviesa la placa de 3 mm y el del eje de la manivela desemboca en el rebaje del tornillo central. Apoya la pieza por detrás sobre una placa plana (vidrio o metal con cinta de Kapton), mete el inserto recto y déjalo enrasado.</li>
+      <li><b>Mide y corta las roscas de los tornillos de hombro.</b> Como máximo 3,0 mm en el ⌀4 × 16 (eje del balancín) y en el ⌀4 × 6 (apoyo de la manivela), 5,5 mm en los ⌀4 × 5 (6,5 bastaría salvo en M). Corta con disco o con la cortatornillos de un pelacables y repasa la punta con una lima.</li>
+      <li><b>Rodamientos.</b> Prensa los 684ZZ con el tornillo de banco empujando solo el aro exterior: 2 en cada biela, enrasados; en el buje del balancín, el n.º 1 desde la cara 113,3 hasta el labio, luego las 2 arandelas separadoras dentro del labio y el n.º 2 desde la cara 121,8; 1 en la placa 5, por el rebaje exterior hasta el labio; 1 en cada brazo de la tibia, enrasado con la cara que mira al muslo. Los 6 de las bielas y de la tibia no tienen labio que los retenga: tienen que entrar justos, con el ajuste de la probeta. Si alguno queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin que llegue a las bolas.</li>
+      <li><b>Muslo.</b> Con el servo de cadera ya en la horquilla de abducción y en su posición de referencia, atornilla las dos placas a los discos motriz y pasivo con 4 + 4 M3 avellanados. La placa interior apoya en el disco pasivo con su saliente de ⌀18 y queda a 0,5 mm de la carcasa: comprueba que gira sin rozar. Va antes que el soporte porque el colgador tapa estos tornillos.</li>
+      <li><b>Rodilla.</b> Pon la tibia abrazando el muslo: brazo interior por dentro y exterior por fuera. En cada lado va un tornillo de hombro ⌀4 × 5 desde fuera, con una arandela bajo la cabeza y otra entre el aro interior y la placa del muslo, roscado en el inserto de 6 mm. La rodilla tiene que girar libre en todo su recorrido.</li>
+      <li><b>Soporte.</b> Monta el servo de rodilla en el soporte (agujeros del ST3215 <span class="pv">por verificar</span>) y atornilla el soporte sobre el servo de cadera o la horquilla. Comprueba que el conector del servo de cadera entra en la ventana y que el cable sale sin doblarse. El colgador baja por fuera de la placa exterior del muslo, a 0,5 mm. Pon el servo de rodilla en 2048, el centro.</li>
+      <li><b>Manivela.</b> Monta el disco en el estriado de modo que la manivela quede lo más horizontal posible y apuntando hacia delante (θ1 ≈ 90°, la pose de pie). Atorníllala al disco con 4 M3 avellanados. Así la marcha usa unos 2048 ± 340 pasos, lejos del salto de 0 a 4095.</li>
+      <li><b>Bielas</b>, en el banco o ya en la pata. La corta de B1 (brazo 1) a M (manivela) y la larga de T (tibia) a B2 (brazo 2), cada ojo con un tornillo de hombro ⌀4 × 5, una arandela bajo la cabeza y otra contra la pieza. Cabezas hacia fuera.</li>
+      <li><b>Balancín en su sitio.</b> Pega con una gota de grasa una arandela en la cara del colgador y otra en la cara interior del buje de la placa 5. Lleva el balancín hasta el eje H, contra la arandela del colgador.</li>
+      <li><b>Placa 5 y ejes, en este orden.</b> El eje del balancín está apretado por los dos lados (el hombro de 16 aprieta 10 mm de metal más 5,5 de la placa 5, y la placa 5 va además atornillada al puente), así que un error de impresión entre el colgador y la placa 5 se lo comería el colgador. Pon las 3 arandelas del separador sobre la cara exterior de la manivela, en S, y encaja la placa 5 con sus 2 pasadores <b>sin atornillarla</b>. Mete el tornillo de hombro ⌀4 × 16 con su arandela desde fuera de la placa 5 y enróscalo en el inserto del colgador hasta que haga tope. Después atornilla la placa 5 con sus 4 M3 × 10 avellanados (3 al puente y 1 al puente bajo). Si al final el balancín tiene juego a lo largo del eje, suplementa con arandelas de 0,1–0,2; si se frena o el colgador se dobla al apretar los M3, sobra plástico: lija la cara interior del buje H de la placa 5. Por último, el apoyo de la manivela: ⌀4 × 6 con su arandela, por el 684 de la placa 5, hasta el inserto corto de la manivela.</li>
+      <li><b>Comprobación.</b> Con los servos sin par, mueve la pata a mano por todo el recorrido (rodilla de 45° a 145°). No debe rozar nada; lo más justo es el realce de la manivela contra el disco, a 0,85 mm. Ningún rodamiento debe crujir. Antes de darle par al servo de rodilla, pon los límites en software (abajo). Después de las primeras pruebas, vuelve a apretar los tornillos de hombro y revisa los insertos.</li>
+    </ol>
+  </section>
+
+  <section id="fusion" class="bloque">
+    <h2>Verlo en Fusion 360</h2>
+    <p>El script <code>mecanica/fusion/MecanismoRodillaD/MecanismoRodillaD.py</code> dibuja la pata DI en Fusion: las piezas impresas como sólidos con sus asientos, agujeros e insertos, los servos y sus discos como cajas, los 9 rodamientos, los 8 tornillos de hombro y las 21 arandelas, los ejes H, S, K, B2, T, B1 y M y un boceto con las barras del mecanismo.</p>
+    <ol class="pasos">
+      <li>En Fusion, abre un diseño (si ya tiene el esqueleto del script <code>EsqueletoCuadrupedo</code>, mejor: los parámetros principales se enlazan a los suyos).</li>
+      <li><b>Utilidades → Complementos → Scripts y complementos</b>. En la pestaña Scripts, pulsa <b>+</b> y elige la carpeta <code>mecanica/fusion/MecanismoRodillaD</code> del repositorio. Hay una copia en <code>%APPDATA%\Autodesk\Autodesk Fusion 360\API\Scripts\MecanismoRodillaD</code>: también encuentra el JSON del repositorio para compararse con él, si el repositorio está en <code>D:\Repos\ra-cuadrupedo</code> (<code>RUTAS_JSON_CONOCIDAS</code>); si está en otro sitio, pon la ruta en <code>RUTA_JSON</code>, al principio del script.</li>
+      <li>Selecciona <b>MecanismoRodillaD</b> y pulsa <b>Ejecutar</b>. Pide la pose: <code>de_pie</code> (la de por defecto, la que conviene para montar), <code>echado</code>, <code>recta</code> (q1 = q2 = 0, la del esqueleto; el robot no la usa) o «q1; q2» en grados, por ejemplo <code>−40,00; 77,51</code>.</li>
+      <li>El script crea el componente «Mecanismo D» (si ya existe, lo borra y lo rehace) y los parámetros de usuario <code>D_*</code> que falten (Modificar → Cambiar parámetros). Para otra pose u otras cotas, cambia los <code>D_*</code> y vuelve a ejecutarlo: las piezas no llevan uniones, se dibujan ya en la pose. <b>Los <code>D_*</code> que ya existan no se sobrescriben</b>, salvo <code>D_L1</code> y <code>D_L2</code>, que siguen siempre a <code>L1_muslo</code> y <code>L2_tibia</code> del esqueleto (o al JSON, si no están). Si el diseño se hizo con la versión de 80/85, un <code>D_RC</code> = 18 que quedó de entonces pasa solo a 20 una vez (queda marcado y el resumen lo dice); bórralo solo si quieres empezar de cero. Por defecto el script ya trae L1 = 90, L2 = 95 y r = 20, y al terminar avisa si <code>h_cadera</code> no es 0,78 · (L1 + L2).</li>
+    </ol>
+    <div class="nota">
+      <p><b>Qué comprueba al terminar.</b> El script no lee las piezas del JSON: las vuelve a calcular con los <code>D_*</code> y con constantes copiadas de <code>mecanismo_d.py</code>. Para que no diverjan sin aviso, busca <code>mecanismo_d.json</code> y compara con él las piezas que calcula con los valores por defecto (franjas en y, contornos, agujeros e insertos). Hoy coinciden: 0 diferencias, y los puntos de las tres poses a menos de 0,001 mm. También avisa si la pose cae fuera de los límites en software, si algún <code>D_*</code> difiere del JSON (entonces las comprobaciones de choques y cargas no valen) y si <code>D_rosca_hombro</code> pasa de lo que cabe en alguna unión. Si un corte de agujero falla, lo dice en la lista de problemas y no toca las piezas vecinas.</p>
+      <p><b>Qué no se pudo probar.</b> La geometría del script se probó fuera de Fusion con Python. La parte que llama a la API de Fusion (bocetos, extrusiones y cortes) no se pudo ejecutar aquí: si algo sale mal, el resumen final lo lista.</p>
+      <p><b>Para imprimir.</b> Cada pieza sale como un cuerpo: el muslo (las dos placas, el saliente, los realces y el travesaño) y la tibia salen unidos, y hay que partirlos antes de exportar el STL (la unión del travesaño a las placas está <span class="pv">por decidir</span>).</p>
+    </div>
+  </section>
+
+  <section id="calibracion" class="bloque">
+    <h2>Calibración del cero</h2>
+    <p>El servo de rodilla mueve la manivela, esta el balancín doble 1:1 y el balancín la tibia 1:1. Su ángulo es <b>θ1 = q1 + q2 + φ + β = q1 + q2 + 53,5°</b>. La orden al servo es <code>pos = k0 + σ · (q1 + q2 + 53,5°) · 4096/360</code>, con σ = +1 en las patas izquierdas y −1 en las derechas <span class="pv">por verificar en el banco</span>. La rodilla depende de q1 + q2, no de q2 solo: cada vez que se mueve la cadera hay que volver a mandar la rodilla. A cambio, el servo de cadera ya no carga el peso del servo de rodilla en la pata.</p>
+    <h3>Cero de la rodilla (k0), por pata</h3>
+    <ol class="pasos">
+      <li>Imprime una galga: un triángulo plano que encaje entre muslo y tibia a q2 = 77,5° (pose de pie). Otra opción es poner la tibia vertical (q1 + q2 = 0) con una escuadra contra el cuerpo.</li>
+      <li>Quita el par a los dos servos, lleva la pata a mano a la galga con la cadera en su referencia y lee la posición del servo de rodilla, P0.</li>
+      <li>Calcula <code>k0 = P0 − σ · θ1_ref · 4096/360</code>. De pie, θ1_ref = 91,01°; con la tibia vertical, 53,5°.</li>
+      <li>Guarda k0 en la configuración de la pata o en el offset del servo. Con cotas a ±0,1 mm el error de rodilla baja de 1,67° a 1,31°.</li>
+    </ol>
+    <h3>Corrección fina (opcional)</h3>
+    <p>Mide q2 real en 8 a 10 poses repartidas en θ y en q2 (por ejemplo q2 de unos 60, 77,5, 100, 120 y 145°, cada una con dos posiciones de cadera) con galgas o con un inclinómetro en la tibia. Ajusta por mínimos cuadrados Δq2 = c0 + c1·θ + c2·θ² + c3·q2 + c4·q2², con θ = q1 + q2 − 11,5°, y réstalo en software. Con 5 coeficientes y solo 5 o 6 medidas el ajuste casi pasa por los puntos y copia su error. En el modelo, sin error de medida, esta corrección deja 0,09° con ±0,1 mm y 0,21° con ±0,2 mm; en la práctica lo limitan la precisión de la medida (0,1–0,3° con galgas o inclinómetro) y la holgura de las uniones, que el modelo no tiene.</p>
+    <h3>Límites en software</h3>
+    <ul class="lista">
+      <li><b>q2 entre 45° y 146°.</b> La transmisión exige al menos 41,5° y el puente de la tibia toca el muslo a 147,5°.</li>
+      <li><b>q1 + q2 entre −13,5° y 86,5°</b> (θ1 de 40° a 140°). Sin choques va de −16,0° a 89,0°: por debajo, la placa 5 toca la cabeza del pasador M; por encima, la de B1 (barrido de <code>mecanismo_d.py</code> con margen de 0,5 mm, en <code>cinematica.limites</code>). Los límites de antes, −20° y 95°, solo miraban la transmisión (que aguanta de −23,5° a 96,5°) y metían las cabezas 0,5 y 1,1 mm en la placa 5. Las marchas usan de 8,3° a 67,7°. Con r = 18 el margen era menor: −9° a 82°.</li>
+      <li><b>Par del servo de rodilla en unos 1,5 N·m</b>, el par consistente medido en banco. La marcha pide 1,13 N·m estáticos. Si el servo se atasca o empuja contra un tope a su par de bloqueo (2,94 N·m), la biela larga llega a 203 N, el rodamiento n.º 2 del balancín a 324 N (s0 = 0,70 con NSK) y el exterior de la rodilla a 235 N (s0 = 0,96): esos dos pasan de C0. El impacto de 3 × no los cubre; limitar el par sí. La dirección del registro de límite de par está <span class="pv">por verificar</span>.</li>
+    </ul>
+  </section>
+
+  <section id="comprobaciones" class="bloque">
+    <h2>Comprobaciones</h2>
+    <p>Calculadas por <code>mecanismo_d.py</code> con patas de 90/95, r = 20 y robot de 2,5 kg (las cargas crecen con la masa: todo cumple hasta 2,74 kg, ver <a href="#largo">el aviso de masa</a>), en 640 poses por tipo de pata: trote de lazo propio de las 4 patas, paso estático y echado ↔ de pie, con las marchas escaladas × 1,121. El impacto de aterrizaje se toma como 3 veces lo estático, sin medir. Las cargas son las de la pata trasera, que es la que manda.</p>
+    <div class="tarjetas">
+      <section class="card">
+        <h3>Geometría</h3>
+        <dl>
+          <dt>Ancho por lado</dt><dd>131,8 mm (+22,5)</dd>
+          <dt>Abducción, tapa actual</dt><dd>26,4°</dd>
+          <dt>Abducción, tapa recortada</dt><dd>38,1°</dd>
+          <dt>Sin elevar el servo</dt><dd>28,0° · 41,6°</dd>
+          <dt>Choques (171 parejas)</dt><dd>0</dd>
+          <dt>Rodilla útil</dt><dd>q2 41,5–147°</dd>
+          <dt>q1 + q2 sin choques</dt><dd>−16,0–89,0°</dd>
+          <dt>Marchas</dt><dd>q2 59,4–145,2°</dd>
+          <dt>sen de transmisión mín.</dt><dd>0,86 · 0,72</dd>
+        </dl>
+        <p>La marcha usa unos ±8° de abducción. El límite lo pone la esquina interior de arriba del servo de rodilla contra la falda de la tapa.</p>
+      </section>
+      <section class="card">
+        <h3>Holguras más justas</h3>
+        <dl>
+          <dt>Disco de la rodilla – realce de la manivela</dt><dd>0,85 mm</dd>
+          <dt>Colgador – realce del brazo 2</dt><dd>1,46 mm</dd>
+          <dt>Muslo – puente de la tibia, echado</dt><dd>1,93 mm</dd>
+          <dt>Puente – manivela</dt><dd>2,96 mm</dd>
+          <dt>Biela larga – buje y brazo 1</dt><dd>3,44 mm</dd>
+          <dt>Placa 5 – nervio de la biela larga</dt><dd>5,43 mm</dd>
+          <dt>Placa 5 – cabeza de B1</dt><dd>5,58 mm</dd>
+        </dl>
+        <p>El puente de la tibia tocaría el muslo a q2 = 147,5°; el echado usa 145,2°.</p>
+      </section>
+      <section class="card">
+        <h3>Cargas: estático → impacto</h3>
+        <dl>
+          <dt>Biela larga (B2, T)</dt><dd>65 → 195 N</dd>
+          <dt>Biela corta (B1, M)</dt><dd>58 → 174 N</dd>
+          <dt>Rodilla, rodamiento exterior</dt><dd>68 → 205 N</dd>
+          <dt>Balancín, n.º 1 / n.º 2</dt><dd>53 → 158 / 59 → 178 N</dd>
+          <dt>Eje del balancín</dt><dd>43 → 130 N</dd>
+          <dt>Apoyo de la manivela</dt><dd>52 → 155 N</dd>
+          <dt>Par de rodilla máx.</dt><dd>1,13 N·m</dd>
+          <dt>Servo bloqueado: bielas</dt><dd>203 · 172 N</dd>
+        </dl>
+        <p>Las bielas siempre trabajan a compresión con el pie apoyado. La placa 5 se lleva el 89 % de la carga de la manivela; el disco del servo, 6,5 → 20 N. El par de impacto supuesto (3 × 1,13 = 3,38 N·m) pasa de los 2,94 N·m de bloqueo del servo.</p>
+      </section>
+      <section class="card">
+        <h3>Rodamientos 684ZZ</h3>
+        <dl>
+          <dt>Biela larga</dt><dd>s0 1,15 · <span class="mal">0,93</span></dd>
+          <dt>Biela corta</dt><dd>s0 1,29 · 1,04</dd>
+          <dt>Rodilla exterior</dt><dd>s0 1,10 · <span class="mal">0,88</span></dd>
+          <dt>Rodilla interior</dt><dd>s0 4,20 · 3,38</dd>
+          <dt>Balancín n.º 1 / n.º 2</dt><dd>s0 1,43 / 1,26 · 1,15 / 1,02</dd>
+          <dt>Apoyo de la manivela</dt><dd>s0 1,46 · 1,17</dd>
+        </dl>
+        <p>s0 = C0 / impacto con el criterio propio s0 ≥ 1: primero con C0 = 225 N (NSK 684A ZZ1), después con 181 N (684ZZ genérico de otro catálogo). Con NSK cumplen todos; con 181 N no cumplen la biela larga ni la rodilla exterior, que piden C0 ≥ 196 y 206 N. Con MR84ZZ la biela larga daría 0,71. Con el servo atascado a 2,94 N·m, el n.º 2 del balancín (324 N) y la rodilla exterior (235 N) pasan de C0 incluso con NSK: hay que limitar el par del servo. Con NSK, el robot puede pesar hasta 2,74 kg.</p>
+      </section>
+      <section class="card">
+        <h3>Pandeo y piezas impresas</h3>
+        <dl>
+          <dt>Biela larga, P_cr fuera / en el plano</dt><dd>713 / 789 N</dd>
+          <dt>Biela corta, P_cr fuera / en el plano</dt><dd>897 / 1228 N</dd>
+          <dt>Brazo 2 y balancín de la tibia</dt><dd>16,4 MPa</dd>
+          <dt>Manivela · brazo 1</dt><dd>18,0 · 14,3 MPa</dd>
+          <dt>Placa del muslo en la rodilla</dt><dd>7,8 MPa</dd>
+          <dt>Raíz de los brazos del balancín, con el alma</dt><dd>2,7 MPa<span class="sub">≤ 7 con cortes de cualquier ángulo</span></dd>
+          <dt>Colgador en trapecio</dt><dd>3,0 MPa</dd>
+          <dt>Insertos (6 mm; 5 mm en M)</dt><dd>hasta 33 MPa</dd>
+          <dt>Eje ⌀4 del balancín (acero)</dt><dd>81 MPa</dd>
+          <dt>Roscas M3 de los hombros</dt><dd>326–385 MPa</dd>
+        </dl>
+        <p>Tensiones con el impacto frente a 20 MPa en lo impreso (la mitad de 40 a lo largo de las capas) y 40 MPa de presión en los insertos. Pandeo con la carga crítica exacta de la barra de sección variable: factor 3,6 (larga) y 5,2 (corta) sobre el impacto, 3,5 y 5,2 con el servo bloqueado; la placa de 8 × 4 sola pandeaba a 104 N. Con el nervio de 80/85 (s = 14 a 70) la larga de 90 daría 472 N, factor 2,4. La raíz de los brazos del balancín se calcula ahora cortando la placa triangular que los une por el alma; calculados como brazos sueltos daban 22,7 MPa, una cota superior que no corresponde a la pieza <span class="pv">criterio por revisar</span>. Los 2,7 MPa del script son optimistas (solo cortes perpendiculares al brazo y sin la axial); con cortes de cualquier ángulo, la fuerza en la peor dirección y la axial salen 6–7 MPa, también lejos de 20. El pandeo de la biela larga cumple el factor 3 si el PETG impreso tiene E ≥ 1,64 GPa (1,71 con el servo bloqueado).</p>
+      </section>
+      <section class="card">
+        <h3>Fricción y precisión</h3>
+        <dl>
+          <dt>Fricción con rodamientos</dt><dd>0,1 % del par</dd>
+          <dt>Si fueran rótulas de plástico</dt><dd>16 %</dd>
+          <dt>Si fuera tornillo en agujero impreso</dt><dd>20 %</dd>
+          <dt>±0,1 mm en todo</dt><dd>1,67° → 1,31°</dd>
+          <dt>5 coeficientes, en el modelo</dt><dd>0,09°</dd>
+          <dt>Eje del balancín descentrado 0,1</dt><dd>0,46°</dd>
+          <dt>Resolución del ST3215</dt><dd>0,088°</dd>
+        </dl>
+        <p>Fricción recalculada para este diseño: Σ μ·F·r con la carga estática máxima de los 9 rodamientos a la vez (496 N, cota superior) frente al par de rodilla máximo (1,13 N·m), con los coeficientes de <code>rodilla_biela.py</code> (orden de magnitud, sin medir). Los 0,09° de la corrección son del modelo sin error de medida. Ninguna combinación de tolerancias hasta ±0,3 mm pierde el cierre ni baja de sen 0,65: lejos de los puntos muertos. Con r = 20 el mismo error en mm pesa menos que con 18.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="supuestos" class="bloque">
+    <h2>Supuestos y por verificar</h2>
+    <ul class="lista">
+      <li><b>Conector del ST3215.</b> El repositorio dice que sale por el extremo opuesto a la salida y pide 6 mm; por eso el servo de rodilla sube 3 mm. El STEP de SmallDog lo pone en la cara del disco pasivo, en paralelo al eje. Basta mirar un servo real: si es así, <code>ELEVACION = 0</code>, Z_K = 50,47 y la abducción vuelve a 28,0° y 41,6°, pero entonces el conector del servo de cadera sale justo donde gira la placa interior del muslo.</li>
+      <li><b>Tornillos de hombro.</b> Cabeza de ⌀8 × 3 supuesta, largos de 5, 6 y 16 y acero 12.9. Largo de rosca comprado (Elesa da 7 mm) y rosca máxima de cada unión: 3,0 en el eje del balancín y en el apoyo de la manivela, 5,5 en M y 6,5 en el resto (ver la tabla de compra).</li>
+      <li><b>Discos del ST3215.</b> 4 agujeros M3 roscados en ⌀14 (dato de SmallDog), si el disco pasivo también los tiene, la altura de la cabeza del tornillo central (rebaje de ⌀6 × 1 en la manivela; si mide 0,5 o menos, el inserto del eje de la manivela puede tener fondo) y el largo de los avellanados. Que la cara de salida sea plana fuera del disco, porque el realce de la manivela queda a 0,5 mm.</li>
+      <li><b>Montaje del ST3215 y horquilla de abducción.</b> Faltan los agujeros de montaje para fijar el soporte y el servo de rodilla, y la forma real de la horquilla, que no entra en la comprobación de choques.</li>
+      <li><b>Insertos y asientos.</b> Insertos M3 × L × 4,2 de 3, 4, 5 y 6 mm con el mismo ⌀ exterior; agujero de 4,0 (3,9 los cortos). Ajuste de los asientos de +0,05 hasta calibrarlo con la probeta (de −0,05 a +0,15). Que las arandelas 4 × 6 apoyen solo en el aro interior.</li>
+      <li><b>Capacidad de los 684ZZ genéricos.</b> NSK da C0 = 225 N y otro catálogo 181 N. Con 181 N no cumplen la biela larga (s0 = 0,93) ni la rodilla exterior (0,88), que piden C0 ≥ 196 y 206 N: para esos 3 rodamientos por pata hay que comprar una marca con C0 publicado o pedir la hoja al vendedor. El criterio s0 ≥ 1 es propio.</li>
+      <li><b>Clase de los tornillos de hombro.</b> El diseño pide acero 12.9. Con inox, A2-70 como mínimo (margen 1,17 en la rosca con el impacto); un «304» sin clase puede ser A2-50 (210 MPa) y no cumple.</li>
+      <li><b>Materiales y cargas.</b> PETG impreso con E = 2,0 GPa, 40 MPa a lo largo de las capas y 20 entre capas; cerca del servo, a 71 °C, resiste menos. El pandeo de la biela larga necesita E ≥ 1,64 GPa (1,71 con el servo bloqueado); si se mide menos, nervio más alto o más ancho. Robot de 2,5 kg con masas de las piezas supuestas (el mecanismo cumple hasta 2,74 kg; <code>esqueleto.py</code> apunta a 3,0); impacto = 3 × estático, sin medir, que en la rodilla da 3,38 N·m, más que los 2,94 N·m de bloqueo del servo. Las fuerzas horizontales del pie no entran (el reparto solo da fuerza vertical).</li>
+      <li><b>Raíz de los brazos del balancín.</b> Se juzga cortando la placa triangular que une los dos brazos por el alma del plano 1 (2,7 MPa, solo sus 4 mm de espesor y toda la fuerza como perpendicular). Es una estimación optimista: con cortes de cualquier ángulo y la axial salen 6–7 MPa, que siguen cumpliendo. Como brazo suelto daba 22,7 MPa, por encima de 20, pero eso no corresponde a la pieza. Es un cambio de criterio que conviene revisar.</li>
+      <li><b>Marchas escaladas.</b> Las cargas usan las marchas × 1,121, como <code>ajuste_marchas.py</code>. Si la marcha real no se escala, las cargas bajan alrededor de un 5 %.</li>
+      <li><b>Placa interior del muslo y disco pasivo.</b> Con las cotas del repositorio la cara del disco pasivo queda 0,55 mm dentro de la carcasa; la placa va a 0,5 mm de la carcasa con un saliente de ⌀18 × 1,05 hasta el disco. Hay que medir un ST3215 real: si la carcasa no es simétrica de 35 mm, corregir <code>SV_H</code> o <code>CARA_PAS</code>, y el hueco de la carcasa alrededor del disco tiene que medir más de ⌀18.</li>
+      <li><b>Tapa del cuerpo.</b> Las regiones del cuerpo están simplificadas; con la tapa recortada hay que comprobar además los condensadores del hub, que llegan a z = 40.</li>
+      <li><b>Firmware.</b> Signo σ de la orden de rodilla y dirección del registro de límite de par.</li>
+      <li><b>Impresión.</b> Temperaturas del PETG, nombre de la compensación XY en Creality Print, soporte de canto (soportes bajo el colgador y la punta de H), tibia de una pieza o partida y unión del travesaño a las placas del muslo.</li>
+      <li><b>Compra.</b> Precio, envío, tienda, nota y variantes de cada anuncio.</li>
+    </ul>
+    <div class="nota">
+      <p><b>De dónde sale el modelo.</b> <code>mecanica/mecanismo_d.py</code> escribe <code>mecanismo_d.json</code>, que esta página lleva incrustado. Cada pieza es la envolvente de sus círculos y rectángulos en el plano de la pata, extruida en su franja de y, con los agujeros, rebajes e insertos del JSON. El script de Fusion 360 no lee el JSON: vuelve a calcular las mismas piezas y se compara con él al ejecutarse (ver <a href="#fusion">Verlo en Fusion 360</a>). Las roscas de los tornillos de hombro se dibujan con su largo máximo (<code>rosca_max_mm</code>). La ventana del conector no se dibuja en el visor. Planos acotados: <code>fig/mecanismo_d_piezas.png</code>; cargas: <code>fig/mecanismo_d_cargas.png</code>.</p>
+      <p><b>Animaciones.</b> El trote es el de lazo propio de <code>marchas/ajuste_marchas.py</code> escalado × 1,121 (0,95 s por ciclo, 17,9 cm/s) y el echado va del pie a 55,5 mm bajo la cadera hasta 144,3 mm. La pose recta (q1 = q2 = 0) es la referencia de modelado del esqueleto de Fusion: no choca, pero la etapa 2 queda al otro lado de su punto de cambio (q2 = 11,5°), así que el robot no la usa.</p>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script type="application/json" id="datos">{"parametros":{"L1":90,"L2":95,"r_pie":13,"RC":20,"phi":-11.5,"beta_delantera":65,"Z_K":53.47,"cabeza_hombro":{"D":8,"k":3},"arandela":{"d":4,"D":6,"t":0.5},"nervio_biela_larga":{"s0":14,"s1":80,"medio_ancho":1.5,"alto":6},"ensanche_biela_larga":{"s0":20,"s1":74,"rampa":4,"medio_ancho":5},"C0_generico_684":181,"escala_marchas":1.121,"y_pata":85},"ejes":{"abduccion":{"dir":"x","y":45,"z":0},"cadera":{"dir":"y","x":100,"z":-30},"servo_rodilla":{"dir":"y","x":100,"z":23.47},"rodilla_recta":[100,-120],"rodilla_de_pie":[42.15,-98.945],"rodilla_echado":[12.119,-49.417]},"poses":{"de_pie":{"q1":-39.999,"q2":77.512},"recta":{"q1":0,"q2":0},"echado":{"q1":-77.541,"q2":145.218}},"trayectorias":{"trote_DI":{"columnas":["t (s)","q1 (°)","q2 (°)"],"periodo":0.95,"datos":[[0,-53.23,71.092],[0.024,-54.114,70.894],[0.048,-55.522,72.548],[0.071,-57.21,75.941],[0.095,-58.914,80.524],[0.119,-60.296,85.681],[0.142,-61.013,90.826],[0.166,-60.765,95.438],[0.19,-59.346,99.077],[0.214,-56.694,101.398],[0.237,-52.916,102.175],[0.261,-48.281,101.331],[0.285,-43.141,98.95],[0.309,-37.86,95.263],[0.333,-33.577,91.441],[0.356,-28.812,86.336],[0.38,-24.69,81.15],[0.404,-21.473,76.462],[0.427,-19.452,72.887],[0.451,-18.931,70.991],[0.475,-20.163,71.141],[0.499,-22.388,72.373],[0.522,-24.566,73.47],[0.546,-26.697,74.431],[0.57,-28.777,75.259],[0.594,-30.807,75.957],[0.618,-32.783,76.524],[0.641,-34.387,76.899],[0.665,-36.26,77.231],[0.689,-38.072,77.435],[0.713,-39.821,77.512],[0.736,-41.504,77.461],[0.76,-43.117,77.284],[0.784,-44.659,76.978],[0.807,-46.124,76.545],[0.831,-47.512,75.983],[0.855,-48.817,75.291],[0.879,-50.037,74.468],[0.902,-51.169,73.512],[0.926,-52.209,72.421]]},"echado_de_pie":{"columnas":["altura/(L1+L2)","q1 (°)","q2 (°)"],"datos":[[0.3,-77.541,145.218],[0.324,-75.684,142.312],[0.348,-73.868,139.383],[0.372,-72.082,136.427],[0.396,-70.315,133.44],[0.42,-68.56,130.421],[0.444,-66.811,127.366],[0.468,-65.061,124.27],[0.492,-63.307,121.13],[0.516,-61.543,117.941],[0.54,-59.764,114.698],[0.564,-57.966,111.396],[0.588,-56.145,108.027],[0.612,-54.295,104.586],[0.636,-52.411,101.062],[0.66,-50.488,97.448],[0.684,-48.518,93.731],[0.708,-46.494,89.897],[0.732,-44.407,85.93],[0.756,-42.247,81.811],[0.78,-39.999,77.512]]}},"piezas":[{"id":"servo_cadera","nombre":"Servo de cadera ST3215","grupo":"fijo","clase":"servo","tipo":"comprada","material":"servo","y0":67.5,"y1":102.5,"contorno":[{"rects":[[-12.36,12.36,-10.11,35.11]]}],"agujeros":[],"insertos":[]},{"id":"disco_cadera","nombre":"Disco motriz del servo de cadera","grupo":"fijo","clase":"disco","tipo":"comprada","material":"aluminio","y0":102.5,"y1":105.3,"contorno":[{"circulos":[[0,0,9.6]]}],"agujeros":[],"insertos":[]},{"id":"servo_rodilla","nombre":"Servo de rodilla ST3215 (echado)","grupo":"fijo","clase":"servo","tipo":"comprada","material":"servo","y0":80,"y1":115,"contorno":[{"rects":[[-35.11,10.11,41.11,65.83]]}],"agujeros":[],"insertos":[]},{"id":"disco_rodilla","nombre":"Disco motriz del servo de rodilla","grupo":"fijo","clase":"disco","tipo":"comprada","material":"aluminio","y0":115,"y1":117.8,"contorno":[{"circulos":[[0,53.47,9.6]]}],"agujeros":[],"insertos":[]},{"id":"soporte_base","nombre":"Soporte · base sobre el servo de cadera","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":67.5,"y1":115,"contorno":[{"rects":[[-35.11,12.36,35.11,38.11]]}],"agujeros":[{"tipo":"ventana","funcion":"paso del conector del servo de cadera (POR VERIFICAR su posición): atraviesa la base, el realce y el pie de la pared hasta el servo de rodilla","x_r":[-10.36,10.36],"y":[71.5,98.5],"z_r":[34.61,41.11]}],"insertos":[]},{"id":"soporte_realce","nombre":"Soporte · realce bajo el servo de rodilla","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":80,"y1":115,"contorno":[{"rects":[[-35.11,10.11,38.11,41.11]]}],"agujeros":[],"insertos":[]},{"id":"soporte_pared","nombre":"Soporte · pared interior del servo de rodilla","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":77,"y1":80,"contorno":[{"rects":[[-35.11,10.11,38.11,53.47]]}],"agujeros":[],"insertos":[]},{"id":"colgador","nombre":"Soporte · colgador (apoyo interior del eje del balancín)","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":109.8,"y1":112.8,"contorno":[{"circulos":[[0,0,6.5]],"rects":[[-30,10,34.11,38.11]]}],"agujeros":[],"insertos":[{"centro":[0,0],"rosca":"M3","agujero_D":3.9,"largo":3,"cara_y":112.8,"D_ext":4.2,"profundidad":3,"fondo":0,"nota":"pasante: el colgador mide 3,0 mm. Meterlo con una placa plana de apoyo por detrás y dejarlo enrasado."}]},{"id":"colgador_resalte","nombre":"Colgador · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"fijo","clase":"cabeza","tipo":"comprada","material":"acero","y0":112.8,"y1":113.3,"contorno":[{"circulos":[[0,0,3]]}],"agujeros":[],"insertos":[]},{"id":"puente","nombre":"Soporte · puente hasta la placa exterior","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":115,"y1":126.8,"contorno":[{"rects":[[-35.11,-14,35.11,65.83]]}],"agujeros":[],"insertos":[{"centro":[-30,42.11],"rosca":"M3","agujero_D":4,"largo":4,"cara_y":126.8,"D_ext":4.2,"profundidad":4.5},{"centro":[-19,42.11],"rosca":"M3","agujero_D":4,"largo":4,"cara_y":126.8,"D_ext":4.2,"profundidad":4.5},{"centro":[-24.5,60.47],"rosca":"M3","agujero_D":4,"largo":4,"cara_y":126.8,"D_ext":4.2,"profundidad":4.5}]},{"id":"puente_bajo","nombre":"Soporte · puente bajo (une puente, colgador y base por detrás)","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":109.8,"y1":126.8,"contorno":[{"rects":[[-35.11,-14,12,38.11]]}],"agujeros":[],"insertos":[{"centro":[-19,24],"rosca":"M3","agujero_D":4,"largo":4,"cara_y":126.8,"D_ext":4.2,"profundidad":4.5}]},{"id":"placa5","nombre":"Placa exterior (placa 5)","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":126.8,"y1":130.8,"contorno":[{"circulos":[[0,53.47,7.5],[0,0,7.5]],"rects":[[-35.11,-14,35.11,65.83]]}],"agujeros":[{"centro":[0,0],"D":4,"y0":122.8,"y1":128.3,"funcion":"hombro del eje fijo del balancín doble (ajustado)"},{"centro":[0,0],"D":9.5,"y0":128.3,"y1":131.8,"funcion":"rebaje de la cabeza del eje"},{"centro":[0,53.47],"D":9.05,"y0":123.3,"y1":127.3,"funcion":"apoyo exterior de la manivela (684ZZ a presión, ⌀ = 9.0 + ajuste)"},{"centro":[0,53.47],"D":6.6,"y0":122.8,"y1":123.3,"funcion":"labio interior que retiene el 684"},{"centro":[0,53.47],"D":9.5,"y0":127.3,"y1":130.8,"funcion":"rebaje de la cabeza del tornillo del apoyo"},{"centro":[-30,42.11],"D":3.4,"funcion":"M3 avellanado al puente"},{"centro":[-19,42.11],"D":3.4,"funcion":"M3 avellanado al puente"},{"centro":[-24.5,60.47],"D":3.4,"funcion":"M3 avellanado al puente"},{"centro":[-19,24],"D":3.4,"funcion":"M3 avellanado al puente"}],"insertos":[]},{"id":"placa5_buje_S","nombre":"Placa 5 · buje del apoyo de la manivela","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":122.8,"y1":126.8,"contorno":[{"circulos":[[0,53.47,7]]}],"agujeros":[],"insertos":[]},{"id":"placa5_buje_H","nombre":"Placa 5 · buje del eje del balancín doble","grupo":"fijo","clase":"soporte","tipo":"impresa","material":"PETG","y0":122.8,"y1":126.8,"contorno":[{"circulos":[[0,0,7]]}],"agujeros":[],"insertos":[]},{"id":"placa5_resalte_H","nombre":"Placa 5 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"fijo","clase":"cabeza","tipo":"comprada","material":"acero","y0":122.3,"y1":122.8,"contorno":[{"circulos":[[0,0,3]]}],"agujeros":[],"insertos":[]},{"id":"placa5_buje_H_ext","nombre":"Placa 5 · cabeza del eje que asoma (sin realce impreso)","grupo":"fijo","clase":"cabeza","tipo":"comprada","material":"acero","y0":130.8,"y1":131.8,"contorno":[{"circulos":[[0,0,7]]}],"agujeros":[],"insertos":[]},{"id":"muslo_placa_int","nombre":"Muslo · placa interior","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":63,"y1":67,"contorno":[{"circulos":[[0,0,14],[90,0,8]]}],"agujeros":[{"centro":[0,0],"D":6,"funcion":"paso del tornillo central del disco (POR VERIFICAR su cabeza)"},{"centro":[4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (cabeza enrasada)"},{"centro":[-4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (cabeza enrasada)"},{"centro":[-4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (cabeza enrasada)"},{"centro":[4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (cabeza enrasada)"}],"insertos":[{"centro":[90,0],"rosca":"M3","agujero_D":4,"largo":6,"cara_y":63,"D_ext":4.2,"profundidad":6.5}]},{"id":"muslo_placa_ext","nombre":"Muslo · placa exterior","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":105.3,"y1":109.3,"contorno":[{"circulos":[[0,0,14],[90,0,8]]}],"agujeros":[{"centro":[0,0],"D":6,"funcion":"paso del tornillo central del disco (POR VERIFICAR su cabeza)"},{"centro":[4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz (cabeza enrasada)"},{"centro":[-4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz (cabeza enrasada)"},{"centro":[-4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz (cabeza enrasada)"},{"centro":[4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz (cabeza enrasada)"}],"insertos":[{"centro":[90,0],"rosca":"M3","agujero_D":4,"largo":6,"cara_y":109.3,"D_ext":4.2,"profundidad":6.5}]},{"id":"muslo_saliente_int","nombre":"Muslo · saliente ⌀18 de la placa interior sobre el disco pasivo","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":67,"y1":68.05,"contorno":[{"circulos":[[0,0,9]]}],"agujeros":[{"centro":[0,0],"D":6,"funcion":"paso del tornillo central del disco pasivo (POR VERIFICAR su cabeza)"},{"centro":[4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (sigue de la placa)"},{"centro":[-4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (sigue de la placa)"},{"centro":[-4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (sigue de la placa)"},{"centro":[4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco pasivo (sigue de la placa)"}],"insertos":[]},{"id":"muslo_realce_ext","nombre":"Muslo · realce exterior junto a la rodilla","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":101.3,"y1":105.3,"contorno":[{"circulos":[[48,0,8],[90,0,8]]}],"agujeros":[],"insertos":[]},{"id":"muslo_realce_int","nombre":"Muslo · realce interior junto a la rodilla","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":67,"y1":71,"contorno":[{"circulos":[[48,0,8],[90,0,8]]}],"agujeros":[],"insertos":[]},{"id":"muslo_travesano","nombre":"Muslo · travesaño trasero","grupo":"muslo","clase":"muslo","tipo":"impresa","material":"PETG","y0":67,"y1":105.3,"contorno":[{"rects":[[24,66,-9,-3]]}],"agujeros":[],"insertos":[]},{"id":"tibia_brazo_ext","nombre":"Tibia · brazo exterior con su balancín","grupo":"tibia","clase":"tibia","tipo":"impresa","material":"PETG","y0":109.8,"y1":117.3,"contorno":[{"circulos":[[0,0,8],[19.598,-3.987,5.5]],"rects":[[0,36,-7,7]]}],"agujeros":[{"centro":[0,0],"D":9.05,"y0":109.8,"y1":113.8,"funcion":"rodilla (684ZZ a presión, ⌀ = 9.0 + ajuste)"},{"centro":[0,0],"D":9.5,"y0":113.8,"y1":117.3,"funcion":"rebaje de la cabeza (enrasada)"}],"insertos":[{"centro":[19.598,-3.987],"rosca":"M3","agujero_D":4,"largo":6,"cara_y":117.3,"D_ext":4.2,"profundidad":6.5}]},{"id":"tibia_brazo_int","nombre":"Tibia · brazo interior","grupo":"tibia","clase":"tibia","tipo":"impresa","material":"PETG","y0":58.5,"y1":62.5,"contorno":[{"circulos":[[0,0,8]],"rects":[[0,36,-7,7]]}],"agujeros":[{"centro":[0,0],"D":9.05,"y0":58.5,"y1":62.5,"funcion":"rodilla (684ZZ a presión, ⌀ = 9.0 + ajuste)"}],"insertos":[]},{"id":"tibia_union","nombre":"Tibia · puente entre brazos y tubo","grupo":"tibia","clase":"tibia","tipo":"impresa","material":"PETG","y0":58.5,"y1":117.3,"contorno":[{"rects":[[36,42,-10,10]]}],"agujeros":[],"insertos":[]},{"id":"tibia_tubo","nombre":"Tibia · tubo","grupo":"tibia","clase":"tibia","tipo":"impresa","material":"PETG","y0":75,"y1":95,"contorno":[{"poligono":[[36,-10],[86,-6.5],[86,6.5],[36,10]]}],"agujeros":[],"insertos":[]},{"id":"pie","nombre":"Pie de TPU ⌀26","grupo":"tibia","clase":"pie","tipo":"impresa","material":"TPU","y0":72,"y1":98,"contorno":[{"circulos":[[95,0,13]]}],"agujeros":[],"insertos":[]},{"id":"tibia_resalte_T","nombre":"Tibia · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"tibia","clase":"cabeza","tipo":"comprada","material":"acero","y0":117.3,"y1":117.8,"contorno":[{"circulos":[[19.598,-3.987,3]]}],"agujeros":[],"insertos":[]},{"id":"cabeza_T","nombre":"Cabeza del pasador T","grupo":"tibia","clase":"cabeza","tipo":"comprada","material":"acero","y0":122.3,"y1":125.3,"contorno":[{"circulos":[[19.598,-3.987,4]]}],"agujeros":[],"insertos":[]},{"id":"balancin_buje","nombre":"Balancín doble · buje","grupo":"balancin","clase":"balancin","tipo":"impresa","material":"PETG","y0":113.3,"y1":121.8,"contorno":[{"circulos":[[0,0,7]]}],"agujeros":[{"centro":[0,0],"D":9.05,"y0":113.3,"y1":117.3,"funcion":"eje del balancín doble (684ZZ a presión, ⌀ = 9.0 + ajuste)"},{"centro":[0,0],"D":6.6,"y0":117.3,"y1":118.3,"funcion":"labio entre rodamientos"},{"centro":[0,0],"D":9.05,"y0":118.3,"y1":121.8,"funcion":"eje del balancín doble; el 684 asoma 0,5 mm (684ZZ a presión, ⌀ = 9.0 + ajuste)"}],"insertos":[]},{"id":"balancin_brazo2","nombre":"Balancín doble · plano 1: brazo 2 (a la biela larga) y alma hasta el brazo 1","grupo":"balancin","clase":"balancin","tipo":"impresa","material":"PETG","y0":113.3,"y1":117.3,"contorno":[{"circulos":[[0,0,7],[20,0,5.5],[8.452,18.126,5.5]]}],"agujeros":[],"insertos":[{"centro":[20,0],"rosca":"M3","agujero_D":4,"largo":6,"cara_y":117.3,"D_ext":4.2,"profundidad":6.5}]},{"id":"balancin_realce2","nombre":"Balancín doble · realce del brazo 2 (hacia dentro)","grupo":"balancin","clase":"balancin","tipo":"impresa","material":"PETG","y0":109.8,"y1":113.3,"contorno":[{"circulos":[[13,0,5],[20,0,5.5]]}],"agujeros":[],"insertos":[]},{"id":"balancin_brazo1","nombre":"Balancín doble · brazo 1 (a la biela corta, β = 65°)","grupo":"balancin","clase":"balancin","tipo":"impresa","material":"PETG","y0":117.3,"y1":121.8,"contorno":[{"circulos":[[0,0,7],[8.452,18.126,5.5]]}],"agujeros":[],"insertos":[{"centro":[8.452,18.126],"rosca":"M3","agujero_D":4,"largo":6,"cara_y":121.8,"D_ext":4.2,"profundidad":6.5}]},{"id":"balancin_resalte_B2","nombre":"Balancín · B2 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"balancin","clase":"cabeza","tipo":"comprada","material":"acero","y0":117.3,"y1":117.8,"contorno":[{"circulos":[[20,0,3]]}],"agujeros":[],"insertos":[]},{"id":"balancin_resalte_B1","nombre":"Balancín · B1 · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"balancin","clase":"cabeza","tipo":"comprada","material":"acero","y0":121.8,"y1":122.3,"contorno":[{"circulos":[[8.452,18.126,3]]}],"agujeros":[],"insertos":[]},{"id":"cabeza_B2","nombre":"Cabeza del pasador B2","grupo":"balancin","clase":"cabeza","tipo":"comprada","material":"acero","y0":122.3,"y1":125.3,"contorno":[{"circulos":[[20,0,4]]}],"agujeros":[],"insertos":[]},{"id":"cabeza_B1","nombre":"Cabeza del pasador B1","grupo":"balancin","clase":"cabeza","tipo":"comprada","material":"acero","y0":126.8,"y1":129.8,"contorno":[{"circulos":[[8.452,18.126,4]]}],"agujeros":[],"insertos":[]},{"id":"manivela","nombre":"Manivela del servo de rodilla","grupo":"manivela","clase":"manivela","tipo":"impresa","material":"PETG","y0":117.8,"y1":121.8,"contorno":[{"circulos":[[0,0,11],[20,0,5.5]]}],"agujeros":[{"centro":[4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz"},{"centro":[-4.95,4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz"},{"centro":[-4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz"},{"centro":[4.95,-4.95],"D":3.4,"funcion":"M3 avellanado al disco motriz"},{"centro":[0,0],"D":6,"y0":117.8,"y1":118.8,"funcion":"rebaje para la cabeza del tornillo central del disco (POR VERIFICAR)"}],"insertos":[{"centro":[20,0],"rosca":"M3","agujero_D":4,"largo":5,"cara_y":121.8,"D_ext":4.2,"profundidad":5.5},{"centro":[0,0],"rosca":"M3","agujero_D":3.9,"largo":3,"cara_y":121.8,"D_ext":4.2,"profundidad":3,"fondo":0,"nota":"sin fondo: el agujero desemboca en el rebaje del tornillo central. Meterlo con una placa plana de apoyo por la cara del disco y dejarlo enrasado."}]},{"id":"manivela_realce","nombre":"Manivela · realce del brazo (hacia el servo)","grupo":"manivela","clase":"manivela","tipo":"impresa","material":"PETG","y0":115.5,"y1":117.8,"contorno":[{"circulos":[[15,0,4.5],[20,0,5.5]]}],"agujeros":[],"insertos":[]},{"id":"manivela_cubo","nombre":"Manivela · separador del apoyo: 2 arandelas 4×6×0,5 (antes cubo impreso)","grupo":"manivela","clase":"cabeza","tipo":"comprada","material":"acero","y0":121.8,"y1":122.8,"contorno":[{"circulos":[[0,0,4]]}],"agujeros":[],"insertos":[]},{"id":"manivela_resalte","nombre":"Manivela · apoyo · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"manivela","clase":"cabeza","tipo":"comprada","material":"acero","y0":122.8,"y1":123.3,"contorno":[{"circulos":[[0,0,3]]}],"agujeros":[],"insertos":[]},{"id":"manivela_resalte_M","nombre":"Manivela · M · arandela 4×6×0,5 (apoya el aro interior; antes resalte impreso)","grupo":"manivela","clase":"cabeza","tipo":"comprada","material":"acero","y0":121.8,"y1":122.3,"contorno":[{"circulos":[[20,0,3]]}],"agujeros":[],"insertos":[]},{"id":"cabeza_M","nombre":"Cabeza del pasador M","grupo":"manivela","clase":"cabeza","tipo":"comprada","material":"acero","y0":126.8,"y1":129.8,"contorno":[{"circulos":[[20,0,4]]}],"agujeros":[],"insertos":[]},{"id":"biela_larga","nombre":"Biela larga (90)","grupo":"biela_larga","clase":"biela","tipo":"impresa","material":"PETG","y0":117.8,"y1":121.8,"contorno":[{"circulos":[[0,0,6.5]]},{"circulos":[[90,0,6.5]]},{"rects":[[0,90,-4,4]]},{"poligono":[[16,-4],[20,-5],[74,-5],[78,-4],[78,4],[74,5],[20,5],[16,4]]}],"agujeros":[{"centro":[0,0],"D":9.05,"y0":117.8,"y1":121.8,"funcion":"ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"},{"centro":[90,0],"D":9.05,"y0":117.8,"y1":121.8,"funcion":"ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"}],"insertos":[]},{"id":"biela_larga_nervio","nombre":"Biela larga · nervio contra el pandeo","grupo":"biela_larga","clase":"biela","tipo":"impresa","material":"PETG","y0":121.8,"y1":127.8,"contorno":[{"rects":[[14,80,-1.5,1.5]]}],"agujeros":[],"insertos":[]},{"id":"biela_corta","nombre":"Biela corta (53,47)","grupo":"biela_corta","clase":"biela","tipo":"impresa","material":"PETG","y0":122.3,"y1":126.3,"contorno":[{"circulos":[[0,0,6.5]]},{"circulos":[[53.47,0,6.5]]},{"rects":[[0,53.47,-4,4]]}],"agujeros":[{"centro":[0,0],"D":9.05,"y0":122.3,"y1":126.3,"funcion":"ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"},{"centro":[53.47,0],"D":9.05,"y0":122.3,"y1":126.3,"funcion":"ojo de biela (684ZZ a presión, ⌀ = 9.0 + ajuste)"}],"insertos":[]},{"id":"biela_corta_nervio","nombre":"Biela corta · nervio contra el pandeo","grupo":"biela_corta","clase":"biela","tipo":"impresa","material":"PETG","y0":126.3,"y1":129.8,"contorno":[{"rects":[[10,43.47,-1.5,1.5]]}],"agujeros":[],"insertos":[]}],"uniones":[{"id":"U_rodilla_ext","nombre":"Rodilla, lado exterior","piezas":["muslo_placa_ext","tibia_brazo_ext"],"eje":"K","rodamiento":"684ZZ en el brazo exterior de la tibia","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":6.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 largo (6 mm) en la placa exterior del muslo (8 mm con el realce)","pila":{"resalte":[109.3,109.8],"rodamiento":[109.8,113.8],"arandela":[113.8,114.3],"cabeza":[114.3,117.3]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."},{"id":"U_rodilla_int","nombre":"Rodilla, lado interior","piezas":["muslo_placa_int","tibia_brazo_int"],"eje":"K","rodamiento":"684ZZ en el brazo interior de la tibia","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":6.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 largo (6 mm) en la placa interior del muslo (8 mm con el realce)","pila":{"resalte":[62.5,63],"rodamiento":[58.5,62.5],"arandela":[58,58.5],"cabeza":[55,58]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."},{"id":"U_eje_balancin","nombre":"Eje fijo del balancín doble (coaxial con la cadera)","piezas":["colgador","balancin_buje","placa5"],"eje":"H","rodamiento":"2 × 684ZZ en el buje del balancín doble","tornillo":"ISO 7379 ⌀4 × 16 (rosca M3)","hombro":16,"rosca_max_mm":3,"arandelas":"5 × 4×6×0,5: contra el colgador, 2 de separador entre rodamientos, contra la placa 5 y bajo la cabeza","inserto":"M3 corto (3 mm) en el colgador, pasante","pila":{"resalte_colgador":[112.8,113.3],"rodamiento_1":[113.3,117.3],"separador":[117.3,118.3],"rodamiento_2":[118.3,122.3],"resalte_placa5":[122.3,122.8],"taladro_placa5":[122.8,128.3],"arandela":[128.3,128.8],"cabeza":[128.8,131.8]},"nota":"Se mete desde fuera por la placa 5 y rosca en el colgador: el eje queda apoyado en los dos lados. Fijador de roscas medio. Rosca ≤ 3,0 mm: más larga sale del colgador hacia la placa exterior del muslo (que gira a 0,5 mm), justo frente a su paso ⌀6, donde está la cabeza del tornillo central del disco de cadera. El eje está sobredeterminado (el hombro aprieta 16 mm de pila en serie: 10 de metal y 5,5 de la placa 5, que además va atornillada al puente): apretar primero este tornillo con la placa 5 suelta y después sus 4 M3; si queda juego axial, suplementar con arandelas de 0,1–0,2."},{"id":"U_apoyo_manivela","nombre":"Apoyo exterior de la manivela (segundo apoyo)","piezas":["manivela","placa5"],"eje":"S","rodamiento":"684ZZ en la placa 5","tornillo":"ISO 7379 ⌀4 × 6 (rosca M3)","hombro":6,"rosca_max_mm":3,"arandelas":"4 × 4×6×0,5: 3 de separador entre la manivela y el aro interior, 1 bajo la cabeza","inserto":"M3 corto (3 mm) en el eje de la manivela, desde su cara exterior","pila":{"cubo":[121.8,122.8],"resalte":[122.8,123.3],"rodamiento":[123.3,127.3],"arandela":[127.3,127.8],"cabeza":[127.8,130.8],"labio":[122.8,123.3]},"nota":"El tornillo gira con la manivela; el aro exterior queda fijo en la placa 5. Rosca ≤ 3,0 mm: no debe tocar la cabeza del tornillo central del disco (POR VERIFICAR su alto)."},{"id":"U_manivela_disco","nombre":"Manivela al disco motriz del servo de rodilla","piezas":["manivela","disco_rodilla"],"eje":"S","tornillo":"4 × M3 avellanado DIN 7991 (largo POR VERIFICAR según la rosca del disco)","nota":"Deja libre el tornillo central del disco."},{"id":"U_muslo_discos","nombre":"Placas del muslo a los discos del servo de cadera","piezas":["muslo_placa_ext","muslo_placa_int","disco_cadera"],"eje":"H","tornillo":"4 + 4 × M3 avellanado DIN 7991 (POR VERIFICAR rosca y agujeros del disco pasivo)","nota":"Cabezas enrasadas: el colgador pasa a 0,5 mm. La placa interior queda a 0,5 mm de la carcasa y apoya en el disco pasivo con su saliente de ⌀18 × 1,05: sus avellanados pasan 1 mm más de plástico que los de la placa exterior."},{"id":"U_B2","nombre":"Biela larga – brazo 2 del balancín doble","piezas":["biela_larga","balancin_brazo2"],"eje":"B2","rodamiento":"684ZZ en la biela","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":6.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 largo (6 mm) en el brazo 2 (7,5 mm de grueso con el realce)","pila":{"resalte":[117.3,117.8],"rodamiento":[117.8,121.8],"arandela":[121.8,122.3],"cabeza":[122.3,125.3]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."},{"id":"U_T","nombre":"Biela larga – balancín de la tibia","piezas":["biela_larga","tibia_brazo_ext"],"eje":"T","rodamiento":"684ZZ en la biela","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":6.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 largo (6 mm) en el brazo exterior de la tibia","pila":{"resalte":[117.3,117.8],"rodamiento":[117.8,121.8],"arandela":[121.8,122.3],"cabeza":[122.3,125.3]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."},{"id":"U_B1","nombre":"Biela corta – brazo 1 del balancín doble","piezas":["biela_corta","balancin_brazo1"],"eje":"B1","rodamiento":"684ZZ en la biela","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":6.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 largo (6 mm) en el brazo 1 (8,5 mm con el alma)","pila":{"resalte":[121.8,122.3],"rodamiento":[122.3,126.3],"arandela":[126.3,126.8],"cabeza":[126.8,129.8]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes."},{"id":"U_M","nombre":"Biela corta – manivela","piezas":["biela_corta","manivela"],"eje":"M","rodamiento":"684ZZ en la biela","tornillo":"ISO 7379 ⌀4 × 5 (rosca M3)","hombro":5,"rosca_max_mm":5.5,"arandelas":"2 × 4×6×0,5: una bajo la cabeza y otra entre el aro interior y la pieza (en lugar del resalte impreso)","inserto":"M3 de 5 mm en la manivela (6,3 mm de grueso con el realce)","pila":{"resalte":[121.8,122.3],"rodamiento":[122.3,126.3],"arandela":[126.3,126.8],"cabeza":[126.8,129.8]},"nota":"El rodamiento va a presión en PETG, sin labio, con el ajuste elegido en la probeta. Si queda flojo, una gota de cianoacrilato o de epoxi en el asiento, sin tocar los blindajes. Rosca ≤ 5,5 mm: detrás está la carcasa del servo de rodilla."},{"id":"U_placa5_puente","nombre":"Placa 5 al puente del soporte","piezas":["placa5","puente","puente_bajo"],"tornillo":"4 × M3×10 avellanado DIN 7991","inserto":"4 × M3 (4 mm): 3 en el puente y 1 en el puente bajo","nota":"Más 2 pasadores impresos de ⌀3 para repetir la posición al desmontar."},{"id":"U_soporte","nombre":"Soporte a la horquilla de abducción / servo de cadera, y servo de rodilla al soporte","piezas":["soporte_base","servo_cadera","servo_rodilla"],"tornillo":"POR VERIFICAR: agujeros de montaje del ST3215 (M2 o M3) y forma de la horquilla de abducción"}],"rodamientos":[{"clave":"biela_larga","union":"Pasadores B2 y T (biela larga)","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":65.09,"P_impacto":195.27,"s0":1.15,"cumple":true,"P_bloqueo":203.39,"C0_requerido":195.27,"s0_bloqueo":1.11,"masa_limite":2.88,"s0_con_MR84ZZ":0.71,"C0_generico":181,"s0_C0_generico":0.93,"cumple_C0_generico":false,"masa_limite_C0_generico":2.32},{"clave":"biela_corta","union":"Pasadores B1 y M (biela corta)","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":58.07,"P_impacto":174.21,"s0":1.29,"cumple":true,"P_bloqueo":171.82,"C0_requerido":174.21,"s0_bloqueo":1.31,"masa_limite":3.23,"s0_con_MR84ZZ":0.8,"C0_generico":181,"s0_C0_generico":1.04,"cumple_C0_generico":true,"masa_limite_C0_generico":2.6},{"clave":"rodilla_ext","union":"Rodilla, rodamiento exterior","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":68.45,"P_impacto":205.36,"s0":1.1,"cumple":true,"P_bloqueo":235.11,"C0_requerido":205.36,"s0_bloqueo":0.96,"masa_limite":2.74,"C0_generico":181,"s0_C0_generico":0.88,"cumple_C0_generico":false,"masa_limite_C0_generico":2.2},{"clave":"rodilla_int","union":"Rodilla, rodamiento interior","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":17.84,"P_impacto":53.53,"s0":4.2,"cumple":true,"P_bloqueo":null,"C0_requerido":53.53,"s0_bloqueo":null,"masa_limite":10.51,"C0_generico":181,"s0_C0_generico":3.38,"cumple_C0_generico":true,"masa_limite_C0_generico":8.45},{"clave":"buje_1","union":"Balancín doble, rodamiento n.º 1","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":52.6,"P_impacto":157.81,"s0":1.43,"cumple":true,"P_bloqueo":146.3,"C0_requerido":157.81,"s0_bloqueo":1.54,"masa_limite":3.56,"C0_generico":181,"s0_C0_generico":1.15,"cumple_C0_generico":true,"masa_limite_C0_generico":2.87},{"clave":"buje_2","union":"Balancín doble, rodamiento n.º 2","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":59.31,"P_impacto":177.93,"s0":1.26,"cumple":true,"P_bloqueo":323.62,"C0_requerido":177.93,"s0_bloqueo":0.7,"masa_limite":3.16,"C0_generico":181,"s0_C0_generico":1.02,"cumple_C0_generico":true,"masa_limite_C0_generico":2.54},{"clave":"placa5_S","union":"Apoyo de la manivela (684 en la placa 5)","rodamiento":"684ZZ","C0":225,"Cr":705,"P_estatica":51.54,"P_impacto":154.63,"s0":1.46,"cumple":true,"P_bloqueo":152.51,"C0_requerido":154.63,"s0_bloqueo":1.48,"masa_limite":3.64,"C0_generico":181,"s0_C0_generico":1.17,"cumple_C0_generico":true,"masa_limite_C0_generico":2.93}],"envolvente":{"biela_larga":{"nombre":"Pasadores B2 y T (biela larga)","estatica":65.1,"impacto":195.3,"pose":"trote LH t=0","bloqueo":203.4},"biela_corta":{"nombre":"Pasadores B1 y M (biela corta)","estatica":58.1,"impacto":174.2,"pose":"trote LH t=0","bloqueo":171.8},"rodilla_ext":{"nombre":"Rodilla, rodamiento exterior","estatica":68.5,"impacto":205.4,"pose":"trote LH t=0","bloqueo":235.1},"rodilla_int":{"nombre":"Rodilla, rodamiento interior","estatica":17.8,"impacto":53.5,"pose":"trote LH t=0","bloqueo":null},"buje_1":{"nombre":"Balancín doble, rodamiento n.º 1","estatica":52.6,"impacto":157.8,"pose":"trote LH t=0","bloqueo":146.3},"buje_2":{"nombre":"Balancín doble, rodamiento n.º 2","estatica":59.3,"impacto":177.9,"pose":"echado-de pie 0","bloqueo":323.6},"placa5_S":{"nombre":"Apoyo de la manivela (684 en la placa 5)","estatica":51.5,"impacto":154.6,"pose":"trote LH t=0","bloqueo":152.5},"disco_S":{"nombre":"Disco del servo de rodilla (radial)","estatica":6.5,"impacto":19.6,"pose":"trote LH t=0","bloqueo":null},"eje_H":{"nombre":"Eje del balancín doble (total)","estatica":43.3,"impacto":129.9,"pose":"echado-de pie 0","bloqueo":236.2},"colgador":{"nombre":"Colgador (inserto del eje)","estatica":21.6,"impacto":64.7,"pose":"trote LH t=0","bloqueo":80.2},"placa5_H":{"nombre":"Placa 5 (taladro del eje)","estatica":32.3,"impacto":96.9,"pose":"echado-de pie 0","bloqueo":176.3},"tornillo_disco":{"nombre":"Cada M3 de la manivela al disco (cortante)","estatica":41.8,"impacto":125.4,"pose":"trote LH t=0","bloqueo":null}},"pandeo":{"larga":{"L":90,"P_fuera":712.6,"P_plano":789.3,"P_impacto":195.3,"factor":3.6},"corta":{"L":53.5,"P_fuera":897.3,"P_plano":1228.1,"P_impacto":174.2,"factor":5.2},"bloqueo_larga":203.4,"bloqueo_corta":171.8},"par_rodilla_max":1.125,"ancho_por_lado":131.8}</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const vista = $('#vista'), capa = $('#capa'), ficha = $('#ficha');
+function aviso(msg) { const a = $('#sin-webgl'); a.textContent = msg; a.hidden = false; }
+let D;
+try { D = JSON.parse($('#datos').textContent); } catch (err) { aviso('No se pudieron leer los datos del mecanismo.'); return; }
+if (!window.THREE || !THREE.OrbitControls) { aviso('No se pudo cargar three.js: revisa la conexión y recarga la página.'); return; }
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (err) { aviso('Este navegador no tiene WebGL activo, así que no puede mostrar la pata en 3D.'); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+vista.prepend(renderer.domElement);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ------------------------------------------------------------ utilidades */
+const rad = g => g * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const fmt = (x, d = 0) => { const v = Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x; return v.toFixed(d).replace('.', ',').replace('-', '−'); };
+const fy = v => fmt(v, 1);
+const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const minjerk = s => s * s * s * (10 - 15 * s + 6 * s * s);
+
+/* ------------------------------------------------------------ parámetros (mm) y cinemática, del JSON */
+const PAR = D.parametros;
+const L1 = PAR.L1, L2 = PAR.L2, LL = L1 + L2, R_PIE = PAR.r_pie, RC = PAR.RC;
+const PHI = rad(PAR.phi), BETA = rad(PAR.beta_delantera), ZK = PAR.Z_K;
+const XH = D.ejes.cadera.x, ZH = D.ejes.cadera.z;
+const CAB = PAR.cabeza_hombro, ARA = PAR.arandela;
+const ENS = PAR.ensanche_biela_larga, NERV = PAR.nervio_biela_larga, PANDEO = D.pandeo;
+const TRAV = (() => { const p = D.piezas.find(x => x.id === 'muslo_travesano'); return p ? p.contorno[0].rects[0].slice(0, 2) : [24, L1 - 24]; })();
+const T_TIBIA = [RC * Math.cos(PHI), RC * Math.sin(PHI)];      // balancín de la tibia en (s, n) de la tibia
+const B1_BAL = [RC * Math.cos(BETA), RC * Math.sin(BETA)];      // brazo 1 en (s, n) del balancín doble
+const P = (x, y, z) => new THREE.Vector3(x, z, -y);              // robot (x adelante, y fuera, z arriba) -> three
+const uv = (m, a, b) => m === 'fijo' ? [a, b] : [b, -a];         // (x_r, z_r) o (s, n) -> plano local del marco
+
+const TROTE = D.trayectorias.trote_DI, ECH = D.trayectorias.echado_de_pie;
+function catmull(p0, p1, p2, p3, t) {
+  const t2 = t * t, t3 = t2 * t;
+  return 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+}
+function trote(t) {
+  const tab = TROTE.datos, n = tab.length, per = TROTE.periodo;
+  const u = (((t % per) + per) % per) / per * n, i = Math.floor(u), f = u - i;
+  const q = k => tab[(((i + k) % n) + n) % n];
+  return [1, 2].map(c => rad(catmull(q(-1)[c], q(0)[c], q(1)[c], q(2)[c], f)));
+}
+function echado(h) {                                              // h = altura del pie / (L1 + L2)
+  const tab = ECH.datos, h0 = tab[0][0], dh = tab[1][0] - tab[0][0];
+  const x = Math.max(0, Math.min(tab.length - 1, (h - h0) / dh));
+  const i = Math.min(tab.length - 2, Math.floor(x)), f = x - i;
+  return [1, 2].map(c => rad(tab[i][c] + (tab[i + 1][c] - tab[i][c]) * f));
+}
+const H_PIE = ECH.datos[ECH.datos.length - 1][0], H_ECH = ECH.datos[0][0];
+const Z_SUELO = ZH - H_PIE * LL - R_PIE;                          // suelo con la pata de pie (z del robot)
+function pose(modo, t) {
+  if (modo === 'trote') { const [q1, q2] = trote(t); return { q1, q2, h: H_PIE * LL }; }
+  if (modo === 'levantarse') {                                    // echado 1 s, sube 1,6 s, de pie 1,2 s, baja 1,6 s
+    const u = t % 5.4;
+    const f = u < 1 ? 0 : u < 2.6 ? minjerk((u - 1) / 1.6) : u < 3.8 ? 1 : 1 - minjerk((u - 3.8) / 1.6);
+    const h = H_ECH + (H_PIE - H_ECH) * f;
+    const [q1, q2] = echado(h);
+    return { q1, q2, h: h * LL };
+  }
+  if (modo === 'recta') return { q1: 0, q2: 0, h: LL };
+  return { q1: rad(D.poses.de_pie.q1), q2: rad(D.poses.de_pie.q2), h: H_PIE * LL };
+}
+
+/* ------------------------------------------------------------ materiales */
+const cacheMat = {};
+function mat(color, o = {}) {
+  const k = color + JSON.stringify(o);
+  return cacheMat[k] || (cacheMat[k] = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05 }, o)));
+}
+const M = {
+  servo: mat('#2e333b'), rodilla: mat('#c2327a'), disco: mat('#c8cdd3', { metalness: 0.5, roughness: 0.35 }),
+  muslo: mat('#9aa6b4'), tibia: mat('#3d6fb3'), pie: mat('#33373d', { roughness: 0.85 }), abd: mat('#8f73b3'),
+  biela: mat('#d79a2b', { metalness: 0.2 }), manivela: mat('#3a3f45'), soporte: mat('#3f9e8a'), placa5: mat('#55ad99'),
+  acero: mat('#b7bfc8', { metalness: 0.6, roughness: 0.35 }), rosca: mat('#8d96a1', { metalness: 0.6, roughness: 0.45 }),
+  hueco: mat('#20262e', { roughness: 0.8 }), rodamiento: mat('#d3d8de', { metalness: 0.65, roughness: 0.3 }),
+  blindaje: mat('#3b434e', { metalness: 0.3, roughness: 0.5 }), arandela: mat('#c9d0d7', { metalness: 0.6, roughness: 0.3 }),
+  laton: mat('#c9a227', { metalness: 0.6, roughness: 0.35 }),
+  cuerpo: mat('#a3adb9', { transparent: true, opacity: 0.16, depthWrite: false })
+};
+const resaltes = new Map();
+function resaltado(m) {
+  if (!resaltes.has(m)) { const c = m.clone(); c.emissive = new THREE.Color('#4f6fa8'); c.emissiveIntensity = 0.6; resaltes.set(m, c); }
+  return resaltes.get(m);
+}
+const BORDE = new THREE.LineBasicMaterial({ color: 0x1b2430, transparent: true, opacity: 0.32 });
+
+/* ------------------------------------------------------------ escena, marcos de las piezas y unidades del despiece */
+const sc = new THREE.Scene();
+sc.add(new THREE.HemisphereLight(0xffffff, 0x8a93a0, 0.8));
+const luz1 = new THREE.DirectionalLight(0xffffff, 0.7); luz1.position.set(300, 450, -320); sc.add(luz1);
+const luz2 = new THREE.DirectionalLight(0xffffff, 0.3); luz2.position.set(-260, 100, 360); sc.add(luz2);
+
+const marcos = {};
+function marco(nombre, padre, pos) { const g = new THREE.Group(); if (pos) g.position.copy(pos); padre.add(g); marcos[nombre] = g; }
+marco('fijo', sc, P(XH, 0, ZH));                                   // (x_r, z_r) relativas al eje de cadera
+marco('muslo', sc, P(XH, 0, ZH));                                  // origen H, ángulo q1
+marco('tibia', marcos.muslo, new THREE.Vector3(0, -L1, 0));        // origen K, ángulo q1 + q2
+marco('balancin', sc, P(XH, 0, ZH));                               // origen H, ángulo θ
+marco('manivela', sc, P(XH, 0, ZH + ZK));                          // origen S, ángulo θ1
+marco('biela_larga', sc);                                          // origen B2, ángulo q1
+marco('biela_corta', sc);                                          // origen B1, vertical hacia arriba
+
+function unidadDe(id) {
+  if (id === 'servo_cadera' || id === 'disco_cadera') return 'servo_cadera';
+  if (id === 'servo_rodilla' || id === 'disco_rodilla') return 'servo_rodilla';
+  if (id.startsWith('placa5')) return 'placa5';
+  if (['soporte_base', 'soporte_realce', 'soporte_pared', 'colgador', 'colgador_resalte', 'puente', 'puente_bajo'].includes(id)) return 'soporte';
+  if (['muslo_placa_int', 'muslo_saliente_int', 'muslo_realce_int', 'muslo_travesano'].includes(id)) return 'muslo_int';
+  if (['muslo_placa_ext', 'muslo_realce_ext'].includes(id)) return 'muslo_ext';
+  if (id.startsWith('tibia') || id === 'pie' || id === 'cabeza_T') return 'tibia';
+  if (id.startsWith('balancin')) return 'balancin';
+  if (id.startsWith('manivela')) return 'manivela';
+  if (id.startsWith('biela_larga')) return 'biela_larga';
+  if (id.startsWith('biela_corta')) return 'biela_corta';
+  return 'otro';
+}
+// Despiece en orden inverso al montaje: cada unidad sale en su ventana del deslizador. dy: hacia fuera (y);
+// dz: hacia arriba (marco fijo); ds: a lo largo de su eje (tibia). Las de fuera salen antes y van más lejos.
+const DESP = {
+  placa5: { v: [0.00, 0.22], dy: 130 },
+  biela_corta: { v: [0.12, 0.34], dy: 104 },
+  biela_larga: { v: [0.24, 0.46], dy: 78 },
+  manivela: { v: [0.30, 0.52], dy: 52 },
+  balancin: { v: [0.40, 0.62], dy: 34 },
+  soporte: { v: [0.52, 0.74], dz: 24 },
+  servo_rodilla: { v: [0.52, 0.74], dz: 52 },
+  tibia: { v: [0.62, 0.84], ds: 34 },
+  muslo_ext: { v: [0.72, 0.92], dy: 14 },
+  muslo_int: { v: [0.78, 1.00], dy: -24 }
+};
+const ITEMS = [], cacheItem = {};
+function item(m, unidad, tirar = 0) {
+  const k = m + '|' + unidad;
+  if (!tirar && cacheItem[k]) return cacheItem[k];
+  const g = new THREE.Group(); marcos[m].add(g);
+  ITEMS.push({ g, unidad, tirar });
+  if (!tirar) cacheItem[k] = g;
+  return g;
+}
+
+/* ------------------------------------------------------------ selección (fichas) */
+const PICK = [], SELS = new Map();
+function registrar(me, sel) {
+  me.userData.sel = sel; me.userData.mat0 = me.material; PICK.push(me);
+  if (!SELS.has(sel)) SELS.set(sel, []);
+  SELS.get(sel).push(me);
+  return me;
+}
+
+/* ------------------------------------------------------------ geometría 2D */
+const SEG = 40;
+function casco(pts) {
+  const Q = pts.map(p => [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of Q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = Q.length - 1; i >= 0; i--) { const p = Q[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function puntosParte(parte, m) {
+  const pts = [];
+  for (const [a, b, r] of parte.circulos || []) for (let k = 0; k < SEG; k++) { const t = 2 * Math.PI * k / SEG; pts.push(uv(m, a + r * Math.cos(t), b + r * Math.sin(t))); }
+  for (const [a0, a1, b0, b1] of parte.rects || []) for (const [a, b] of [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]) pts.push(uv(m, a, b));
+  for (const [a, b] of parte.poligono || []) pts.push(uv(m, a, b));
+  return casco(pts);
+}
+function dentro(poly, u, v, r, margen) {                           // círculo dentro de un polígono convexo (CCW)
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    if (((u - a[0]) * -dy + (v - a[1]) * dx) / L < r + margen) return false;
+  }
+  return true;
+}
+function puntoDentro(poly, u, v) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ui, vi] = poly[i], [uj, vj] = poly[j];
+    if ((vi > v) !== (vj > v) && u < (uj - ui) * (v - vi) / (vj - vi) + ui) c = !c;
+  }
+  return c;
+}
+function huesoBiela(p, m) {                                        // contorno de biela: ojos de radio R unidos por una barra de medio ancho w
+  const R = p.contorno[0].circulos[0][2], L = p.contorno[1].circulos[0][0], w = p.contorno[2].rects[0][3];
+  const s0 = Math.sqrt(R * R - w * w), a0 = Math.asin(w / R);
+  const perfil = [[s0, w]];
+  const pol = p.contorno[3] && p.contorno[3].poligono;
+  if (pol) pol.filter(q => q[1] > 0).sort((x, y) => x[0] - y[0]).forEach(q => perfil.push(q));
+  perfil.push([L - s0, w]);
+  const pts = perfil.map(([s, n]) => [s, -n]);
+  const arco = (cs, a, b) => { for (let k = 1; k < 28; k++) { const t = a + (b - a) * k / 28; pts.push([cs + R * Math.cos(t), R * Math.sin(t)]); } };
+  arco(L, -Math.PI + a0, Math.PI - a0);
+  perfil.slice().reverse().forEach(q => pts.push(q));
+  arco(0, a0, 2 * Math.PI - a0);
+  return pts.map(([s, n]) => uv(m, s, n));
+}
+
+/* ------------------------------------------------------------ agujeros por marco (asientos, rebajes, insertos) */
+const BORES = {};
+for (const k of Object.keys(marcos)) BORES[k] = [];
+for (const p of D.piezas) {
+  const m = p.grupo;
+  for (const a of p.agujeros) {
+    if (!a.D || !a.centro) continue;
+    const [u, v] = uv(m, a.centro[0], a.centro[1]);
+    BORES[m].push({ u, v, r: a.D / 2, y0: a.y0 !== undefined ? a.y0 : p.y0, y1: a.y1 !== undefined ? a.y1 : p.y1 });
+  }
+  for (const i of p.insertos) {
+    const prof = i.profundidad !== undefined ? i.profundidad : i.largo + 0.5, haciaFuera = Math.abs(i.cara_y - p.y0) < 1e-6;
+    const [u, v] = uv(m, i.centro[0], i.centro[1]);
+    BORES[m].push({ u, v, r: i.agujero_D / 2, y0: haciaFuera ? i.cara_y : i.cara_y - prof, y1: haciaFuera ? i.cara_y + prof : i.cara_y });
+  }
+}
+
+/* ------------------------------------------------------------ piezas del JSON: envolvente de cada parte extruida en su franja de y */
+function losa(poly, huecos, y0, y1, material) {
+  const sh = new THREE.Shape(poly.map(([u, v]) => new THREE.Vector2(u, v)));
+  for (const h of huecos) { const pa = new THREE.Path(); pa.absarc(h.u, h.v, h.r, 0, 2 * Math.PI, true); sh.holes.push(pa); }
+  const me = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 24 }), material);
+  me.position.z = -y1;
+  return me;
+}
+function bordes(poly, y0, y1, g) {
+  for (const y of [y0, y1]) g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly.map(([u, v]) => new THREE.Vector3(u, v, -y))), BORDE));
+  const seg = [], n = poly.length;
+  for (let i = 0; i < n; i++) {
+    const a = poly[(i - 1 + n) % n], b = poly[i], c = poly[(i + 1) % n];
+    const g1 = Math.atan2(b[1] - a[1], b[0] - a[0]), g2 = Math.atan2(c[1] - b[1], c[0] - b[0]);
+    let giro = Math.abs(g2 - g1); if (giro > Math.PI) giro = 2 * Math.PI - giro;
+    if (giro > rad(25)) seg.push(new THREE.Vector3(b[0], b[1], -y0), new THREE.Vector3(b[0], b[1], -y1));
+  }
+  if (seg.length) g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), BORDE));
+}
+function construirParte(poly, p, g, material, sel, convexo) {
+  const y0 = p.y0, y1 = p.y1, EPS = 1e-4;
+  const cand = BORES[p.grupo].filter(b => b.y1 > y0 + EPS && b.y0 < y1 - EPS &&
+    (convexo ? dentro(poly, b.u, b.v, b.r, 0.2) : puntoDentro(poly, b.u, b.v)));
+  const cortes = [y0, y1];
+  for (const b of cand) { if (b.y0 > y0 + EPS) cortes.push(b.y0); if (b.y1 < y1 - EPS) cortes.push(b.y1); }
+  const ys = [...new Set(cortes.map(v => Math.round(v * 1e4) / 1e4))].sort((a, b) => a - b);
+  for (let k = 0; k < ys.length - 1; k++) {
+    const a = ys[k], b = ys[k + 1], huecos = [];
+    for (const h of cand.filter(c => c.y0 <= a + EPS && c.y1 >= b - EPS).sort((x, z) => z.r - x.r))
+      if (huecos.every(o => Math.hypot(o.u - h.u, o.v - h.v) >= o.r + h.r + 0.2)) huecos.push(h);
+    g.add(registrar(losa(poly, huecos, a, b, material), sel));
+  }
+  bordes(poly, y0, y1, g);
+}
+function materialDe(p) {
+  if (p.id === 'servo_rodilla') return M.rodilla;
+  if (p.clase === 'servo') return M.servo;
+  if (p.clase === 'disco') return M.disco;
+  if (p.id.startsWith('placa5')) return M.placa5;
+  return { soporte: M.soporte, muslo: M.muslo, tibia: M.tibia, pie: M.pie, balancin: M.manivela, manivela: M.manivela, biela: M.biela }[p.clase] || M.muslo;
+}
+const selPieza = id => id === 'muslo_travesano' ? 'u:travesano' : id === 'pie' ? 'u:pie' : 'u:' + unidadDe(id);
+const NOMBRE_PIEZA = {};
+for (const p of D.piezas) {
+  NOMBRE_PIEZA[p.id] = p.nombre;
+  if (p.clase === 'cabeza') continue;                              // arandelas y cabezas: se dibujan con la tornillería
+  const g = item(p.grupo, unidadDe(p.id)), sel = selPieza(p.id), material = materialDe(p);
+  if (p.clase === 'pie') {
+    const c = p.contorno[0].circulos[0], [u, v] = uv(p.grupo, c[0], c[1]);
+    const me = new THREE.Mesh(new THREE.SphereGeometry(c[2], 32, 20), material);
+    me.position.set(u, v, -(p.y0 + p.y1) / 2);
+    g.add(registrar(me, sel));
+    continue;
+  }
+  if (p.clase === 'biela' && p.contorno.length >= 3) { construirParte(huesoBiela(p, p.grupo), p, g, material, sel, false); continue; }
+  for (const parte of p.contorno) construirParte(puntosParte(parte, p.grupo), p, g, material, sel, true);
+}
+
+/* ------------------------------------------------------------ tornillería y rodamientos (de las uniones del JSON) */
+const U = {};
+for (const un of D.uniones) U[un.id] = un;
+const CARGA_ROD = {};
+for (const r of D.rodamientos) CARGA_ROD[r.clave] = r;
+const GEO = {};
+const geo = (k, f) => GEO[k] || (GEO[k] = f());
+function cilY(u, v, y0, y1, rTop, rBot, material, seg = 28) {   // eje a lo largo de y; rTop queda del lado de y menor
+  const g = geo(`c|${rTop}|${rBot}|${(y1 - y0).toFixed(3)}|${seg}`, () => new THREE.CylinderGeometry(rTop, rBot, y1 - y0, seg));
+  const me = new THREE.Mesh(g, material);
+  me.rotation.x = Math.PI / 2; me.position.set(u, v, -(y0 + y1) / 2);
+  return me;
+}
+function anillo(u, v, y0, y1, rExt, rInt, material, seg = 32) {
+  const g = geo(`a|${rExt}|${rInt}|${(y1 - y0).toFixed(3)}`, () => {
+    const s = new THREE.Shape(); s.absarc(0, 0, rExt, 0, 2 * Math.PI, false);
+    const h = new THREE.Path(); h.absarc(0, 0, rInt, 0, 2 * Math.PI, true); s.holes.push(h);
+    return new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false, curveSegments: seg });
+  });
+  const me = new THREE.Mesh(g, material);
+  me.position.set(u, v, -y1);
+  return me;
+}
+function rodamiento684(g, u, v, y0, y1, sel) {
+  g.add(registrar(anillo(u, v, y0, y1, 4.5, 2.0, M.rodamiento), sel));
+  for (const y of [y0, y1]) g.add(registrar(anillo(u, v, y - 0.03, y + 0.03, 3.85, 2.6, M.blindaje), sel));
+}
+function arandela(g, u, v, y0, y1, sel) {
+  const n = Math.max(1, Math.round((y1 - y0) / ARA.t));
+  for (let k = 0; k < n; k++) g.add(registrar(anillo(u, v, y0 + k * ARA.t, y0 + (k + 1) * ARA.t, ARA.D / 2, ARA.d / 2, M.arandela, 24), sel));
+}
+const RODS = [
+  { id: 'B2', u: 'U_B2', k: 'rodamiento', marco: 'biela_larga', en: [0, 0], unidad: 'biela_larga', carga: 'biela_larga' },
+  { id: 'T', u: 'U_T', k: 'rodamiento', marco: 'biela_larga', en: [L1, 0], unidad: 'biela_larga', carga: 'biela_larga' },
+  { id: 'B1', u: 'U_B1', k: 'rodamiento', marco: 'biela_corta', en: [0, 0], unidad: 'biela_corta', carga: 'biela_corta' },
+  { id: 'M', u: 'U_M', k: 'rodamiento', marco: 'biela_corta', en: [ZK, 0], unidad: 'biela_corta', carga: 'biela_corta' },
+  { id: 'Ke', u: 'U_rodilla_ext', k: 'rodamiento', marco: 'tibia', en: [0, 0], unidad: 'tibia', carga: 'rodilla_ext' },
+  { id: 'Ki', u: 'U_rodilla_int', k: 'rodamiento', marco: 'tibia', en: [0, 0], unidad: 'tibia', carga: 'rodilla_int' },
+  { id: 'H1', u: 'U_eje_balancin', k: 'rodamiento_1', marco: 'balancin', en: [0, 0], unidad: 'balancin', carga: 'buje_1' },
+  { id: 'H2', u: 'U_eje_balancin', k: 'rodamiento_2', marco: 'balancin', en: [0, 0], unidad: 'balancin', carga: 'buje_2' },
+  { id: 'S', u: 'U_apoyo_manivela', k: 'rodamiento', marco: 'fijo', en: [0, ZK], unidad: 'placa5', carga: 'placa5_S' }
+];
+for (const r of RODS) {
+  const [u, v] = uv(r.marco, r.en[0], r.en[1]), [y0, y1] = U[r.u].pila[r.k];
+  rodamiento684(item(r.marco, r.unidad), u, v, y0, y1, 'rod:' + r.id);
+}
+const ARAND = [
+  { u: 'U_B2', k: 'resalte', marco: 'balancin', en: [RC, 0], unidad: 'balancin' },
+  { u: 'U_T', k: 'resalte', marco: 'tibia', en: T_TIBIA, unidad: 'tibia' },
+  { u: 'U_B1', k: 'resalte', marco: 'balancin', en: B1_BAL, unidad: 'balancin' },
+  { u: 'U_M', k: 'resalte', marco: 'manivela', en: [RC, 0], unidad: 'manivela' },
+  { u: 'U_rodilla_ext', k: 'resalte', marco: 'muslo', en: [L1, 0], unidad: 'muslo_ext' },
+  { u: 'U_rodilla_int', k: 'resalte', marco: 'muslo', en: [L1, 0], unidad: 'muslo_int' },
+  { u: 'U_eje_balancin', k: 'resalte_colgador', marco: 'fijo', en: [0, 0], unidad: 'soporte' },
+  { u: 'U_eje_balancin', k: 'separador', marco: 'balancin', en: [0, 0], unidad: 'balancin' },
+  { u: 'U_eje_balancin', k: 'resalte_placa5', marco: 'fijo', en: [0, 0], unidad: 'placa5' },
+  { u: 'U_apoyo_manivela', k: 'cubo', marco: 'manivela', en: [0, 0], unidad: 'manivela' },
+  { u: 'U_apoyo_manivela', k: 'resalte', marco: 'manivela', en: [0, 0], unidad: 'manivela' }
+];
+for (const a of ARAND) {
+  const [u, v] = uv(a.marco, a.en[0], a.en[1]), [y0, y1] = U[a.u].pila[a.k];
+  arandela(item(a.marco, a.unidad), u, v, y0, y1, `ar:${a.u}:${a.k}`);
+}
+// Tornillos de hombro: van con la pieza del lado de su cabeza y en el despiece salen de su agujero (tirar, en y).
+// La rosca se dibuja con su largo máximo (rosca_max_mm del JSON: el hondo del agujero de su inserto).
+const TORN = [
+  { id: 'B2', u: 'U_B2', marco: 'biela_larga', en: [0, 0], unidad: 'biela_larga', tirar: 16 },
+  { id: 'T', u: 'U_T', marco: 'biela_larga', en: [L1, 0], unidad: 'biela_larga', tirar: 16 },
+  { id: 'B1', u: 'U_B1', marco: 'biela_corta', en: [0, 0], unidad: 'biela_corta', tirar: 16 },
+  { id: 'M', u: 'U_M', marco: 'biela_corta', en: [ZK, 0], unidad: 'biela_corta', tirar: 16 },
+  { id: 'Ke', u: 'U_rodilla_ext', marco: 'tibia', en: [0, 0], unidad: 'tibia', tirar: 17 },
+  { id: 'Ki', u: 'U_rodilla_int', marco: 'tibia', en: [0, 0], unidad: 'tibia', tirar: -17 },
+  { id: 'H', u: 'U_eje_balancin', marco: 'fijo', en: [0, 0], unidad: 'placa5', tirar: 28 },
+  { id: 'S', u: 'U_apoyo_manivela', marco: 'manivela', en: [0, 0], unidad: 'placa5', tirar: 16 }
+];
+for (const t of TORN) t.rosca = U[t.u].rosca_max_mm || 3;
+for (const t of TORN) {
+  const un = U[t.u], g = item(t.marco, t.unidad, t.tirar), sel = 'tor:' + t.id;
+  const [u, v] = uv(t.marco, t.en[0], t.en[1]), [c0, c1] = un.pila.cabeza, h = un.hombro;
+  const sig = (c0 + c1) / 2 > PAR.y_pata ? 1 : -1;                // cabeza hacia fuera (+1) o hacia dentro (−1)
+  const hom = sig > 0 ? [c0 - h, c0] : [c1, c1 + h];
+  const ros = sig > 0 ? [hom[0] - t.rosca, hom[0]] : [hom[1], hom[1] + t.rosca];
+  g.add(registrar(cilY(u, v, c0, c1, CAB.D / 2, CAB.D / 2, M.acero, 32), sel));
+  const yh = sig > 0 ? c1 : c0;
+  g.add(registrar(cilY(u, v, yh - 0.06, yh + 0.06, 1.3, 1.3, M.hueco, 6), sel));
+  g.add(registrar(cilY(u, v, hom[0], hom[1], 2, 2, M.acero), sel));
+  g.add(registrar(cilY(u, v, ros[0], ros[1], 1.5, 1.5, M.rosca), sel));
+  const [a0, a1] = un.pila.arandela;
+  arandela(g, u, v, a0, a1, `ar:${t.u}:arandela`);
+}
+// M3 avellanados (DIN 7991): cabeza enrasada en la cara de su pieza.
+function avellanados(pid, m, unidad, tirar, largo, sel) {
+  const p = D.piezas.find(x => x.id === pid), g = item(m, unidad, tirar);
+  const sig = tirar > 0 ? 1 : -1, cara = sig > 0 ? p.y1 : p.y0;
+  for (const a of p.agujeros.filter(x => x.D && x.D < 4 && /avellanado/.test(x.funcion))) {
+    const [u, v] = uv(m, a.centro[0], a.centro[1]);
+    if (sig > 0) {
+      g.add(registrar(cilY(u, v, cara - 1.7, cara + 0.04, 1.5, 3.15, M.acero, 24), sel));
+      g.add(registrar(cilY(u, v, cara - largo, cara - 1.7, 1.5, 1.5, M.rosca, 16), sel));
+    } else {
+      g.add(registrar(cilY(u, v, cara - 0.04, cara + 1.7, 3.15, 1.5, M.acero, 24), sel));
+      g.add(registrar(cilY(u, v, cara + 1.7, cara + largo, 1.5, 1.5, M.rosca, 16), sel));
+    }
+    g.add(registrar(cilY(u, v, cara - 0.08, cara + 0.08, 1.15, 1.15, M.hueco, 6), sel));
+  }
+}
+avellanados('muslo_placa_ext', 'muslo', 'muslo_ext', 12, 6, 'av:muslo_ext');
+avellanados('muslo_placa_int', 'muslo', 'muslo_int', -12, 6, 'av:muslo_int');
+avellanados('manivela', 'manivela', 'manivela', 12, 6, 'av:manivela');
+avellanados('placa5', 'fijo', 'placa5', 16, 10, 'av:placa5');
+// Insertos térmicos M3 (latón), metidos desde su cara.
+for (const p of D.piezas) p.insertos.forEach((i, k) => {
+  const haciaFuera = Math.abs(i.cara_y - p.y0) < 1e-6, [u, v] = uv(p.grupo, i.centro[0], i.centro[1]);
+  const y0 = haciaFuera ? i.cara_y : i.cara_y - i.largo, y1 = haciaFuera ? i.cara_y + i.largo : i.cara_y;
+  item(p.grupo, unidadDe(p.id)).add(registrar(anillo(u, v, y0, y1, i.agujero_D / 2 - 0.05, 1.3, M.laton, 20), `ins:${p.id}:${k}`));
+});
+
+/* ------------------------------------------------------------ contexto: cuerpo, servo de abducción y horquilla */
+function caja(x0, x1, y0, y1, z0, z1, material) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), material);
+  me.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+  return me;
+}
+sc.add(caja(-30, 124, 0, 58, -18, 28, M.cuerpo));
+const ctx = [
+  caja(82.5, 117.5, 9.9, 55.1, -12.36, 12.36, M.servo),
+  caja(120.3, 123.3, 33, 67.5, -14, 14, M.abd), caja(76.7, 79.7, 33, 67.5, -14, 14, M.abd), caja(76.7, 123.3, 63.5, 67.5, -12, 14, M.abd)
+];
+for (const me of ctx) { sc.add(me); registrar(me, 'ctx:abd'); me.add(new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry), BORDE)); }
+
+/* ------------------------------------------------------------ fichas */
+const NOMBRE_PILA = { resalte: 'arandela', rodamiento: '684ZZ', arandela: 'arandela', cabeza: 'cabeza', rodamiento_1: '684ZZ n.º 1',
+  rodamiento_2: '684ZZ n.º 2', separador: '2 arandelas', resalte_colgador: 'arandela', resalte_placa5: 'arandela', taladro_placa5: 'placa 5', cubo: '2 arandelas' };
+function textoPila(un) {
+  return Object.entries(un.pila).filter(([k]) => NOMBRE_PILA[k]).sort((a, b) => a[1][0] - b[1][0])
+    .map(([k, r]) => `${NOMBRE_PILA[k]} ${fy(r[0])}–${fy(r[1])}`).join(' · ');
+}
+const CARGA_UNION = { U_B2: 'biela_larga', U_T: 'biela_larga', U_B1: 'biela_corta', U_M: 'biela_corta', U_rodilla_ext: 'rodilla_ext',
+  U_rodilla_int: 'rodilla_int', U_eje_balancin: 'eje_H', U_apoyo_manivela: 'placa5_S' };
+const FICHAS = {
+  'u:servo_cadera': { t: 'Servo de cadera ST3215', m: 'comprado', e: 'caja 45,22 × 24,72 × 35 mm',
+    c: ['eje de salida a 10,11 mm del extremo; disco motriz ⌀19,2', 'carcasa en y 67,5–102,5, cuerpo hacia arriba'],
+    u: ['placas del muslo a sus dos discos: 4 + 4 M3 avellanados DIN 7991', 'rosca y agujeros del disco pasivo: por verificar'] },
+  'u:servo_rodilla': { t: 'Servo de rodilla ST3215, echado', m: 'comprado', e: 'carcasa en y 80,0–115,0; disco 115,0–117,8',
+    c: ['eje S a Z_K = 53,47 sobre el eje de cadera', 'cuerpo hacia el centro del robot, 3 mm sobre la base por el conector del de cadera'],
+    u: ['manivela al disco: 4 M3 avellanados en ⌀14 (dato de SmallDog, por verificar)', 'servo al soporte: agujeros del ST3215 por verificar'] },
+  'u:soporte': { t: 'Soporte, una pieza', m: 'PETG · impreso de canto', e: 'base y colgador 3 mm · puente 11,8 · puente bajo 17',
+    c: ['base, realce, pared, colgador, puente y puente bajo', 'H → S = Z_K = 53,47', 'colgador en trapecio con raíz de 40 mm', 'ventana para el conector a través de la base, el realce y el pie de la pared: 6 mm libres (posición por verificar; no se dibuja aquí)'],
+    u: ['colgador: inserto M3 corto pasante para el eje del balancín (meterlo con una placa de apoyo detrás)', 'puente: 3 insertos M3 de 4 mm; puente bajo: 1 (placa 5)', 'al servo de cadera o la horquilla: por verificar'] },
+  'u:placa5': { t: 'Placa exterior (placa 5)', m: 'PETG · cara exterior en la cama', e: '4 mm, con bujes de 4 mm hacia dentro',
+    c: ['H y S a 53,47 entre centros', 'S: asiento 684 ⌀9,05, labio ⌀6,6 y rebaje ⌀9,5', 'H: taladro ⌀4,0 ajustado y rebaje ⌀9,5', 'lleva el 89 % de la carga de la manivela'],
+    u: ['eje del balancín: ISO 7379 ⌀4 × 16 al inserto corto del colgador; apretarlo antes que los 4 M3 de la placa', 'apoyo de la manivela: 684ZZ e ISO 7379 ⌀4 × 6', '4 M3 × 10 avellanados al puente y 2 pasadores ⌀3'] },
+  'u:balancin': { t: 'Balancín doble', m: 'PETG · cara exterior en la cama', e: 'brazo 2: 7,5 mm · brazo 1 y buje: 8,5 mm',
+    c: [`H → B2 = H → B1 = ${fmt(RC, 2)}; β = ${fmt(PAR.beta_delantera)}°`, 'gira sobre un eje fijo coaxial con la cadera', 'buje ⌀14 con 2 asientos 684 y labio ⌀6,6'],
+    u: ['eje H: 2 × 684ZZ, ISO 7379 ⌀4 × 16 y 5 arandelas', 'B2: biela larga, ⌀4 × 5 en inserto de 6 mm', 'B1: biela corta, ⌀4 × 5 en inserto de 6 mm'] },
+  'u:manivela': { t: 'Manivela del servo de rodilla', m: 'PETG · cara exterior en la cama', e: '4 mm; 6,3 con el realce',
+    c: [`S → M = ${fmt(RC, 2)}, igual que el brazo 1`, 'cubo ⌀22; 4 avellanados ⌀3,4 en ⌀14', 'rebaje ⌀6 × 1 para el tornillo central del disco'],
+    u: ['al disco: 4 M3 avellanados', 'M: biela corta, ⌀4 × 5 en inserto de 5 mm', 'apoyo exterior: ISO 7379 ⌀4 × 6 en inserto corto sin fondo (rosca ≤ 3 mm)'] },
+  'u:biela_larga': { t: 'Biela larga', m: 'PETG · nervio hacia arriba', e: '4 mm + nervio 3 × 6 (sección en T)',
+    c: [`${fmt(L1, 2)} entre centros = H → K del muslo`, 'ojos ⌀13 con asiento 684 ⌀9,05',
+      `ancho 8; 10 entre s = ${fmt(ENS.s0)} y ${fmt(ENS.s1)}; nervio de s = ${fmt(NERV.s0)} a ${fmt(NERV.s1)}`,
+      `pandeo: ${fmt(PANDEO.larga.P_fuera)} N fuera del plano, factor ${fmt(PANDEO.larga.factor, 1)} sobre el impacto`],
+    u: ['B2 y T: 684ZZ en la biela, ISO 7379 ⌀4 × 5 y 2 arandelas en cada ojo', 'imprimir con las placas del muslo'] },
+  'u:biela_corta': { t: 'Biela corta', m: 'PETG · nervio hacia arriba', e: '4 mm + nervio 3 × 3,5 (sección en T)',
+    c: ['53,47 entre centros = Z_K del soporte (H → S)', 'ojos ⌀13 con asiento 684 ⌀9,05', 'ancho 8'],
+    u: ['B1 y M: 684ZZ en la biela, ISO 7379 ⌀4 × 5 y 2 arandelas en cada ojo', 'imprimir con la placa 5 y el soporte'] },
+  'u:muslo_ext': { t: 'Muslo · placa exterior', m: 'PETG', e: '4 mm; 8 junto a la rodilla',
+    c: [`H → K = ${fmt(L1, 2)}`, 'cabeza R14 y rodilla R8', 'paso ⌀6 para el tornillo central del disco'],
+    u: ['al disco motriz de la cadera: 4 M3 avellanados enrasados', 'rodilla: inserto M3 de 6 mm e ISO 7379 ⌀4 × 5'] },
+  'u:muslo_int': { t: 'Muslo · placa interior', m: 'PETG', e: '4 mm (y 63,0–67,0); 8 junto a la rodilla',
+    c: [`H → K = ${fmt(L1, 2)}`, 'a 0,5 mm de la carcasa del servo de cadera', 'saliente ⌀18 × 1,05 hasta la cara del disco pasivo (68,05), que está dentro de la carcasa (por verificar)'],
+    u: ['al disco pasivo: 4 M3 avellanados enrasados', 'rodilla: inserto M3 de 6 mm e ISO 7379 ⌀4 × 5'] },
+  'u:travesano': { t: 'Muslo · travesaño trasero', m: 'PETG', e: '38,3 mm de ancho (y 67,0–105,3)',
+    c: [`une las dos placas por detrás, de s = ${fmt(TRAV[0])} a ${fmt(TRAV[1])}`, 'la tibia se pliega por delante'], u: ['unión a las placas: por decidir'] },
+  'u:tibia': { t: 'Tibia', m: 'PETG · cara exterior del brazo exterior en la cama', e: 'brazo exterior 7,5 · interior 4 · tubo 20 mm',
+    c: [`K → T = ${fmt(RC, 2)} a φ = ${fmt(PAR.phi, 1)}° (balancín integrado)`, 'brazos rectos 36 mm hasta el puente', 'asiento 684 en cada brazo; rebaje ⌀9,5 por fuera'],
+    u: ['rodilla: 2 × 684ZZ y 2 ISO 7379 ⌀4 × 5 a los insertos del muslo', 'T: biela larga, inserto M3 de 6 mm'] },
+  'u:pie': { t: 'Pie', m: 'TPU', e: `⌀${fmt(2 * R_PIE)}`, c: [`centro a L2 = ${fmt(L2)} mm de la rodilla`], u: ['no cambia con el mecanismo D'] },
+  'ctx:abd': { t: 'Servo de abducción y horquilla', m: 'contexto', e: 'eje de abducción en y = 45, z = 0',
+    c: ['la abducción gira todo lo demás'], u: ['forma real de la horquilla: por verificar; no entra en los choques'] }
+};
+function datosFicha(sel) {
+  const partes = sel.split(':'), tipo = partes[0];
+  if (tipo === 'u' || tipo === 'ctx') return FICHAS[sel];
+  if (tipo === 'rod') {
+    const r = RODS.find(x => x.id === partes[1]), un = U[r.u], [y0, y1] = un.pila[r.k], c = CARGA_ROD[r.carga];
+    return { t: 'Rodamiento 684ZZ', m: 'comprado · 4 × 9 × 4 mm', e: `y ${fy(y0)}–${fy(y1)}`,
+      c: [un.nombre, un.rodamiento, c ? `impacto ${fmt(c.P_impacto)} N · s0 = ${fmt(c.s0, 2)} (C0 = ${fmt(c.C0)} N de NSK)` : '',
+        c && c.C0_requerido != null ? `pide C0 ≥ ${Math.ceil(c.C0_requerido)} N con 2,5 kg; cumple hasta ${fmt(c.masa_limite, 2)} kg` : '',
+        c && c.s0_C0_generico !== undefined ? `con C0 = ${fmt(c.C0_generico)} N (genérico): s0 = ${fmt(c.s0_C0_generico, 2)}${c.cumple_C0_generico ? '' : ', no cumple'}` : '',
+        c && c.s0_bloqueo != null && c.s0_bloqueo < 1 ? `servo de rodilla atascado (2,94 N·m): ${fmt(c.P_bloqueo)} N, s0 = ${fmt(c.s0_bloqueo, 2)}; limitar el par` : ''].filter(Boolean),
+      u: [un.tornillo + ' · ' + textoPila(un)] };
+  }
+  if (tipo === 'tor') {
+    const t = TORN.find(x => x.id === partes[1]), un = U[t.u], cg = D.envolvente[CARGA_UNION[t.u]];
+    const c = [un.nombre, textoPila(un)];
+    if (cg) c.push(`carga ${fmt(cg.estatica)} N estática → ${fmt(cg.impacto)} N con el impacto (pata trasera)`);
+    return { t: 'Tornillo de hombro ' + un.tornillo, m: 'acero 12.9 · comprado', e: `hombro ${fmt(un.hombro)} mm · cabeza ⌀8 × 3 supuesta`,
+      c, u: [un.inserto, `rosca de ${fmt(t.rosca, 1)} mm como máximo: medir la comprada y cortarla`].concat(un.nota ? [un.nota] : []) };
+  }
+  if (tipo === 'ar') {
+    const un = U[partes[1]], [y0, y1] = un.pila[partes[2]];
+    return { t: 'Arandela 4 × 6 × 0,5 (DIN 988)', m: 'acero inoxidable · comprada', e: `y ${fy(y0)}–${fy(y1)}`,
+      c: [un.nombre, 'apoya solo en el aro interior del 684 (por verificar)'], u: [un.arandelas] };
+  }
+  if (tipo === 'av') {
+    const AV = { muslo_ext: ['placa exterior del muslo al disco motriz de la cadera', 'largo 6–8, por verificar'],
+      muslo_int: ['placa interior del muslo al disco pasivo', 'largo 6–8, por verificar'],
+      manivela: ['manivela al disco del servo de rodilla (⌀14)', 'largo 6–8, por verificar'],
+      placa5: ['placa 5 al puente (3) y al puente bajo (1)', 'M3 × 10'] }[partes[1]];
+    return { t: '4 tornillos M3 avellanados DIN 7991', m: 'acero 12.9 · comprados', e: AV[1], c: [AV[0], 'cabeza ⌀6,3 enrasada en la cara'], u: ['fijador de roscas medio'] };
+  }
+  if (tipo === 'ins') {
+    const p = D.piezas.find(x => x.id === partes[1]), i = p.insertos[+partes[2]];
+    const prof = i.profundidad !== undefined ? i.profundidad : i.largo + 0.5;
+    return { t: `Inserto térmico M3 × ${fmt(i.largo)} × 4,2`, m: 'latón · comprado', e: `agujero ⌀${fmt(i.agujero_D, 1)} × ${fmt(prof, 1)}`,
+      c: [p.nombre, `desde la cara y = ${fy(i.cara_y)}`].concat(i.nota ? [i.nota] : []), u: ['se mete en caliente, antes de prensar los rodamientos'] };
+  }
+  return null;
+}
+function pintarFicha(sel) {
+  const f = datosFicha(sel);
+  ficha.replaceChildren();
+  if (!f) return false;
+  const nodo = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+  ficha.append(nodo('b', '', f.t), nodo('span', 'tipo', [f.m, f.e].filter(Boolean).join(' · ')));
+  const lista = arr => { const ul = nodo('ul'); arr.forEach(x => ul.append(nodo('li', '', x))); return ul; };
+  if (f.c && f.c.length) ficha.append(lista(f.c));
+  if (f.u && f.u.length) ficha.append(nodo('span', 'h', 'Uniones y tornillería'), lista(f.u));
+  return true;
+}
+
+/* ------------------------------------------------------------ etiquetas */
+const ETQ = [];
+const v3 = new THREE.Vector3();
+function ancla(m, unidad, a, b, y) {
+  const o = new THREE.Object3D(), [u, v] = uv(m, a, b);
+  o.position.set(u, v, -y); item(m, unidad).add(o);
+  return o;
+}
+function et(obj, texto, cota = false, prio = ETQ.length) {         // prio: menor = se coloca antes si dos se pisan
+  const d = document.createElement('div'); d.className = 'et' + (cota ? ' cota' : ''); d.textContent = texto; d.hidden = true;
+  capa.appendChild(d); ETQ.push({ o: obj, d, cota, prio, w: 0, h: 0 });
+}
+et(ancla('biela_larga', 'biela_larga', L1 / 2, 0, 127.8), 'biela larga');
+et(ancla('biela_corta', 'biela_corta', ZK / 2, 0, 129.8), 'biela corta');
+et(ancla('manivela', 'manivela', RC, 0, 121.8), 'manivela');
+et(ancla('balancin', 'balancin', B1_BAL[0], B1_BAL[1], 121.8), 'balancín doble');
+et(ancla('fijo', 'servo_rodilla', -14, 65.83, 97.5), 'servo de rodilla');
+et(ancla('fijo', 'placa5', -30, 24, 130.8), 'placa 5');
+et(ancla('fijo', 'soporte', -35.11, 60, 120), 'soporte');
+et(ancla('muslo', 'muslo_ext', 34, 10, 109.3), 'muslo');
+et(ancla('tibia', 'tibia', 58, 8, 95), 'tibia');
+et(ancla('fijo', 'servo_cadera', 12.36, 20, 85), 'servo de cadera');
+et(ancla('tibia', 'tibia', L2, 13, 85), 'pie de TPU');
+
+/* ------------------------------------------------------------ suelo y cotas de ancho */
+const suelo = new THREE.Group(); sc.add(suelo);
+const cotas = new THREE.Group(); sc.add(cotas);
+const lineasCota = [];
+[[109.3, 'hoy · 109,3 mm', -160, 8.6], [D.ancho_por_lado, `D · ${fy(D.ancho_por_lado)} mm`, -138, 8.5]].forEach(([y, txt, zt, prio]) => {
+  const g = new THREE.BufferGeometry().setFromPoints([P(150, y, Z_SUELO), P(150, y, 40)]);
+  const l = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0x586575, dashSize: 4, gapSize: 3 }));
+  l.computeLineDistances(); cotas.add(l); lineasCota.push(l);
+  const o = new THREE.Object3D(); o.position.copy(P(150, y, zt)); cotas.add(o);
+  et(o, txt, true, prio);
+});
+ETQ.sort((a, b) => a.prio - b.prio);
+function rehacerTema() {
+  suelo.clear();
+  const g = new THREE.GridHelper(360, 18, new THREE.Color(css('--scene-grid')), new THREE.Color(css('--scene-grid2')));
+  g.position.set(95, 0, -95); suelo.add(g);
+  for (const l of lineasCota) l.material.color.set(css('--muted'));
+  renderer.setClearColor(new THREE.Color(css('--scene')), 1);
+}
+rehacerTema();
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+(mq.addEventListener ? mq.addEventListener('change', rehacerTema) : mq.addListener(rehacerTema));
+new MutationObserver(rehacerTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ------------------------------------------------------------ cámara y vistas */
+const camara = new THREE.PerspectiveCamera(30, 1.6, 5, 6000);
+const controles = new THREE.OrbitControls(camara, renderer.domElement);
+controles.enableDamping = true; controles.dampingFactor = 0.08; controles.minDistance = 120; controles.maxDistance = 1600;
+const OBJ = [92, 98, -57];                                          // con la pata de 90/95 (antes −50 con 80/85)
+const SUBE = 0.45;                                                  // el objetivo sube con el despiece (el servo de rodilla sale hacia arriba)
+const VISTAS = { iso: [330, 330, 150], lado: [0, 560, 0], frente: [560, 0, 0], arriba: [6, 0, 560] };
+let panHecho = 0, zoomHecho = 1;
+function ponerVista(v) {
+  const o = VISTAS[v];
+  controles.target.copy(P(OBJ[0], OBJ[1] + panHecho, OBJ[2] + SUBE * panHecho));
+  camara.position.copy(controles.target).add(P(o[0] * zoomHecho, o[1] * zoomHecho, o[2] * zoomHecho));
+  controles.update();
+  marcar('[data-vista]', b => b.dataset.vista === v);
+}
+function seguirDespiece() {                                         // la cámara se corre hacia fuera y se aleja con el despiece
+  const pan = 70 * fDesp, zoom = (1 + 0.4 * fDesp) * Math.max(1, 1.3 / camara.aspect);   // y en pantallas estrechas
+  if (Math.abs(pan - panHecho) > 1e-6) { const d = P(0, pan - panHecho, SUBE * (pan - panHecho)); camara.position.add(d); controles.target.add(d); panHecho = pan; }
+  if (Math.abs(zoom - zoomHecho) > 1e-6) {
+    const off = camara.position.clone().sub(controles.target).multiplyScalar(zoom / zoomHecho);
+    camara.position.copy(controles.target).add(off); zoomHecho = zoom;
+  }
+}
+
+/* ------------------------------------------------------------ tamaño del visor */
+let W = 0, Halto = 0;
+function medir() {
+  W = vista.clientWidth;
+  Halto = Math.round(Math.min(640, Math.max(400, W * 0.6)));
+  vista.style.height = Halto + 'px';
+  renderer.setSize(W, Halto, false);
+  camara.aspect = W / Halto; camara.updateProjectionMatrix();
+  for (const q of ETQ) q.w = 0;
+}
+if (window.ResizeObserver) new ResizeObserver(medir).observe(vista); else window.addEventListener('resize', medir);
+medir();
+
+/* ------------------------------------------------------------ estado y animación */
+let modo = 'trote', vel = 0.5, corriendo = !reducido, t = 0.2, antes = null, conEtiquetas = true;
+let fDesp = 0, animDesp = null;
+const SUBS = {
+  trote: 'Trote de lazo propio, 0,95 s por ciclo.',
+  levantarse: `Se echa (pie a ${fmt(H_ECH * LL, 1)} mm de la cadera) y se levanta (${fmt(H_PIE * LL, 1)} mm).`,
+  pie: `De pie: pie ${fmt(H_PIE * LL, 1)} mm bajo la cadera.`,
+  recta: 'Pose de modelado (q1 = q2 = 0): solo referencia del CAD; el robot no baja la rodilla de 41,5°.'
+};
+function actualizar(p) {
+  const th = p.q1 + p.q2 + PHI, th1 = th + BETA;
+  marcos.muslo.rotation.z = p.q1;
+  marcos.tibia.rotation.z = p.q2;
+  marcos.balancin.rotation.z = th;
+  marcos.manivela.rotation.z = th1;
+  marcos.biela_larga.position.copy(P(XH + RC * Math.sin(th), 0, ZH - RC * Math.cos(th)));
+  marcos.biela_larga.rotation.z = p.q1;
+  marcos.biela_corta.position.copy(P(XH + RC * Math.sin(th1), 0, ZH - RC * Math.cos(th1)));
+  marcos.biela_corta.rotation.z = Math.PI;
+  suelo.position.y = ZH - p.h - R_PIE - 40 * fDesp;
+  cotas.visible = fDesp < 0.02;
+  let txt = `Cadera ${fmt(deg(p.q1))}° · rodilla ${fmt(deg(p.q2))}° · servo de rodilla θ1 = ${fmt(deg(th1))}° (q1 + q2 + 53,5°)`;
+  if (fDesp > 0) txt += ` · despiece ${Math.round(fDesp * 100)} %`;
+  $('#lectura').textContent = txt;
+  const sub = $('#titulo-sub');
+  sub.textContent = fDesp > 0.01 ? 'Despiece en orden inverso al montaje: placa 5, bielas, manivela, balancín, soporte, tibia y muslo.' : SUBS[modo];
+  sub.classList.toggle('aviso', modo === 'recta' && fDesp <= 0.01);
+}
+function aplicarDespiece() {
+  for (const it of ITEMS) {
+    const s = DESP[it.unidad];
+    if (!s) { it.g.position.set(0, 0, 0); continue; }
+    const [a, b] = s.v, w = b - a;
+    const mov = suave((fDesp - (a + 0.35 * w)) / (0.65 * w)), tir = suave((fDesp - a) / (0.55 * w));
+    const dy = (s.dy || 0) * mov + it.tirar * tir;
+    it.g.position.set(0, ((s.dz || 0) - (s.ds || 0)) * mov, -dy);
+  }
+}
+const titulo = $('#titulo');
+function etiquetas() {
+  const zona = { x1: titulo.offsetWidth, y1: titulo.offsetHeight };
+  const puestos = [];
+  for (const q of ETQ) {
+    if (!conEtiquetas || (q.cota && !cotas.visible)) { q.d.hidden = true; continue; }
+    q.o.getWorldPosition(v3); v3.project(camara);
+    const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * Halto;
+    if (!q.w) { q.d.hidden = false; q.w = q.d.offsetWidth; q.h = q.d.offsetHeight; }
+    const r = { x0: x + 2, y0: y - 10, x1: x + 8 + q.w, y1: y - 10 + q.h };
+    const fuera = v3.z > 1 || r.x0 < 4 || r.x1 > W - 4 || r.y0 < 4 || r.y1 > Halto - 4 || (r.x0 < zona.x1 && r.y0 < zona.y1);
+    const choca = puestos.some(o => r.x0 < o.x1 + 4 && o.x0 < r.x1 + 4 && r.y0 < o.y1 + 2 && o.y0 < r.y1 + 2);
+    if (fuera || choca) { q.d.hidden = true; continue; }
+    q.d.hidden = false;
+    q.d.style.transform = `translate(${Math.round(x + 6)}px, ${Math.round(y - 10)}px)`;
+    puestos.push(r);
+  }
+}
+
+/* ------------------------------------------------------------ fichas al pasar el cursor o al tocar */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let puntero = null, arrastrando = false, abajo = null, selActual = null, selFicha = null, fichaEn = null, fijada = false;
+function elegir(x, y) {
+  ndc.set(x / W * 2 - 1, -(y / Halto) * 2 + 1);
+  ray.setFromCamera(ndc, camara);
+  const hit = ray.intersectObjects(PICK, false).find(h => h.object.visible);
+  return hit ? hit.object.userData.sel : null;
+}
+function resaltar(sel) {
+  if (sel === selActual) return;
+  if (selActual) for (const me of SELS.get(selActual) || []) me.material = me.userData.mat0;
+  selActual = sel;
+  if (sel) for (const me of SELS.get(sel) || []) me.material = resaltado(me.userData.mat0);
+}
+function mostrar(sel, x, y) {
+  resaltar(sel);
+  if (sel && sel !== selFicha) selFicha = pintarFicha(sel) ? sel : null;
+  if (!sel || selFicha !== sel) { ficha.hidden = true; fichaEn = null; selFicha = null; return; }
+  ficha.hidden = false; fichaEn = { x, y };
+  colocarFicha();
+}
+function colocarFicha() {
+  if (!fichaEn || ficha.hidden) return;
+  const w = ficha.offsetWidth, h = ficha.offsetHeight;
+  let x = fichaEn.x + 14, y = fichaEn.y + 14;
+  if (x + w > W - 8) x = Math.max(8, fichaEn.x - w - 14);
+  if (y + h > Halto - 8) y = Math.max(8, Halto - h - 8);
+  ficha.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+}
+function ocultar() { fijada = false; puntero = null; mostrar(null); }
+const lienzo = renderer.domElement;
+const coord = ev => { const r = lienzo.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+lienzo.addEventListener('pointerdown', ev => { abajo = Object.assign(coord(ev), { t: performance.now() }); if (ev.pointerType === 'mouse') arrastrando = true; });
+lienzo.addEventListener('pointerup', ev => {
+  arrastrando = false;
+  if (!abajo) return;
+  const c = coord(ev), quieto = Math.hypot(c.x - abajo.x, c.y - abajo.y) < 8 && performance.now() - abajo.t < 600;
+  abajo = null;
+  if (ev.pointerType !== 'mouse' && quieto) {
+    const sel = elegir(c.x, c.y);
+    fijada = !!sel;
+    mostrar(sel, c.x, c.y);
+  }
+});
+lienzo.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') puntero = coord(ev); });
+lienzo.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') { arrastrando = false; if (!fijada) ocultar(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') ocultar(); });
+
+function bucle(ahora) {
+  if (antes !== null && corriendo) t += Math.min(0.05, (ahora - antes) / 1000) * vel;
+  antes = ahora;
+  if (animDesp) {
+    const u = Math.min(1, (ahora - animDesp.t0) / animDesp.dur);
+    ponerDesp(animDesp.desde + (animDesp.hasta - animDesp.desde) * u);
+    if (u >= 1) animDesp = null;
+  }
+  actualizar(pose(modo, t));
+  aplicarDespiece();
+  seguirDespiece();
+  controles.update();
+  if (puntero && !arrastrando && !fijada) mostrar(elegir(puntero.x, puntero.y), puntero.x, puntero.y);
+  renderer.render(sc, camara);
+  etiquetas();
+  colocarFicha();
+  requestAnimationFrame(bucle);
+}
+
+/* ------------------------------------------------------------ controles */
+function marcar(sel, f) { document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', f(b) ? 'true' : 'false')); }
+const rango = $('#despiece'), salida = $('#despiece-valor'), bDesp = $('#b-despiece');
+function ponerDesp(f) {
+  fDesp = Math.max(0, Math.min(1, f));
+  const pc = Math.round(fDesp * 100);
+  if (+rango.value !== pc) rango.value = String(pc);
+  salida.textContent = pc + ' %';
+  bDesp.textContent = fDesp > 0.5 ? 'Juntar' : 'Separar';
+}
+rango.addEventListener('input', () => { animDesp = null; ponerDesp(+rango.value / 100); });
+bDesp.addEventListener('click', () => {
+  const hasta = fDesp > 0.5 ? 0 : 1;
+  if (reducido) { animDesp = null; ponerDesp(hasta); return; }
+  animDesp = { desde: fDesp, hasta, t0: performance.now(), dur: 2800 * Math.abs(hasta - fDesp) + 1 };
+});
+document.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+  modo = b.dataset.modo; t = modo === 'levantarse' ? 0 : 0.2;
+  marcar('[data-modo]', x => x.dataset.modo === modo);
+}));
+document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => ponerVista(b.dataset.vista)));
+document.querySelectorAll('[data-vel]').forEach(b => b.addEventListener('click', () => { vel = +b.dataset.vel; marcar('[data-vel]', x => +x.dataset.vel === vel); }));
+const bPlay = $('#b-play');
+function pintarPlay() { bPlay.textContent = corriendo ? 'Pausa' : 'Reproducir'; bPlay.setAttribute('aria-pressed', corriendo ? 'true' : 'false'); }
+bPlay.addEventListener('click', () => { corriendo = !corriendo; pintarPlay(); });
+$('#b-etiq').addEventListener('click', e => { conEtiquetas = !conEtiquetas; e.currentTarget.setAttribute('aria-pressed', conEtiquetas ? 'true' : 'false'); });
+marcar('[data-modo]', x => x.dataset.modo === modo);
+marcar('[data-vel]', x => +x.dataset.vel === vel);
+pintarPlay();
+ponerDesp(0);
+ponerVista('iso');
+requestAnimationFrame(bucle);
+})();
+</script>
