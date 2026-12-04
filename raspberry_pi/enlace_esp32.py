@@ -15,11 +15,37 @@ Solo un programa puede tener el puerto abierto: antes hay que cerrar el panel (p
 """
 import collections
 import glob
+import os
 import re
+import socket
 import threading
 import time
 
 import serial
+
+
+# 3-12, gemelo digital: con la bandera ~/ra_cuadrupedo/config/gemelo_activo (la crea gemelo_relay.py mientras
+# corre), cada línea Q e I se copia por UDP a 127.0.0.1:47474 para la laptop. No bloquea ni lanza excepciones;
+# sin la bandera no hace nada (ni abre el socket). La bandera se mira como mucho una vez por segundo.
+GEMELO_BANDERA = os.path.expanduser("~/ra_cuadrupedo/config/gemelo_activo")
+GEMELO_DESTINO = ("127.0.0.1", 47474)
+_gemelo = {"sock": None, "activo": False, "revisado": -10.0}
+
+
+def gemelo_copiar(linea):
+    try:
+        ahora = time.monotonic()
+        if ahora - _gemelo["revisado"] > 1.0:
+            _gemelo["revisado"] = ahora
+            _gemelo["activo"] = os.path.exists(GEMELO_BANDERA)
+            if _gemelo["activo"] and _gemelo["sock"] is None:
+                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                s.setblocking(False)
+                _gemelo["sock"] = s
+        if _gemelo["activo"]:
+            _gemelo["sock"].sendto(linea.encode(), GEMELO_DESTINO)
+    except Exception:  # noqa: BLE001 — el gemelo nunca debe molestar al control
+        pass
 
 
 def resolver_puerto(puerto="auto"):
@@ -74,6 +100,8 @@ class Enlace:
         p = linea.split()
         if not p:
             return
+        if p[0] in ("Q", "I"):
+            gemelo_copiar(linea)
         ahora = time.monotonic()
         try:
             with self._cond:

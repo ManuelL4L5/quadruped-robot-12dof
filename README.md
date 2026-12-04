@@ -8,7 +8,8 @@ A 12-DOF quadruped designed, built and programmed from scratch. A **hierarchical
 kinematic controller runs on board at 50 Hz on a **Raspberry Pi 5**, with the **IMU in the loop** and the centre
 of mass kept inside the support polygon as a hard constraint. The same program drives the real robot and a
 **Gazebo** model, and every test was run in both. On top of the leveling work, the robot walks with a static
-crawl gait and trots with closed-loop heading.
+crawl gait and trots with closed-loop heading. A **digital twin** built from the CAD assembly mirrors the real
+robot live in RViz and Gazebo.
 
 Developed for the *Robótica Avanzada* course at UTEC (Lima, Peru). **Design, electronics, firmware, control
 software and experiments by Manuel Salazar.**
@@ -80,6 +81,42 @@ software and experiments by Manuel Salazar.**
 - **Simulation:** `ros2_ws/src/ra_cuadrupedo_description` (URDF/xacro, Gazebo Classic + ros2_control, IMU and foot
   contact sensors). `config/robot.yaml` is the single source of dimensions, masses and limits.
 
+## Digital twin
+
+<table>
+<tr>
+<td width="50%"><img src="media/digital_twin_fair.jpg" alt="The real robot next to its digital twin in RViz"><br><sub>Live at the ELMT Day fair (UTEC, December 2026): the real robot and its twin in RViz, in the same pose.</sub></td>
+<td width="50%"><img src="media/digital_twin_rviz.gif" alt="The digital twin replaying a trot log in RViz"><br><sub>The twin replaying a logged trot. The knee linkages move through mimic joints.</sub></td>
+</tr>
+</table>
+
+- **CAD to URDF** (`digital_twin/fusion_export/`):
+  - the Fusion 360 assembly is exported as one mesh per link and material (59 STL files);
+  - each mesh is placed with the URDF's own kinematics and checked against the assembly;
+  - joints, limits, collisions and inertias stay those of the model package;
+  - a second URDF adds the knee parallelograms (crank, rocker and both rods) as mimic joints, so RViz shows the
+    real linkage moving.
+- **Twin** (`digital_twin/gemelo.py`): reads the ESP32 telemetry (the 12 servo encoders and the IMU, at 50 Hz).
+  - **In RViz** it publishes the joint states and the base orientation from the IMU, with the lowest foot on the
+    ground and a plane through the four feet, so a tilted table shows up.
+  - **In Gazebo** it sends the same measured angles to the joint trajectory controller, and the simulated robot
+    follows the real one with its own physics.
+- **Sources:**
+  - live over SSH, through a relay on the Pi (`raspberry_pi/gemelo_relay.py`), so every routine is mirrored;
+  - the unchanged web panel;
+  - or a recorded CSV log.
+
+  The serial link and the panel copy the telemetry to the relay only while its flag file exists. The twin is
+  read-only: it never writes to the robot.
+
+On a PC with ROS 2 Humble (WSL):
+
+```bash
+bash digital_twin/gemelo.sh ssh              # RViz, live from the robot
+bash digital_twin/gemelo_gazebo.sh udp       # Gazebo, fed by the RViz twin (needs ros2_ws built)
+bash digital_twin/gemelo.sh csv:<log.csv>    # replay a log recorded by the robot programs
+```
+
 ## Repository layout
 
 ```
@@ -87,6 +124,7 @@ firmware/                ESP32-S3 sketches: the robot firmware (cuadrupedo) and 
 raspberry_pi/            control code that runs on the robot (HQP, leveling, gaits, web panel and remote)
 ros2_ws/src/ra_cuadrupedo_description/   URDF/xacro, Gazebo launch, controllers, leg kinematics
 simulation/              scripts to run the same programs against Gazebo (WSL) and record its camera
+digital_twin/            live twin in RViz and Gazebo, URDFs with the CAD meshes, Fusion 360 export
 hardware/
   mechanical/            parametric design scripts (knee mechanism, body, feet), Fusion 360 API scripts, figures
   electrical/            KiCad schematics (computing, leg hubs), generator scripts, PDF
@@ -96,7 +134,7 @@ tools/
   analysis/              figures of the report, video synchronisation and the combined videos
   gait_design/           gait parameter study
 docs/figures/            figures from the report
-media/                   GIFs of the experiments
+media/                   GIFs and photos of the experiments
 ```
 
 ## Running it

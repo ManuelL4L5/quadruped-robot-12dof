@@ -1,0 +1,1066 @@
+<?xml version="1.0" ?>
+<!-- GENERADO por digital_twin/fusion_export/exportar_mallas.py el 2026-12-03 12:09, no editar a mano.
+     Version con las barras de la rodilla (juntas mimic): SOLO RViz.
+     Mallas: el ensamble «Ensamble» de Fusion (de pie), una por eslabon y material, en el marco de
+     cada eslabon y en metros (file://MESHES_DIR/). Juntas, limites, colisiones e inercias: las del URDF del paquete
+     ra_cuadrupedo_description (config/robot.yaml), sin cambios. -->
+<robot name="ra_cuadrupedo">
+  <material name="gemelo_cuerpo">
+    <color rgba="0.93 0.80 0.58 1" />
+  </material>
+  <material name="gemelo_pata">
+    <color rgba="0.17 0.17 0.18 1" />
+  </material>
+  <material name="gemelo_servo">
+    <color rgba="0.06 0.06 0.07 1" />
+  </material>
+  <material name="gemelo_metal">
+    <color rgba="0.74 0.74 0.77 1" />
+  </material>
+  <material name="gemelo_pie">
+    <color rgba="0.04 0.04 0.04 1" />
+  </material>
+  <material name="cuerpo">
+    <color rgba="0.80 0.80 0.82 1" />
+  </material>
+  <material name="servo">
+    <color rgba="0.20 0.20 0.22 1" />
+  </material>
+  <material name="pata">
+    <color rgba="0.95 0.55 0.15 1" />
+  </material>
+  <material name="pie">
+    <color rgba="0.10 0.10 0.10 1" />
+  </material>
+  <material name="bateria">
+    <color rgba="0.20 0.55 0.30 1" />
+  </material>
+  <!-- ===== Cuerpo ===== -->
+  <link name="base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00214 0.00017 0.00967" />
+      <mass value="0.92646" />
+      <inertia ixx="0.00145355" ixy="-6.518e-06" ixz="-3.0211e-05" iyy="0.00538549" iyz="-7.014e-06" izz="0.00611341" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/base_link__cuerpo.stl" />
+      </geometry>
+      <material name="gemelo_cuerpo" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/base_link__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/base_link__servo.stl" />
+      </geometry>
+      <material name="gemelo_servo" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.01575" />
+      <geometry>
+        <box size="0.2486 0.12 0.0725" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Bateria, fija al cuerpo (eslabon aparte para poder cambiar su masa y su posicion) -->
+  <link name="bateria">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.183" />
+      <inertia ixx="2.7682562500000002e-05" ixy="0" ixz="0" iyy="0.00018740724999999998" iyz="0" izz="0.0001960273125" />
+    </inertial>
+  </link>
+  <joint name="bateria_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="bateria" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 -0.003" />
+  </joint>
+  <!-- IMU (ICM-20948) -->
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0168" />
+  </joint>
+  <!-- ===== Horquilla = todo lo que gira con la abduccion ===== -->
+  <link name="di_horquilla">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00484 0.05033 -0.00163" />
+      <mass value="0.22388" />
+      <inertia ixx="0.000234902" ixy="1.5362e-05" ixz="2.7163e-05" iyy="0.000174553" iyz="-2.8682e-05" izz="0.000161984" />
+    </inertial>
+    <!-- servo de cadera, cuerpo hacia arriba desde el eje de cadera -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_horquilla__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_horquilla__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_horquilla__servo.stl" />
+      </geometry>
+      <material name="gemelo_servo" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0.04 -0.0175" />
+      <geometry>
+        <box size="0.02472 0.035 0.04522" />
+      </geometry>
+    </collision>
+    <!-- servo de rodilla (mecanismo D), echado sobre el de cadera, eje 53,47 mm por encima -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0125 0.0525 0.02347" />
+      <geometry>
+        <box size="0.04522 0.035 0.02472" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="di_abd_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="di_horquilla" />
+    <origin rpy="0 0 0" xyz="0.1 0.045 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.94" lower="-0.4608" upper="0.4608" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Muslo, gira con la cadera ===== -->
+  <link name="di_muslo">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00301 0.00963 -0.04197" />
+      <mass value="0.05441" />
+      <inertia ixx="8.2385e-05" ixy="-6.03e-06" ixz="2.333e-06" iyy="6.24013e-05" iyz="2.241e-06" izz="2.9697e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_muslo__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.045" />
+      <geometry>
+        <box size="0.014 0.022 0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="di_cadera_joint" type="revolute">
+    <parent link="di_horquilla" />
+    <child link="di_muslo" />
+    <origin rpy="0 0 0" xyz="0 0.04 -0.03" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="-1.7453" upper="0.7854" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Tibia, gira con la rodilla ===== -->
+  <link name="di_tibia">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0001 0.0028 -0.0418" />
+      <mass value="0.03553" />
+      <inertia ixx="4.208e-05" ixy="8.2e-08" ixz="7.5e-08" iyy="3.137e-05" iyz="-2.264e-06" izz="1.22e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_tibia__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_tibia__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <!-- la colision termina antes del pie, el suelo solo debe tocar el pie (sensor de contacto) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.036500000000000005" />
+      <geometry>
+        <cylinder length="0.07300000000000001" radius="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="di_rodilla_joint" type="revolute">
+    <parent link="di_muslo" />
+    <child link="di_tibia" />
+    <origin rpy="0 0 0" xyz="0 0 -0.09" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="0.7854" upper="2.3038" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Pie = cupula de TPU, eslabon fijo aparte para el sensor de contacto ===== -->
+  <link name="di_pie">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.003" />
+      <mass value="0.00405" />
+      <inertia ixx="2.7377999999999995e-07" ixy="0" ixz="0" iyy="2.7377999999999995e-07" iyz="0" izz="2.7377999999999995e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_pie__pie.stl" />
+      </geometry>
+      <material name="gemelo_pie" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="di_pie_joint" type="fixed">
+    <parent link="di_tibia" />
+    <child link="di_pie" />
+    <origin rpy="0 0 0" xyz="0 0 -0.095" />
+  </joint>
+  <!-- ===== Horquilla = todo lo que gira con la abduccion ===== -->
+  <link name="dd_horquilla">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00484 -0.05033 -0.00163" />
+      <mass value="0.22388" />
+      <inertia ixx="0.000234902" ixy="-1.5362e-05" ixz="2.7163e-05" iyy="0.000174553" iyz="2.8682e-05" izz="0.000161984" />
+    </inertial>
+    <!-- servo de cadera, cuerpo hacia arriba desde el eje de cadera -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_horquilla__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_horquilla__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_horquilla__servo.stl" />
+      </geometry>
+      <material name="gemelo_servo" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.04 -0.0175" />
+      <geometry>
+        <box size="0.02472 0.035 0.04522" />
+      </geometry>
+    </collision>
+    <!-- servo de rodilla (mecanismo D), echado sobre el de cadera, eje 53,47 mm por encima -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.0125 -0.0525 0.02347" />
+      <geometry>
+        <box size="0.04522 0.035 0.02472" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="dd_abd_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="dd_horquilla" />
+    <origin rpy="0 0 0" xyz="0.1 -0.045 0" />
+    <axis xyz="-1 0 0" />
+    <limit effort="2.94" lower="-0.4608" upper="0.4608" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Muslo, gira con la cadera ===== -->
+  <link name="dd_muslo">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00301 -0.00963 -0.04197" />
+      <mass value="0.05441" />
+      <inertia ixx="8.2385e-05" ixy="6.03e-06" ixz="2.333e-06" iyy="6.24013e-05" iyz="-2.241e-06" izz="2.9697e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_muslo__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.045" />
+      <geometry>
+        <box size="0.014 0.022 0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="dd_cadera_joint" type="revolute">
+    <parent link="dd_horquilla" />
+    <child link="dd_muslo" />
+    <origin rpy="0 0 0" xyz="0 -0.04 -0.03" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="-1.7453" upper="0.7854" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Tibia, gira con la rodilla ===== -->
+  <link name="dd_tibia">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0001 -0.0028 -0.0418" />
+      <mass value="0.03553" />
+      <inertia ixx="4.208e-05" ixy="-8.2e-08" ixz="7.5e-08" iyy="3.137e-05" iyz="2.264e-06" izz="1.22e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_tibia__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_tibia__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <!-- la colision termina antes del pie, el suelo solo debe tocar el pie (sensor de contacto) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.036500000000000005" />
+      <geometry>
+        <cylinder length="0.07300000000000001" radius="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="dd_rodilla_joint" type="revolute">
+    <parent link="dd_muslo" />
+    <child link="dd_tibia" />
+    <origin rpy="0 0 0" xyz="0 0 -0.09" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="0.7854" upper="2.3038" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Pie = cupula de TPU, eslabon fijo aparte para el sensor de contacto ===== -->
+  <link name="dd_pie">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.003" />
+      <mass value="0.00405" />
+      <inertia ixx="2.7377999999999995e-07" ixy="0" ixz="0" iyy="2.7377999999999995e-07" iyz="0" izz="2.7377999999999995e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_pie__pie.stl" />
+      </geometry>
+      <material name="gemelo_pie" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="dd_pie_joint" type="fixed">
+    <parent link="dd_tibia" />
+    <child link="dd_pie" />
+    <origin rpy="0 0 0" xyz="0 0 -0.095" />
+  </joint>
+  <!-- ===== Horquilla = todo lo que gira con la abduccion ===== -->
+  <link name="ti_horquilla">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00121 0.05033 -0.00148" />
+      <mass value="0.22824" />
+      <inertia ixx="0.000236486" ixy="3.644e-06" ixz="-1.2446e-05" iyy="0.000182432" iyz="-2.865e-05" izz="0.000170512" />
+    </inertial>
+    <!-- servo de cadera, cuerpo hacia arriba desde el eje de cadera -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_horquilla__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_horquilla__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_horquilla__servo.stl" />
+      </geometry>
+      <material name="gemelo_servo" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0.04 -0.0175" />
+      <geometry>
+        <box size="0.02472 0.035 0.04522" />
+      </geometry>
+    </collision>
+    <!-- servo de rodilla (mecanismo D), echado sobre el de cadera, eje 53,47 mm por encima -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0125 0.0525 0.02347" />
+      <geometry>
+        <box size="0.04522 0.035 0.02472" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ti_abd_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="ti_horquilla" />
+    <origin rpy="0 0 0" xyz="-0.1 0.045 0" />
+    <axis xyz="1 0 0" />
+    <limit effort="2.94" lower="-0.4608" upper="0.4608" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Muslo, gira con la cadera ===== -->
+  <link name="ti_muslo">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00301 0.00963 -0.04197" />
+      <mass value="0.05441" />
+      <inertia ixx="8.2385e-05" ixy="-6.03e-06" ixz="2.333e-06" iyy="6.24013e-05" iyz="2.241e-06" izz="2.9697e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_muslo__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.045" />
+      <geometry>
+        <box size="0.014 0.022 0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ti_cadera_joint" type="revolute">
+    <parent link="ti_horquilla" />
+    <child link="ti_muslo" />
+    <origin rpy="0 0 0" xyz="0 0.04 -0.03" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="-1.7453" upper="0.7854" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Tibia, gira con la rodilla ===== -->
+  <link name="ti_tibia">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0001 0.0028 -0.0418" />
+      <mass value="0.03553" />
+      <inertia ixx="4.208e-05" ixy="8.2e-08" ixz="7.5e-08" iyy="3.137e-05" iyz="-2.264e-06" izz="1.22e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_tibia__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_tibia__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <!-- la colision termina antes del pie, el suelo solo debe tocar el pie (sensor de contacto) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.036500000000000005" />
+      <geometry>
+        <cylinder length="0.07300000000000001" radius="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ti_rodilla_joint" type="revolute">
+    <parent link="ti_muslo" />
+    <child link="ti_tibia" />
+    <origin rpy="0 0 0" xyz="0 0 -0.09" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="0.7854" upper="2.3038" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Pie = cupula de TPU, eslabon fijo aparte para el sensor de contacto ===== -->
+  <link name="ti_pie">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.003" />
+      <mass value="0.00405" />
+      <inertia ixx="2.7377999999999995e-07" ixy="0" ixz="0" iyy="2.7377999999999995e-07" iyz="0" izz="2.7377999999999995e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_pie__pie.stl" />
+      </geometry>
+      <material name="gemelo_pie" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ti_pie_joint" type="fixed">
+    <parent link="ti_tibia" />
+    <child link="ti_pie" />
+    <origin rpy="0 0 0" xyz="0 0 -0.095" />
+  </joint>
+  <!-- ===== Horquilla = todo lo que gira con la abduccion ===== -->
+  <link name="td_horquilla">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00121 -0.05033 -0.00148" />
+      <mass value="0.22824" />
+      <inertia ixx="0.000236486" ixy="-3.644e-06" ixz="-1.2446e-05" iyy="0.000182432" iyz="2.865e-05" izz="0.000170512" />
+    </inertial>
+    <!-- servo de cadera, cuerpo hacia arriba desde el eje de cadera -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_horquilla__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_horquilla__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_horquilla__servo.stl" />
+      </geometry>
+      <material name="gemelo_servo" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.04 -0.0175" />
+      <geometry>
+        <box size="0.02472 0.035 0.04522" />
+      </geometry>
+    </collision>
+    <!-- servo de rodilla (mecanismo D), echado sobre el de cadera, eje 53,47 mm por encima -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0125 -0.0525 0.02347" />
+      <geometry>
+        <box size="0.04522 0.035 0.02472" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="td_abd_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="td_horquilla" />
+    <origin rpy="0 0 0" xyz="-0.1 -0.045 0" />
+    <axis xyz="-1 0 0" />
+    <limit effort="2.94" lower="-0.4608" upper="0.4608" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Muslo, gira con la cadera ===== -->
+  <link name="td_muslo">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00301 -0.00963 -0.04197" />
+      <mass value="0.05441" />
+      <inertia ixx="8.2385e-05" ixy="6.03e-06" ixz="2.333e-06" iyy="6.24013e-05" iyz="-2.241e-06" izz="2.9697e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_muslo__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.045" />
+      <geometry>
+        <box size="0.014 0.022 0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="td_cadera_joint" type="revolute">
+    <parent link="td_horquilla" />
+    <child link="td_muslo" />
+    <origin rpy="0 0 0" xyz="0 -0.04 -0.03" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="-1.7453" upper="0.7854" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Tibia, gira con la rodilla ===== -->
+  <link name="td_tibia">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0001 -0.0028 -0.0418" />
+      <mass value="0.03553" />
+      <inertia ixx="4.208e-05" ixy="-8.2e-08" ixz="7.5e-08" iyy="3.137e-05" iyz="2.264e-06" izz="1.22e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_tibia__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_tibia__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+    <!-- la colision termina antes del pie, el suelo solo debe tocar el pie (sensor de contacto) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.036500000000000005" />
+      <geometry>
+        <cylinder length="0.07300000000000001" radius="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="td_rodilla_joint" type="revolute">
+    <parent link="td_muslo" />
+    <child link="td_tibia" />
+    <origin rpy="0 0 0" xyz="0 0 -0.09" />
+    <axis xyz="0 -1 0" />
+    <limit effort="2.94" lower="0.7854" upper="2.3038" velocity="3.86" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <!-- ===== Pie = cupula de TPU, eslabon fijo aparte para el sensor de contacto ===== -->
+  <link name="td_pie">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.003" />
+      <mass value="0.00405" />
+      <inertia ixx="2.7377999999999995e-07" ixy="0" ixz="0" iyy="2.7377999999999995e-07" iyz="0" izz="2.7377999999999995e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_pie__pie.stl" />
+      </geometry>
+      <material name="gemelo_pie" />
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="td_pie_joint" type="fixed">
+    <parent link="td_tibia" />
+    <child link="td_pie" />
+    <origin rpy="0 0 0" xyz="0 0 -0.095" />
+  </joint>
+  <!-- ===== Barras de la rodilla (mecanismo D): solo visual. Sus juntas son mimic de la cadera y la rodilla (las calcula robot_state_publisher); los lazos cerrados no caben en un URDF, pero con estas relaciones los paralelogramos se cierran solos. ===== -->
+  <link name="di_balancin">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_balancin__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_balancin__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="di_balancin_joint" type="continuous">
+    <parent link="di_muslo" />
+    <child link="di_balancin" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="di_manivela_v" />
+  <joint name="di_manivela_v_joint" type="continuous">
+    <parent link="di_horquilla" />
+    <child link="di_manivela_v" />
+    <origin xyz="0.000000 0.040000 0.023470" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_cadera_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="di_manivela">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_manivela__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="di_manivela_joint" type="continuous">
+    <parent link="di_manivela_v" />
+    <child link="di_manivela" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="di_biela_corta_v" />
+  <joint name="di_biela_corta_v_joint" type="continuous">
+    <parent link="di_manivela" />
+    <child link="di_biela_corta_v" />
+    <origin xyz="0.016077 0.000000 -0.011896" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_cadera_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="di_biela_corta">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_biela_corta__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_biela_corta__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="di_biela_corta_joint" type="continuous">
+    <parent link="di_biela_corta_v" />
+    <child link="di_biela_corta" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="di_biela_larga">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_biela_larga__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/di_biela_larga__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="di_biela_larga_joint" type="continuous">
+    <parent link="di_balancin" />
+    <child link="di_biela_larga" />
+    <origin xyz="-0.003987 0.000000 -0.019598" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="di_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="dd_balancin">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_balancin__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_balancin__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="dd_balancin_joint" type="continuous">
+    <parent link="dd_muslo" />
+    <child link="dd_balancin" />
+    <origin xyz="0.000000 0.000000 -0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="dd_manivela_v" />
+  <joint name="dd_manivela_v_joint" type="continuous">
+    <parent link="dd_horquilla" />
+    <child link="dd_manivela_v" />
+    <origin xyz="-0.000000 -0.040000 0.023470" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_cadera_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="dd_manivela">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_manivela__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="dd_manivela_joint" type="continuous">
+    <parent link="dd_manivela_v" />
+    <child link="dd_manivela" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="dd_biela_corta_v" />
+  <joint name="dd_biela_corta_v_joint" type="continuous">
+    <parent link="dd_manivela" />
+    <child link="dd_biela_corta_v" />
+    <origin xyz="0.016077 0.000000 -0.011896" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_cadera_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="dd_biela_corta">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_biela_corta__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_biela_corta__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="dd_biela_corta_joint" type="continuous">
+    <parent link="dd_biela_corta_v" />
+    <child link="dd_biela_corta" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="dd_biela_larga">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_biela_larga__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/dd_biela_larga__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="dd_biela_larga_joint" type="continuous">
+    <parent link="dd_balancin" />
+    <child link="dd_biela_larga" />
+    <origin xyz="-0.003987 0.000000 -0.019598" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="dd_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="ti_balancin">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_balancin__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_balancin__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="ti_balancin_joint" type="continuous">
+    <parent link="ti_muslo" />
+    <child link="ti_balancin" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="ti_manivela_v" />
+  <joint name="ti_manivela_v_joint" type="continuous">
+    <parent link="ti_horquilla" />
+    <child link="ti_manivela_v" />
+    <origin xyz="-0.000000 0.040000 0.023470" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_cadera_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="ti_manivela">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_manivela__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="ti_manivela_joint" type="continuous">
+    <parent link="ti_manivela_v" />
+    <child link="ti_manivela" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="ti_biela_corta_v" />
+  <joint name="ti_biela_corta_v_joint" type="continuous">
+    <parent link="ti_manivela" />
+    <child link="ti_biela_corta_v" />
+    <origin xyz="0.016077 0.000000 -0.011896" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_cadera_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="ti_biela_corta">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_biela_corta__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_biela_corta__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="ti_biela_corta_joint" type="continuous">
+    <parent link="ti_biela_corta_v" />
+    <child link="ti_biela_corta" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="ti_biela_larga">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_biela_larga__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/ti_biela_larga__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="ti_biela_larga_joint" type="continuous">
+    <parent link="ti_balancin" />
+    <child link="ti_biela_larga" />
+    <origin xyz="-0.003987 0.000000 -0.019598" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="ti_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="td_balancin">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_balancin__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_balancin__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="td_balancin_joint" type="continuous">
+    <parent link="td_muslo" />
+    <child link="td_balancin" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="td_manivela_v" />
+  <joint name="td_manivela_v_joint" type="continuous">
+    <parent link="td_horquilla" />
+    <child link="td_manivela_v" />
+    <origin xyz="-0.000000 -0.040000 0.023470" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_cadera_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="td_manivela">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_manivela__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="td_manivela_joint" type="continuous">
+    <parent link="td_manivela_v" />
+    <child link="td_manivela" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_rodilla_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="td_biela_corta_v" />
+  <joint name="td_biela_corta_v_joint" type="continuous">
+    <parent link="td_manivela" />
+    <child link="td_biela_corta_v" />
+    <origin xyz="0.016077 0.000000 -0.011896" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_cadera_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="td_biela_corta">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_biela_corta__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_biela_corta__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="td_biela_corta_joint" type="continuous">
+    <parent link="td_biela_corta_v" />
+    <child link="td_biela_corta" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+  <link name="td_biela_larga">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_biela_larga__metal.stl" />
+      </geometry>
+      <material name="gemelo_metal" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://MESHES_DIR/td_biela_larga__pata.stl" />
+      </geometry>
+      <material name="gemelo_pata" />
+    </visual>
+  </link>
+  <joint name="td_biela_larga_joint" type="continuous">
+    <parent link="td_balancin" />
+    <child link="td_biela_larga" />
+    <origin xyz="-0.003987 0.000000 -0.019598" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <mimic joint="td_rodilla_joint" multiplier="-1" offset="0" />
+  </joint>
+</robot>

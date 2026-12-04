@@ -10,6 +10,7 @@ Cuadrúpedo de 12 grados de libertad diseñado, construido y programado desde ce
   dura.
 - **Simulación:** el mismo programa mueve el robot real y un modelo en **Gazebo**, y cada prueba se hizo en los dos.
 - **Locomoción:** además de nivelarse, el robot camina con una marcha estática y trota con el rumbo en lazo cerrado.
+- **Gemelo digital:** hecho con el ensamble CAD, sigue al robot real en vivo en RViz y en Gazebo.
 
 Desarrollado para el curso *Robótica Avanzada* de la UTEC (Lima, Perú). **Diseño, electrónica, firmware, software
 de control y pruebas: Manuel Salazar.**
@@ -76,6 +77,43 @@ de control y pruebas: Manuel Salazar.**
   - URDF/xacro, Gazebo Classic con ros2_control, IMU y sensores de contacto en los pies;
   - `config/robot.yaml` es la única fuente de medidas, masas y límites.
 
+## Gemelo digital
+
+<table>
+<tr>
+<td width="50%"><img src="media/digital_twin_fair.jpg" alt="El robot real junto a su gemelo digital en RViz"><br><sub>En vivo en la feria ELMT Day (UTEC, diciembre de 2026): el robot real y su gemelo en RViz, en la misma pose.</sub></td>
+<td width="50%"><img src="media/digital_twin_rviz.gif" alt="El gemelo digital repitiendo un trote grabado en RViz"><br><sub>El gemelo repite un trote grabado. Las barras de la rodilla se mueven con juntas mimic.</sub></td>
+</tr>
+</table>
+
+- **Del CAD al URDF** (`digital_twin/fusion_export/`):
+  - el ensamble de Fusion 360 se exporta como una malla por eslabón y material (59 STL);
+  - cada malla se coloca con la cinemática del propio URDF y se comprueba contra el ensamble;
+  - las juntas, los límites, las colisiones y las inercias son las del paquete del modelo;
+  - un segundo URDF agrega los paralelogramos de la rodilla (manivela, balancín y las dos bielas) como juntas
+    mimic, para que RViz muestre el mecanismo real en movimiento.
+- **Gemelo** (`digital_twin/gemelo.py`): lee la telemetría del ESP32 (los 12 encoders de los servos y la IMU, a
+  50 Hz).
+  - **En RViz** publica los ángulos y la orientación de la base según la IMU, con el pie más bajo en el suelo y un
+    plano por los cuatro pies, así se ve la mesa inclinada.
+  - **En Gazebo** manda los mismos ángulos medidos al controlador de trayectorias, y el robot simulado sigue al real
+    con su propia física.
+- **Fuentes:**
+  - en vivo por SSH, con un relé en la Pi (`raspberry_pi/gemelo_relay.py`), así se ve cualquier rutina;
+  - el panel web sin cambios;
+  - o un registro CSV grabado.
+
+  El enlace serie y el panel le copian la telemetría al relé solo mientras existe su archivo bandera. El gemelo
+  solo lee: nunca le manda nada al robot.
+
+En una PC con ROS 2 Humble (WSL):
+
+```bash
+bash digital_twin/gemelo.sh ssh              # RViz, en vivo desde el robot
+bash digital_twin/gemelo_gazebo.sh udp       # Gazebo, alimentado por el gemelo de RViz (requiere compilar ros2_ws)
+bash digital_twin/gemelo.sh csv:<registro.csv>   # repetir un registro de los programas del robot
+```
+
 ## Estructura del repositorio
 
 ```
@@ -83,6 +121,7 @@ firmware/                programas del ESP32-S3: el del robot (cuadrupedo) y las
 raspberry_pi/            el control que corre en el robot (HQP, nivelación, marchas, panel y mando web)
 ros2_ws/src/ra_cuadrupedo_description/   URDF/xacro, lanzador de Gazebo, controladores, cinemática de la pata
 simulation/              scripts para correr los mismos programas contra Gazebo (WSL) y grabar su cámara
+digital_twin/            gemelo en vivo en RViz y Gazebo, URDF con las mallas del CAD, exportación desde Fusion 360
 hardware/
   mechanical/            scripts de diseño paramétrico (mecanismo de rodilla, cuerpo, pies), scripts de Fusion 360, figuras
   electrical/            esquemáticos de KiCad (cómputo, hubs de las patas), scripts generadores, PDF
@@ -92,7 +131,7 @@ tools/
   analysis/              figuras del reporte, sincronía de los videos y videos combinados
   gait_design/           estudio de parámetros de las marchas
 docs/figures/            figuras del reporte
-media/                   GIFs de las pruebas
+media/                   GIFs y fotos de las pruebas
 ```
 
 ## Cómo se usa
